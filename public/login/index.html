@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en" data-scene="morning">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign in — Kredily HRMS Demo</title>
+  <link rel="icon" type="image/png" href="/wp-content/themes/kredily-liquidglass/assets/img/brand/favicon/favicon-32.png" />
+  <style>
+    @font-face {
+      font-family: "Inter";
+      src: url("/wp-content/themes/kredily-liquidglass/assets/fonts/inter-normal-latin.woff2") format("woff2");
+      font-weight: 100 900;
+      font-display: swap;
+    }
+
+    :root {
+      --r-xl: 25px;
+      --r-lg: 19px;
+      --r-md: 16px;
+      --r-sm: 12px;
+      --r-xs: 9px;
+      --ink: #202843;
+      --ink-muted: #202843b3;
+      --ink-subtle: #20284385;
+      --edge-soft: #0f121e14;
+      --glass-strong: #ffffffcc;
+      --gloss-strong: inset 0 1px 0 #fffffff2, inset 0 -1px 0 #0f121e12;
+      --drop-lg: 0 14px 30px -8px #0f121e24, 0 36px 80px -22px #0f121e38;
+      --accent: #535ce7;
+      --accent-2: #5250e8;
+      --danger: #dd3e3e;
+      --mesh-a: #ffb3c8;
+      --mesh-b: #c9b3ff;
+      --mesh-c: #8ec5ff;
+      --mesh-d: #ffd9a3;
+      --mesh-e: #aef0d1;
+      --mesh-base-1: #fbf3ec;
+      --mesh-base-2: #f5eefb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .kredily-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(50% 42% at 8% 6%, var(--mesh-a) 0%, transparent 68%),
+        radial-gradient(38% 46% at 95% 10%, var(--mesh-d) 0%, transparent 65%),
+        radial-gradient(46% 50% at 5% 95%, var(--mesh-c) 0%, transparent 68%),
+        radial-gradient(50% 46% at 96% 88%, var(--mesh-b) 0%, transparent 65%),
+        radial-gradient(32% 32% at 50% 50%, var(--mesh-e) 0%, transparent 62%),
+        linear-gradient(180deg, var(--mesh-base-1) 0%, var(--mesh-base-2) 100%);
+    }
+
+    .auth-shell {
+      width: 100%;
+      max-width: 900px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .card {
+      background: var(--glass-strong);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid #ffffffeb;
+      border-radius: var(--r-xl);
+      box-shadow: var(--gloss-strong), var(--drop-lg);
+      padding: 32px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .brand-row img {
+      height: 28px;
+      width: auto;
+      display: block;
+    }
+
+    .back-link {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #ffffff99;
+      border: 1px solid var(--edge-soft);
+      transition: all 0.15s;
+    }
+
+    .back-link:hover {
+      color: var(--accent);
+      border-color: #5b5bff40;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .sub {
+      margin: 0 0 22px;
+      color: var(--ink-muted);
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .field { margin-bottom: 14px; }
+
+    input {
+      width: 100%;
+      height: 42px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--edge-soft);
+      background: #fffffff0;
+      padding: 0 13px;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px #5b5bff22;
+    }
+
+    .pw-wrap { position: relative; }
+    .pw-toggle {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--ink-subtle);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+
+    .error-box {
+      display: none;
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      border-radius: var(--r-xs);
+      background: #fee2e2cc;
+      border: 1px solid #ef444444;
+      color: #b91c1c;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    .error-box.show { display: block; }
+
+    .btn-primary {
+      width: 100%;
+      height: 42px;
+      border: none;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: inset 0 1px #fff6, inset 0 -1px #0f121e29, 0 8px 18px -4px #5b5bff5c, 0 16px 34px -10px #8a4dff52;
+      transition: transform 0.15s, opacity 0.15s;
+      margin-top: 4px;
+    }
+
+    .btn-primary:hover { transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: 0.7; cursor: wait; transform: none; }
+
+    .demo-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .demo-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: #5b5bff18;
+      padding: 5px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .demo-panel h2 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .demo-note {
+      margin: 0 0 14px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .cred-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cred-btn {
+      width: 100%;
+      text-align: left;
+      background: #ffffffc7;
+      border: 1px solid var(--edge-soft);
+      border-radius: var(--r-sm);
+      padding: 11px 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+
+    .cred-btn:hover {
+      border-color: #5b5bff66;
+      background: #ffffff;
+      box-shadow: 0 6px 18px -6px #5b5bff2b;
+    }
+
+    .cred-role {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .cred-email {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .cred-pill {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      background: #5b5bff14;
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .pw-shared {
+      padding: 10px 12px;
+      border-radius: var(--r-sm);
+      background: #5b5bff0f;
+      border: 1px solid #5b5bff24;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .pw-shared code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700;
+      color: var(--ink);
+      background: #ffffffcc;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    @media (max-width: 780px) {
+      .auth-shell { grid-template-columns: 1fr; }
+      .card { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="kredily-bg" aria-hidden="true"></div>
+
+  <main class="auth-shell">
+    <section class="card">
+      <div class="brand-row">
+        <img src="/assets/brand/kredily-logo-navy.png" alt="Kredily" />
+        <a class="back-link" href="/">← Back to website</a>
+      </div>
+
+      <h1>Sign in to Kredily</h1>
+      <p class="sub">Access the local HRMS dashboard preview with your demo credentials. No external redirect required.</p>
+
+      <div id="errorBox" class="error-box" role="alert"></div>
+
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="email">Work Email</label>
+          <input id="email" name="email" type="email" autocomplete="username" placeholder="admin@demo.kredily.local" required />
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="pw-wrap">
+            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter password" required />
+            <button id="pwToggle" type="button" class="pw-toggle">Show</button>
+          </div>
+        </div>
+
+        <button id="submitBtn" class="btn-primary" type="submit">Sign in to Dashboard →</button>
+      </form>
+    </section>
+
+    <aside class="card demo-panel">
+      <div>
+        <span class="demo-tag">Local Demo Access</span>
+        <h2>Demo Login Credentials</h2>
+        <p class="sub demo-note">Select any role below to autofill and enter the original Kredily dashboard using synthetic demo data.</p>
+
+        <div class="cred-list">
+          <button type="button" class="cred-btn" data-email="admin@demo.kredily.local">
+            <div>
+              <div class="cred-role">HR Admin</div>
+              <div class="cred-email">admin@demo.kredily.local</div>
+            </div>
+            <span class="cred-pill">Use</span>
+          </button>
+
+          <button type="button" class="cred-btn" data-email="ceo@demo.kredily.local">
+            <div>
+              <div class="cred-role">CEO Cockpit</div>
+              <div class="cred-email">ceo@demo.kredily.local</div>
+            </div>
+            <span class="cred-pill">Use</span>
+          </button>
+
+          <button type="button" class="cred-btn" data-email="manager@demo.kredily.local">
+            <div>
+              <div class="cred-role">Manager View</div>
+              <div class="cred-email">manager@demo.kredily.local</div>
+            </div>
+            <span class="cred-pill">Use</span>
+          </button>
+
+          <button type="button" class="cred-btn" data-email="finance@demo.kredily.local">
+            <div>
+              <div class="cred-role">Finance Admin</div>
+              <div class="cred-email">finance@demo.kredily.local</div>
+            </div>
+            <span class="cred-pill">Use</span>
+          </button>
+
+          <button type="button" class="cred-btn" data-email="hr_exec@demo.kredily.local">
+            <div>
+              <div class="cred-role">HR Executive</div>
+              <div class="cred-email">hr_exec@demo.kredily.local</div>
+            </div>
+            <span class="cred-pill">Use</span>
+          </button>
+
+          <button type="button" class="cred-btn" data-email="employee@demo.kredily.local">
+            <div>
+              <div class="cred-role">Employee Self-Service</div>
+              <div class="cred-email">employee@demo.kredily.local</div>
+            </div>
+            <span class="cred-pill">Use</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="pw-shared">
+        <span>Demo password (all roles)</span>
+        <code>Demo@2026</code>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const TOKEN_KEY = 'kredily_demo_token';
+    const form = document.getElementById('loginForm');
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const errorBox = document.getElementById('errorBox');
+    const submitBtn = document.getElementById('submitBtn');
+    const pwToggle = document.getElementById('pwToggle');
+
+    // Apply saved scene if set
+    const savedScene = localStorage.getItem('kredily-scene');
+    if (savedScene) document.documentElement.setAttribute('data-scene', savedScene);
+
+    // Check if already signed in
+    (async () => {
+      const token = localStorage.getItem(TOKEN_KEY);
+      if (!token) return;
+      const headers = token ? { Authorization: 'Bearer ' + token } : {};
+      try {
+        const res = await fetch('/api/demo/me', { headers, credentials: 'same-origin' });
+        if (res.ok) {
+          window.location.replace('/dashboard');
+        } else if (res.status === 401) {
+          localStorage.removeItem(TOKEN_KEY);
+        }
+      } catch {}
+    })();
+
+    pwToggle.addEventListener('click', () => {
+      const show = passwordInput.type === 'password';
+      passwordInput.type = show ? 'text' : 'password';
+      pwToggle.textContent = show ? 'Hide' : 'Show';
+    });
+
+    document.querySelectorAll('.cred-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        emailInput.value = btn.dataset.email || '';
+        passwordInput.value = 'Demo@2026';
+        errorBox.classList.remove('show');
+        form.requestSubmit();
+      });
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorBox.classList.remove('show');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Signing in…';
+
+      try {
+        const res = await fetch('/api/demo/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify({
+            email: emailInput.value.trim(),
+            password: passwordInput.value,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          errorBox.textContent = data.error || 'Unable to sign in. Please check your credentials.';
+          errorBox.classList.add('show');
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Sign in to Dashboard →';
+          return;
+        }
+        if (data.token) {
+          localStorage.setItem(TOKEN_KEY, data.token);
+        }
+        window.location.assign('/dashboard');
+      } catch {
+        errorBox.textContent = 'Network error while signing in. Please try again.';
+        errorBox.classList.add('show');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Sign in to Dashboard →';
+      }
+    });
+  </script>
+</body>
+</html>

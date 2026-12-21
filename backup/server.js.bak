@@ -1,0 +1,372 @@
+'use strict';
+
+const express = require('express');
+const path = require('path');
+const fs = require('fs');
+const crypto = require('crypto');
+const { getSanitizedResponse } = require('./lib/kapi-sanitizer');
+
+const app = express();
+app.set('trust proxy', 1);
+const PORT = Number(process.env.PORT) || 3000;
+const HOST = '0.0.0.0';
+const publicDir = path.join(__dirname, 'public');
+const realDashboardHtml = path.join(publicDir, 'app', 'dashboard.html');
+
+app.use(express.json({ limit: '2mb' }));
+
+// Strictly synthetic demo accounts for local authentication (never real credentials)
+const DEMO_USERS = {
+  'admin@demo.kredily.local': {
+    id: 'demo-admin',
+    name: 'Aarav Sharma',
+    designation: 'HR Administrator',
+    dept: 'People & Operations',
+    role: 'Admin',
+    roleKey: 'hr_admin',
+    isAdmin: true,
+    isCeo: false,
+    isManager: false,
+  },
+  'ceo@demo.kredily.local': {
+    id: 'demo-ceo',
+    name: 'Meera Krishnan',
+    designation: 'Chief Executive Officer',
+    dept: 'Executive',
+    role: 'CEO',
+    roleKey: 'ceo',
+    isAdmin: true,
+    isCeo: true,
+    isManager: true,
+  },
+  'manager@demo.kredily.local': {
+    id: 'demo-manager',
+    name: 'Rohan Verma',
+    designation: 'Engineering Manager',
+    dept: 'Engineering',
+    role: 'Manager',
+    roleKey: 'manager',
+    isAdmin: false,
+    isCeo: false,
+    isManager: true,
+  },
+  'finance@demo.kredily.local': {
+    id: 'demo-finance',
+    name: 'Arjun Malhotra',
+    designation: 'Finance Lead',
+    dept: 'Finance',
+    role: 'Finance Admin',
+    roleKey: 'finance_admin',
+    isAdmin: true,
+    isCeo: false,
+    isManager: false,
+  },
+  'employee@demo.kredily.local': {
+    id: 'demo-employee',
+    name: 'Ananya Iyer',
+    designation: 'Senior Product Designer',
+    dept: 'Design & Product',
+    role: 'Employee',
+    roleKey: 'employee',
+    isAdmin: false,
+    isCeo: false,
+    isManager: false,
+  },
+};
+
+const DEMO_PASSWORD = process.env.DEMO_PASSWORD || 'Demo@2026';
+const SESSION_COOKIE = 'kredily_demo_session';
+const sessions = new Map();
+const clockStates = new Map();
+
+function safeCompare(a, b) {
+  const bufA = Buffer.from(String(a));
+  const bufB = Buffer.from(String(b));
+  if (bufA.length !== bufB.length) return false;
+  return crypto.timingSafeEqual(bufA, bufB);
+}
+
+function parseCookies(header) {
+  const out = {};
+  if (!header) return out;
+  header.split(';').forEach((part) => {
+    const idx = part.indexOf('=');
+    if (idx === -1) return;
+    out[part.slice(0, idx).trim()] = decodeURIComponent(part.slice(idx + 1).trim());
+  });
+  return out;
+}
+
+function getSession(req) {
+  const auth = req.headers.authorization || '';
+  if (auth.startsWith('Bearer ')) {
+    const token = auth.slice(7).trim();
+    if (token && sessions.has(token)) return { token, session: sessions.get(token) };
+  }
+  const cookieToken = parseCookies(req.headers.cookie)[SESSION_COOKIE];
+  if (cookieToken && sessions.has(cookieToken)) return { token: cookieToken, session: sessions.get(cookieToken) };
+  return null;
+}
+
+function requireAuth(req, res, next) {
+  const found = getSession(req);
+  if (!found) return res.status(401).json({ status: 'error', error: 'Authentication required' });
+  req.demoSession = found.session;
+  req.demoToken = found.token;
+  next();
+}
+
+function isSecureRequest(req) {
+  const proto = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim().toLowerCase();
+  return req.secure || proto === 'https';
+}
+
+function buildSessionCookie(req, token, maxAgeSec) {
+  const base = `${SESSION_COOKIE}=${encodeURIComponent(token)}; Path=/; HttpOnly; Max-Age=${maxAgeSec}`;
+  if (isSecureRequest(req)) {
+    return `${base}; SameSite=None; Secure; Partitioned`;
+  }
+  return `${base}; SameSite=Lax`;
+}
+
+// --- Local Demo Auth Routes ---
+app.post('/api/demo/login', (req, res) => {
+  const email = String(req.body?.email || '').trim().toLowerCase();
+  const password = String(req.body?.password || '');
+  const user = DEMO_USERS[email];
+  if (!user || !safeCompare(password, DEMO_PASSWORD)) {
+    return res.status(401).json({
+      ok: false,
+      error: 'Invalid email or password. Use one of the demo credentials shown below.',
+    });
+  }
+  const token = crypto.randomBytes(24).toString('hex');
+  sessions.set(token, { user, createdAt: Date.now() });
+  res.setHeader('Set-Cookie', buildSessionCookie(req, token, 86400));
+  return res.json({ ok: true, token, user });
+});
+
+app.post('/api/demo/logout', (req, res) => {
+  const found = getSession(req);
+  if (found) sessions.delete(found.token);
+  res.setHeader('Set-Cookie', buildSessionCookie(req, '', 0));
+  return res.json({ ok: true, redirect_url: '/login' });
+});
+
+app.post('/api/logout/', (req, res) => {
+  const found = getSession(req);
+  if (found) sessions.delete(found.token);
+  res.setHeader('Set-Cookie', buildSessionCookie(req, '', 0));
+  return res.json({ ok: true, redirect_url: '/login' });
+});
+
+app.get('/api/demo/me', requireAuth, (req, res) => {
+  return res.json({ ok: true, user: req.demoSession.user });
+});
+
+// --- Real Kredily React SPA API Endpoints (Schema-Preserving, PII-Sanitized) ---
+app.get('/api/me/', requireAuth, (req, res) => {
+  const base = getSanitizedResponse('/api/me');
+  const data = base && base.isJson && base.body && base.body.data ? { ...base.body.data } : {};
+  const u = req.demoSession.user;
+  return res.json({
+    data: {
+      ...data,
+      id: u.id,
+      name: u.name,
+      logo: '',
+      dept: u.dept,
+      designation: u.designation,
+      role: u.role,
+      roleKey: u.roleKey,
+      isAdmin: u.isAdmin,
+      isCeo: u.isCeo,
+      isManager: u.isManager,
+      isKredilyOps: false,
+      isSubscriptionOps: false,
+      isSupportStaff: false,
+      org: { id: 'demo-org', name: 'Acme Technologies Pvt Ltd', logo: '' },
+    },
+  });
+});
+
+// Local interactive clock state merged cleanly into captured dashboard bootstrap schema
+app.get('/kapi/v1/company/dashboard/bootstrap/', requireAuth, (req, res) => {
+  const base = getSanitizedResponse(req.path);
+  if (!base || !base.isJson) return res.status(404).json({ status: 'error', error: 'Missing bootstrap schema' });
+  const payload = JSON.parse(JSON.stringify(base.body));
+  const u = req.demoSession.user;
+  const clk = clockStates.get(u.id) || { clocked_in: false, time_in: null };
+  if (payload.data && payload.data.shell) {
+    payload.data.shell.company_name = 'Acme Technologies Pvt Ltd';
+    payload.data.shell.company_logo = '';
+    payload.data.shell.company_domain = 'acme-demo.local';
+    payload.data.shell.employee_name = u.name;
+    payload.data.shell.employee_logo = '';
+    payload.data.shell.employee_designation = u.designation;
+    payload.data.shell.employee_department = u.dept;
+    payload.data.shell.role = u.roleKey;
+    payload.data.shell.role_display = u.role;
+    payload.data.shell.is_admin = u.isAdmin;
+  }
+  if (payload.data && payload.data.clock_status) {
+    payload.data.clock_status.clocked_in = clk.clocked_in;
+    payload.data.clock_status.time_in = clk.time_in;
+  }
+  return res.json(payload);
+});
+
+app.post('/kapi/v1/company/dashboard/clock/', requireAuth, (req, res) => {
+  const u = req.demoSession.user;
+  const cur = clockStates.get(u.id) || { clocked_in: false, time_in: null };
+  const next = cur.clocked_in
+    ? { clocked_in: false, time_in: null }
+    : { clocked_in: true, time_in: new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }) };
+  clockStates.set(u.id, next);
+  return res.json({ status: 'success', data: next, message: 'Updated' });
+});
+
+// Local in-memory UI tour/guide preferences per demo user (never HR mutations)
+const guideStates = new Map();
+const READ_ONLY_POST_PATHS = new Set([
+  '/kapi/v1/attendance/attendanceLog/get_dashboard_attendance_count',
+  '/kapi/v1/attendance/attendanceLog/admin_attendance_page',
+]);
+
+app.put('/kapi/v1/guide/state/', requireAuth, (req, res) => {
+  const u = req.demoSession.user;
+  const prev = guideStates.get(u.id) || {};
+  const next = req.body && typeof req.body === 'object' ? { ...prev, ...req.body } : prev;
+  guideStates.set(u.id, next);
+  return res.json({ status: 'success', data: { exists: true, data: next }, message: 'Updated' });
+});
+
+app.get('/kapi/v1/guide/state/', requireAuth, (req, res) => {
+  const u = req.demoSession.user;
+  const saved = guideStates.get(u.id);
+  if (saved) {
+    return res.json({ status: 'success', data: { exists: true, data: saved }, message: 'OK' });
+  }
+  const found = getSanitizedResponse('/kapi/v1/guide/state');
+  return res.json(found && found.isJson ? found.body : { status: 'success', data: { exists: false, data: {} }, message: 'OK' });
+});
+
+app.post('/kapi/v1/guide/events/', requireAuth, (req, res) => {
+  const events = req.body && Array.isArray(req.body.events) ? req.body.events.length : 0;
+  return res.json({ status: 'success', data: { accepted: events, dropped: 0 }, message: 'OK' });
+});
+
+app.get('/ai/website/widget.js', (_req, res) => {
+  res.type('application/javascript').send('/* unavailable in local preview */');
+});
+
+// Generic sanitized handler for all captured /kapi/*, /ai/*, /notifications/, /payroll/run_payroll/copy_override/
+app.use(['/kapi', '/ai', '/notifications', '/payroll/run_payroll'], (req, res, next) => {
+  if (req.method === 'GET' && req.baseUrl === '/notifications' && String(req.headers.accept || '').includes('text/html')) {
+    return next();
+  }
+  return requireAuth(req, res, () => {
+    const cleanPath = req.originalUrl.split('?')[0].replace(/\/+$/, '');
+    const isReadOnlyPost = req.method === 'POST' && READ_ONLY_POST_PATHS.has(cleanPath);
+    if (req.method !== 'GET' && !isReadOnlyPost) {
+      return res.status(501).json({
+        status: 'error',
+        message: 'Backend write endpoint unavailable in local reference capture.',
+      });
+    }
+    const found = getSanitizedResponse(cleanPath);
+    if (found) {
+      if (found.isJson) return res.json(found.body);
+      return res.type('text/plain').send(found.body);
+    }
+    return res.json({ status: 'success', data: {}, message: 'Not captured in reference archive' });
+  });
+});
+
+// Static assets ONLY from /public (NEVER expose /reference/!)
+// Mounted BEFORE SPA fallback with redirect:false & index:false so:
+// - /assets/*.js|css|svg|png serve actual Kredily bundles
+// - /assets (directory matching the HRMS Assets module route) falls through to SPA
+app.use(
+  express.static(publicDir, {
+    index: false,
+    redirect: false,
+    setHeaders: (res, filePath) => {
+      if (filePath.endsWith('.woff2')) {
+        res.setHeader('Content-Type', 'font/woff2');
+        res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+      } else if (filePath.endsWith('.webp')) {
+        res.setHeader('Content-Type', 'image/webp');
+      }
+    },
+  })
+);
+
+// Clean static marketing & login routes
+const staticHtmlRoutes = new Set([
+  '/login',
+  '/payroll-software',
+  '/attendance-management-system',
+  '/performance-management-software',
+]);
+
+// Known REAL Kredily React SPA routes (from index-BxvwRR6o.js route tree)
+const KREDILY_APP_PREFIXES = [
+  '/dashboard', '/onboarding', '/directory', '/people', '/company-profile', '/my-profile',
+  '/letters', '/insurance', '/exit', '/joining', '/joiners', '/attendance', '/leave',
+  '/timesheet', '/holiday', '/biometric', '/payroll', '/expense', '/assets', '/loans',
+  '/ca-inputs', '/peoplexp', '/verification', '/pms', '/hiring', '/learn', '/surveys',
+  '/wi', '/reports', '/statutory', '/kaihub', '/referrals', '/idstudio', '/settings',
+  '/subscription', '/my-gift-cards', '/notifications',
+];
+
+const STATIC_EXT_RE = /\.(js|mjs|css|png|jpg|jpeg|webp|gif|svg|ico|woff|woff2|ttf|otf|json|webmanifest|map|pdf|txt|xml)$/i;
+
+app.use((req, res, next) => {
+  if (req.method !== 'GET') return next();
+  const normalized = req.path.replace(/\/+$/, '') || '/';
+
+  if (normalized === '/') {
+    return res.sendFile(path.join(publicDir, 'index.html'));
+  }
+
+  if (staticHtmlRoutes.has(normalized)) {
+    const file = path.join(publicDir, normalized.slice(1), 'index.html');
+    if (fs.existsSync(file)) return res.sendFile(file);
+  }
+
+  // Serve the ACTUAL original Kredily React SPA entry HTML for all app routes
+  // (never intercept static asset files like /assets/index-*.js)
+  const isAppRoute =
+    !STATIC_EXT_RE.test(normalized) &&
+    KREDILY_APP_PREFIXES.some((p) => normalized === p || normalized.startsWith(p + '/'));
+  if (isAppRoute && fs.existsSync(realDashboardHtml)) {
+    return res.sendFile(realDashboardHtml);
+  }
+
+  next();
+});
+
+app.get('/favicon.ico', (_req, res) => {
+  res.sendFile(path.join(publicDir, 'favicon-32x32.png'));
+});
+
+app.get('/health', (_req, res) => {
+  res.json({ status: 'ok', app: 'kredily-original-spa' });
+});
+
+app.use((req, res) => {
+  if (req.accepts('html') && !req.path.includes('.')) {
+    return res.sendFile(path.join(publicDir, 'index.html'));
+  }
+  res.status(404).send('Not Found');
+});
+
+const server = app.listen(PORT, HOST, () => {
+  console.log(`Server running at http://${HOST}:${PORT}`);
+});
+
+server.on('error', (err) => {
+  console.error('Server error:', err);
+  process.exit(1);
+});

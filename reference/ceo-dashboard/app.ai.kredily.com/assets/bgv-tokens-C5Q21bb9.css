@@ -1,0 +1,38 @@
+:root {
+    --bgvx-accent: #5b5bf6;
+    --bgvx-accent-bg: #5b5bf61a;
+    --bgvx-ok: #0d8a63;
+    --bgvx-ok-bg: #0d8a631a;
+    --bgvx-bad: #c23030;
+    --bgvx-bad-bg: #c2303017;
+    --bgvx-warn: #a85f0a;
+    --bgvx-warn-bg: #a85f0a1c;
+    --bgvx-prog: #2563c9;
+    --bgvx-prog-bg: #2563c91a;
+    --bgvx-idle: #5f6474;
+    --bgvx-idle-bg: #5f64741a;
+    --bgvx-on-solid: #fff;
+    --bgvx-surface: #ffffff9e;
+    --bgvx-line: #0f121e17;
+    --bgvx-track: #0f121e1a
+}
+
+[data-theme=dark],
+[data-scene=night] {
+    --bgvx-accent: #8b7cff;
+    --bgvx-accent-bg: #8b7cff29;
+    --bgvx-ok: #34d399;
+    --bgvx-ok-bg: #34d39924;
+    --bgvx-bad: #f87171;
+    --bgvx-bad-bg: #f8717124;
+    --bgvx-warn: #fcd34d;
+    --bgvx-warn-bg: #fcd34d21;
+    --bgvx-prog: #93c5fd;
+    --bgvx-prog-bg: #93c5fd24;
+    --bgvx-idle: #a1a6b4;
+    --bgvx-idle-bg: #a1a6b41f;
+    --bgvx-on-solid: #0d0e12;
+    --bgvx-surface: #ffffff0d;
+    --bgvx-line: #ffffff1f;
+    --bgvx-track: #ffffff24
+}

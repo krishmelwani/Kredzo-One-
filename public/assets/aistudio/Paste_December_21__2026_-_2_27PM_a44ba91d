@@ -1,0 +1,816 @@
+# MASTER IMPLEMENTATION PROMPT: ROLE & PERMISSION MANAGER + EMPLOYEE + MANAGER DASHBOARDS
+
+## CRITICAL: UNDERSTAND THE COMPLETE REQUIREMENT BEFORE CODING
+
+I am developing a role-based HRMS application.
+
+I am attaching multiple ZIP files containing the original dashboard references, application resources, API captures and functionality. I am also attaching a screenshot of the Admin Roles interface and a permission matrix.
+
+Your task is to inspect these references and implement a complete, properly connected **Role & Permission Management System** in my existing application.
+
+This is a critical security and functionality requirement.
+
+I do not want a generic permission manager. I want the role assignment, employee access, manager access, dashboard switching and permissions to work together correctly.
+
+**There are three different concepts in this system:**
+
+1. Basic Employee access.
+2. Manager access.
+3. Admin roles and their additional permissions.
+
+Do not confuse these three concepts or combine them into one role.
+
+---
+
+# PART 1 – INSPECT ALL PROVIDED FILES FIRST
+
+Before making any changes, inspect all the attached ZIP files and the permission-manager screenshot.
+
+The provided files include:
+
+1. `ceo dashboard(2).zip`
+2. `dashboad of kd.zip`
+3. `main dashboard(1).zip`
+4. `app.ai.kredily.com(1).zip`
+5. `manager and employe dashboard.zip`
+6. Admin Roles screenshot and Permission Matrix.
+
+Inspect the files individually.
+
+Identify:
+
+- Original CEO dashboard resources.
+- Original Manager dashboard resources.
+- Original Employee dashboard resources.
+- Existing dashboard switching functionality.
+- Admin role assignment resources.
+- Employee profile resources.
+- Leave balance resources.
+- Leave application and approval resources.
+- Directory resources.
+- Attendance resources.
+- Existing role information and permission structures.
+- API request and response formats.
+- Relevant UI components, CSS, fonts, icons and assets.
+- Existing authentication and session architecture.
+
+Important reference resources found in the archives include:
+
+**Manager dashboard**
+
+`app.ai.kredily.com/kapi/v1/company/dashboard/manager/index.html`
+
+**Employee dashboard**
+
+`app.ai.kredily.com/kapi/v1/company/dashboard/employee/index.html`
+
+**Personal leave balance**
+
+`app.ai.kredily.com/kapi/v1/leave/balances/me/index.html`
+
+**Personal profile**
+
+`app.ai.kredily.com/kapi/v1/company/directory/me/index.html`
+
+**Leave requests**
+
+`app.ai.kredily.com/kapi/v1/leave/requests/index.html`
+
+**Admin role assignments**
+
+`app.ai.kredily.com/kapi/v1/company/profile/admins/index.html`
+
+Use the actual resources and inspect their contents.
+
+Do not assume that a captured API response is a live backend endpoint. Do not hardcode the sample data from the ZIP files. Integrate with the actual application's backend and preserve its existing architecture.
+
+---
+
+# PART 2 – UNDERSTAND THE COMPLETE ROLE ARCHITECTURE
+
+The system must support the following:
+
+<escape>1.</escape> **Basic Employee**
+
+Every newly created employee must automatically receive basic employee permissions.
+
+<escape>2.</escape> **Manager**
+
+An employee specifically designated as a Manager receives additional team-management access and a Manager dashboard.
+
+<escape>3.</escape> **Admin roles**
+
+The application supports these four admin roles:
+
+- CEO
+- HR Admin
+- Finance Admin
+- HR Executive
+
+Each admin role receives only its defined permissions.
+
+### Important distinction
+
+Manager is a separate designation from Admin Role.
+
+For example:
+
+- A normal employee has basic Employee access.
+- An employee marked as Manager has basic Employee access plus Manager access.
+- An employee assigned HR Admin has basic Employee access plus HR Admin permissions.
+- An employee assigned Finance Admin has basic Employee access plus Finance Admin permissions.
+
+Do not automatically assign someone an admin role just because they are a Manager.
+
+Do not automatically assign someone Manager permissions just because they are HR Admin.
+
+The employee's own self-service functionality must remain available alongside their additional authorised responsibilities.
+
+---
+
+# PART 3 – DEFAULT PERMISSIONS FOR EVERY NEW EMPLOYEE
+
+This is one of the most important requirements.
+
+Whenever a new employee account is created, and no Admin Role or Manager designation is assigned, the employee must automatically receive the following basic permissions.
+
+### Default Employee permissions
+
+| Capability | Default Employee |
+|---|---|
+| View own employee profile | Yes |
+| Edit permitted fields in own profile | Yes |
+| View own leave balance | Yes |
+| View own leave history | Yes |
+| Apply/submit leave requests | Yes |
+| View own leave request status | Yes |
+| View permitted employee directory information | Yes |
+| Access own Employee dashboard | Yes |
+| View own permitted attendance information | Yes |
+| View own permitted notifications and pending actions | Yes |
+| Approve other employees' leave | No |
+| View all sensitive employee information | No |
+| View all employee profiles and private records | No |
+| Access payroll administration | No |
+| Manage admin roles | No |
+| Access CEO dashboard | No |
+| Access Manager dashboard | No |
+
+### Important directory restriction
+
+Basic employees may access the employee directory only with the permitted fields and information.
+
+Do not interpret basic directory access as permission to view every employee's complete private profile.
+
+Sensitive information, PAN, bank details, salary, identity documents and other restricted information must remain protected.
+
+### Default behaviour
+
+When an employee is created:
+
+1. Create the employee account.
+2. Automatically apply the Basic Employee permission set.
+3. Assign no Admin Role by default.
+4. Assign no Manager designation by default.
+5. Give the employee access to their own Employee dashboard.
+6. Allow them to view their own leave balance.
+7. Allow them to apply for leave.
+8. Allow them to view their own profile and edit permitted fields.
+9. Allow access to the permitted directory.
+10. Do not expose administrative or managerial functionality.
+
+This must happen automatically for every new employee without manually assigning basic permissions.
+
+---
+
+# PART 4 – ADMIN ROLE MANAGER
+
+Implement the Admin Roles interface according to my attached screenshot.
+
+The interface must display four separate role cards:
+
+1. CEO
+2. HR Admin
+3. Finance Admin
+4. HR Executive
+
+Each card should show:
+
+- Role name.
+- Role abbreviation/icon.
+- Number of assigned employees.
+- Assignment scope.
+- Role description.
+- Payroll access badge.
+- Permission count.
+- Individual permissions.
+- Assigned employee information.
+- Assign button when unassigned.
+- Change/manage functionality when assigned.
+
+Preserve the original screenshot's layout, visual structure, spacing, typography, colours and card arrangement as closely as the supplied reference supports.
+
+Do not redesign the interface.
+
+## A. CEO ROLE
+
+CEO permissions:
+
+| Capability | CEO |
+|---|---|
+| View all employee profiles | Yes |
+| View sensitive info – PAN / IDs | Yes |
+| Edit employee profiles | Yes |
+| Approve attendance and leave | Yes |
+| Salary and bank details | Yes |
+| Payroll access | Yes |
+| Create/manage admins | Yes |
+| Attendance device and face setup | Yes |
+
+CEO has the highest administrative access in this permission structure.
+
+CEO must be able to assign and manage permitted admin roles.
+
+CEO role assignment must be protected. Do not allow an ordinary employee or another role to promote themselves to CEO.
+
+If the existing system supports only one CEO role holder, preserve that restriction.
+
+## B. HR ADMIN ROLE
+
+HR Admin permissions:
+
+| Capability | HR Admin |
+|---|---|
+| View all employee profiles | Yes |
+| View sensitive info – PAN / IDs | Yes |
+| Edit employee profiles | Yes |
+| Approve attendance and leave | Yes |
+| Salary and bank details | Yes |
+| Payroll access | Yes |
+| Create/manage admins | Yes |
+| Attendance device and face setup | No |
+
+HR Admin receives broad people-management and payroll access.
+
+However, HR Admin must not receive CEO-only attendance device and face setup permissions.
+
+HR Admin must not be able to assign the CEO role or grant permissions above its own authority.
+
+## C. FINANCE ADMIN ROLE
+
+Finance Admin permissions:
+
+| Capability | Finance Admin |
+|---|---|
+| View all employee profiles | No |
+| View sensitive info – PAN / IDs | Yes |
+| Edit employee profiles | No |
+| Approve attendance and leave | No |
+| Salary and bank details | Yes |
+| Payroll access | Yes |
+| Create/manage admins | No |
+| Attendance device and face setup | No |
+
+Finance Admin must receive access to the permitted salary, bank and payroll information.
+
+Finance Admin must not receive general HR profile editing, attendance approval or employee administration permissions.
+
+## D. HR EXECUTIVE ROLE
+
+HR Executive permissions:
+
+| Capability | HR Executive |
+|---|---|
+| View all employee profiles | Yes |
+| View sensitive info – PAN / IDs | Yes |
+| Edit employee profiles | Yes |
+| Approve attendance and leave | Yes |
+| Salary and bank details | No |
+| Payroll access | No |
+| Create/manage admins | No |
+| Attendance device and face setup | No |
+
+HR Executive can perform permitted people operations without payroll access.
+
+Sensitive information visibility must follow the exact permission matrix. Do not give HR Executive salary or bank details merely because they can view other employee profiles.
+
+### Important
+
+Use this matrix as the permission source of truth.
+
+Do not add additional permissions to any role.
+
+Do not assume that all Admin roles have the same access.
+
+Do not use a single `is_admin = true` flag to grant all administrative permissions.
+
+---
+
+# PART 5 – MANAGER DESIGNATION AND MANAGER DASHBOARD
+
+This is separate from the Admin Role Manager.
+
+A normal employee can be designated as a Manager.
+
+When a person is marked as Manager, they must receive:
+
+- Basic Employee permissions.
+- Manager dashboard access.
+- Team-specific information.
+- Team-management functionality.
+- Permitted leave and attendance approval access.
+- Team member information according to their reporting hierarchy.
+- Pending team approvals.
+
+The Manager dashboard must use the original Manager dashboard resources from:
+
+`manager and employe dashboard.zip`
+
+Important resources include:
+
+`app.ai.kredily.com/kapi/v1/company/dashboard/manager/index.html`
+
+`app.ai.kredily.com/kapi/v1/attendance/attendanceLog/manager_team_members/index.html`
+
+`app.ai.kredily.com/kapi/v1/leave/requests/index.html`
+
+Use the actual source files to identify the original Manager dashboard layout and functionality.
+
+### Manager dashboard information
+
+The reference includes:
+
+**Team snapshot**
+- Present employees.
+- Absent employees.
+- Employees on leave.
+- Work-from-home employees.
+- Total team members.
+
+**Team members**
+- Employee name.
+- Profile image where available.
+- Attendance status.
+- Check-in information where available.
+
+**Pending approvals**
+- Pending approval count.
+- Relevant team approval information.
+
+Implement only the actual functionality supported by the source and existing backend.
+
+### Manager must also retain Employee access
+
+A Manager is still an employee.
+
+Therefore, a Manager must also be able to:
+
+- View their own profile.
+- Edit permitted personal details.
+- View their own leave balance.
+- Apply for their own leave.
+- View their own leave history.
+- Access permitted employee directory information.
+- Use their own Employee dashboard.
+
+Do not remove Employee functionality when someone is designated as Manager.
+
+---
+
+# PART 6 – EMPLOYEE / MANAGER SWITCHING BUTTON
+
+This is a very important requirement.
+
+The Manager dashboard reference has a switching control at the top:
+
+- Employee
+- Manager
+
+Implement this switching functionality.
+
+### When an ordinary employee is created
+
+If the employee has not been designated as Manager:
+
+- Show the Employee dashboard.
+- Do not show the Manager dashboard.
+- Do not show the Manager switching option.
+- Provide the default Employee features automatically.
+
+### When an employee is designated as Manager
+
+Show the switching control at the top of the portal:
+
+<escape>[ Employee ] [ Manager ]</escape>
+
+**When Employee is selected:**
+
+Display the normal Employee dashboard.
+
+The Manager must see the same basic Employee features available to every other employee:
+
+- Own profile.
+- Own profile editing.
+- Own leave balance.
+- Leave application.
+- Leave history and status.
+- Permitted directory.
+- Own attendance information.
+- Own notifications and pending actions.
+
+**When Manager is selected:**
+
+Display the Manager dashboard.
+
+Show the additional team-management features and information the user is authorised to access.
+
+### Switching behaviour
+
+1. The Manager can switch between Employee and Manager.
+2. Switching must not log the user out.
+3. Switching must not unnecessarily reload the entire application.
+4. The selected dashboard should render immediately.
+5. Preserve the authenticated session.
+6. Keep the correct dashboard navigation and data.
+7. When Employee mode is selected, do not display Manager-only team data.
+8. When Manager mode is selected, display only the team information the Manager is authorised to see.
+
+### Very important restriction
+
+The Employee/Manager switch is for non-admin employees designated as Managers.
+
+Do not display this as an ordinary way for all employees to obtain Manager access.
+
+Do not confuse this switch with the CEO/Employee switch or Admin Role assignment.
+
+Admin roles must follow their own permission-based access and dashboard experience.
+
+---
+
+# PART 7 – ROLE ASSIGNMENT AND PERMISSIONS MUST UPDATE WITHOUT PAGE RELOAD
+
+This is one of the most critical requirements.
+
+When an authorised administrator changes an employee's role or permissions, the changes must take effect immediately in the application.
+
+Example:
+
+An ordinary employee is currently using the Employee dashboard.
+
+The CEO or authorised administrator assigns that employee the HR Admin role.
+
+After the role assignment is successfully saved:
+
+- The user's permission state must update immediately.
+- The authorised HR Admin features must become available.
+- The appropriate navigation items must appear.
+- The relevant HR Admin pages must become accessible.
+- The relevant approval functionality must become available.
+- Payroll functionality must become available according to the HR Admin permission matrix.
+- The user must not need to log out and log back in.
+- The user must not need to manually refresh the browser.
+
+The same behaviour must work when:
+
+- Assigning Finance Admin.
+- Assigning HR Executive.
+- Removing an Admin Role.
+- Changing an employee's Admin Role.
+- Promoting an employee to Manager.
+- Removing Manager designation.
+- Updating individual permissions where supported.
+
+### Technical implementation requirement
+
+Use the existing application's state/session architecture to update permissions reactively.
+
+After the backend confirms a role or permission change:
+
+1. Update the authenticated user's permission state.
+2. Recalculate available navigation.
+3. Update visible dashboard options.
+4. Re-evaluate route access.
+5. Update relevant feature controls.
+6. Refresh affected data only where necessary.
+7. Ensure the new permission state is consistent across the application.
+
+Use the existing state management solution if available.
+
+Do not introduce an unrelated state management system without need.
+
+### Security requirement
+
+The frontend must not grant access before the backend confirms the role assignment.
+
+The backend must validate every protected operation.
+
+If an admin role is removed, its permissions must be revoked immediately, including any previously accessible protected page or API.
+
+Do not rely only on hiding buttons or menu items.
+
+If a session or permission refresh is required by the existing backend, implement it without requiring the user to manually reload the application.
+
+If real-time cross-session updates require a WebSocket, event or polling mechanism that does not currently exist, inspect the architecture and implement the smallest reliable solution. Do not claim instant updates across different devices unless that is actually supported.
+
+---
+
+# PART 8 – PERMISSION MANAGER ACTIONS
+
+The Admin Roles interface must support the actual actions shown in the reference.
+
+### Assign
+
+When a role has no assigned employee:
+
+- Click Assign.
+- Open the appropriate employee selection interface.
+- Select an eligible employee.
+- Confirm the assignment.
+- Save the role assignment.
+- Update the assigned employee count and card.
+- Apply the new permissions after backend confirmation.
+
+### Change / Manage
+
+When a role already has an assigned employee:
+
+- Show the assigned employee.
+- Allow an authorised administrator to change the assignment.
+- Allow removal where permitted.
+- Confirm important changes before saving.
+- Update the role card immediately after successful saving.
+- Update the affected user's permission state.
+
+### Role assignment restrictions
+
+- Only authorised users can manage roles.
+- Ordinary employees cannot assign roles.
+- Managers cannot assign admin roles unless separately authorised.
+- Finance Admin and HR Executive cannot manage admin assignments.
+- HR Admin may manage only roles and assignments allowed by its authority.
+- No role can grant itself higher privileges.
+- Only the CEO can assign or transfer CEO authority, subject to the existing single-holder restriction.
+
+If an employee is removed from an admin role, they should retain their basic Employee permissions.
+
+If an employee is removed from Manager designation, they should retain their basic Employee permissions.
+
+Never delete the employee account just because a role assignment is removed.
+
+---
+
+# PART 9 – PROTECT SENSITIVE INFORMATION
+
+The permission matrix must be enforced at both frontend and backend levels.
+
+Examples:
+
+**Basic Employee**
+- Can view their own leave balance.
+- Cannot view another employee's private salary or bank details.
+
+**HR Executive**
+- Can view permitted employee profiles and sensitive PAN/ID information.
+- Cannot access salary and bank details.
+- Cannot access payroll.
+
+**Finance Admin**
+- Can view salary and bank details and access payroll.
+- Cannot edit general employee profiles or approve attendance and leave.
+
+**HR Admin**
+- Can access the people and payroll functionality explicitly allowed in the matrix.
+- Cannot access CEO-only attendance device and face setup.
+
+**CEO**
+- Has the full permissions listed in the matrix.
+
+Sensitive information must never be exposed merely because a page is hidden from the navigation.
+
+Check the backend response and API authorization too.
+
+---
+
+# PART 10 – DASHBOARD EXPERIENCE MUST MATCH THE USER'S ROLE
+
+The application must decide which dashboard and functionality to show based on the authenticated user's actual permissions and designation.
+
+Expected behaviour:
+
+| User type | Dashboard experience |
+|---|---|
+| Basic Employee | Employee dashboard |
+| Manager | Employee / Manager switching |
+| CEO | CEO-authorised experience |
+| HR Admin | HR Admin-authorised experience |
+| Finance Admin | Finance Admin-authorised experience |
+| HR Executive | HR Executive-authorised experience |
+
+Admin roles and Manager designation must remain separate.
+
+Every user must retain their own personal self-service features where authorised.
+
+Do not show all administrative modules to every user.
+
+Do not build the HR, Finance or HR Executive dashboard designs from imagination. Use the existing application resources and permissions to determine the correct experience. If a separate design or module has not yet been supplied, report it rather than inventing it.
+
+---
+
+# PART 11 – DATA AND FUNCTIONALITY INTEGRATION
+
+Use the existing APIs and backend.
+
+The reference archives contain sample responses for:
+
+- Employee dashboard statistics.
+- Personal leave balance.
+- Leave requests.
+- Manager team snapshot.
+- Manager team members.
+- Pending approvals.
+- Employee profile.
+- Admin role assignments.
+
+Understand these structures and connect the corresponding real application functionality.
+
+Do not:
+
+- Hardcode the captured employee names.
+- Hardcode the captured leave balances.
+- Hardcode sample approval counts.
+- Treat captured JSON files as live APIs.
+- Create fake payroll or attendance data.
+- Display fabricated permissions.
+- Use frontend-only role checks as security.
+
+The application must use the authenticated user's actual identity, assigned roles, team relationships and backend-authorised data.
+
+---
+
+# PART 12 – TEST ALL ROLE COMBINATIONS
+
+Do not declare completion without testing.
+
+### Test 1 – New basic employee
+
+Create a new employee without assigning an Admin Role or Manager designation.
+
+Verify:
+
+- Employee dashboard appears.
+- Own profile is accessible.
+- Permitted profile editing works.
+- Own leave balance is visible.
+- Leave application works.
+- Leave status is visible.
+- Permitted directory access works.
+- Manager dashboard is unavailable.
+- Admin functionality is unavailable.
+
+### Test 2 – Manager designation
+
+Take an existing basic employee and designate them as Manager.
+
+Verify:
+
+- Manager switch appears without manual reload.
+- Employee mode still works.
+- Manager mode works.
+- Team snapshot loads.
+- Team members are shown according to reporting hierarchy.
+- Pending approvals work.
+- Manager cannot access CEO-only functionality.
+
+Remove Manager designation and verify that Manager access disappears immediately while basic Employee access remains.
+
+### Test 3 – HR Admin
+
+Assign HR Admin to a basic employee.
+
+Verify:
+
+- HR Admin permissions become available without manual reload.
+- Employee self-service features remain available.
+- Employee profile management works.
+- Attendance and leave approvals work.
+- Payroll access works.
+- Admin role management works within the permitted authority.
+- Attendance device and face setup remains unavailable.
+
+### Test 4 – Finance Admin
+
+Verify:
+
+- Salary and bank information access works.
+- Payroll access works.
+- General employee profile editing is blocked.
+- Attendance and leave approvals are blocked.
+- Admin management is blocked.
+
+### Test 5 – HR Executive
+
+Verify:
+
+- Permitted employee profiles are accessible.
+- Sensitive PAN/ID information is accessible according to policy.
+- Employee profile editing works.
+- Attendance and leave approvals work.
+- Salary and bank details are blocked.
+- Payroll is blocked.
+- Admin management is blocked.
+
+### Test 6 – CEO
+
+Verify every permission in the CEO matrix, including attendance device and face setup.
+
+### Test 7 – Remove or change a role
+
+Change an employee's role while that employee is logged in.
+
+Verify that:
+
+- Old permissions are revoked.
+- New permissions become available.
+- Navigation updates.
+- Protected routes update.
+- Protected API requests enforce the new permissions.
+- No manual browser reload is required.
+
+### Test 8 – Security
+
+Attempt to access restricted functionality through:
+
+- Direct URLs.
+- Browser navigation.
+- API requests.
+- Previously opened pages.
+- Old permission state.
+
+Verify that unauthorised access is blocked by the backend.
+
+---
+
+# PART 13 – STRICT DESIGN AND DEVELOPMENT RULES
+
+1. Use my attached screenshot as the Admin Roles interface reference.
+2. Use the supplied ZIP files as the dashboard and functionality references.
+3. Preserve the existing application's design system.
+4. Do not invent additional role types.
+5. Do not add arbitrary permissions.
+6. Do not grant every employee administrative access.
+7. Do not confuse Manager designation with Admin Role.
+8. Do not remove basic Employee functionality when a person becomes a Manager or Admin.
+9. Do not require manual logout/login or page refresh for role updates.
+10. Do not break existing CEO dashboard functionality.
+11. Do not create fake backend APIs or fake data.
+12. Do not replace existing working components unnecessarily.
+13. Do not redesign the supplied interface.
+14. Do not claim functionality works without testing it.
+
+---
+
+# PART 14 – IMPLEMENTATION ORDER
+
+Follow this sequence:
+
+1. Inspect all attached files and the screenshot.
+2. Map the existing application architecture.
+3. Identify the existing role, permission and authentication implementation.
+4. Identify Employee and Manager dashboard resources.
+5. Identify the existing Admin Roles resources.
+6. Document the current permission structure.
+7. Implement default Employee permissions.
+8. Implement Manager designation separately from Admin Roles.
+9. Implement the Employee/Manager switch.
+10. Implement the four Admin Role permission sets.
+11. Implement role assignment, change and removal.
+12. Connect permissions to navigation, routes and backend APIs.
+13. Implement immediate permission updates without manual reload.
+14. Verify sensitive information restrictions.
+15. Test every role combination.
+16. Fix all related errors.
+17. Provide a completion report.
+
+Do not skip the inspection stage.
+
+---
+
+# FINAL NON-NEGOTIABLE REQUIREMENT
+
+The most important behaviour is this:
+
+**Every new employee automatically receives basic Employee access.**
+
+If that employee is later designated as a Manager, they receive Manager access while retaining their Employee dashboard and self-service features.
+
+If that employee is assigned an Admin Role, they receive only the permissions belonging to that particular role, while retaining their own authorised employee self-service features.
+
+When a role or permission is assigned, changed or removed, the application must update the user's available functionality immediately without requiring a manual page reload or logout/login.
+
+The permission manager must enforce the exact permission matrix supplied in my screenshot.
+
+**Do not let an ordinary employee, an incorrectly assigned employee or an unauthorised person gain access to CEO, HR Admin, Finance Admin, HR Executive or Manager functionality.**
+
+This is a security-critical part of my HRMS. Prioritise correct permissions, backend enforcement, accurate role switching and reliable functionality over speed.
+
+If any required backend functionality is missing from my current project, identify it and report it clearly. Do not silently invent a replacement.

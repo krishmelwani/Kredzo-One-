@@ -1,0 +1,57 @@
+import {
+    i as e
+} from "./chunk-aKtaBQYM.js";
+import {
+    t
+} from "./react-DxZHKUKd.js";
+import {
+    g as n,
+    t as r
+} from "./useStore-C_ggVIha.js";
+import {
+    t as i
+} from "./invariant-DEEwAagU.js";
+import {
+    t as a
+} from "./useRouter-CuzZg9k9.js";
+import {
+    n as o,
+    t as s
+} from "./matchContext-CtRatQWg.js";
+var c = e(t(), 1),
+    l = {
+        get: () => void 0,
+        subscribe: () => ({
+            unsubscribe: () => {}
+        })
+    };
+
+function u(e) {
+    let t = a(),
+        u = c.useContext(e.from ? s : o),
+        d = e.from ?? u,
+        f = d ? e.from ? t.stores.getRouteMatchStore(d) : t.stores.matchStores.get(d) : void 0,
+        p = c.useRef(void 0);
+    return r(f ?? l, r => {
+        if ((e.shouldThrow ?? !0) && !r && i(), r === void 0) return;
+        let a = e.select ? e.select(r) : r;
+        if (e.structuralSharing ?? t.options.defaultStructuralSharing) {
+            let e = n(p.current, a);
+            return p.current = e, e
+        }
+        return a
+    })
+}
+
+function d(e) {
+    return u({
+        from: e.from,
+        strict: e.strict,
+        shouldThrow: e.shouldThrow,
+        structuralSharing: e.structuralSharing,
+        select: t => e.select ? e.select(t.search) : t.search
+    })
+}
+export {
+    u as n, d as t
+};

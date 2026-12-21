@@ -1,0 +1,314 @@
+.ps-preview {
+    color: #000;
+    font-family: Open Sans, sans-serif;
+    background: #fff !important
+}
+
+.ps-preview * {
+    box-sizing: border-box
+}
+
+.ps-preview,
+.ps-preview .ps-wrapper,
+.ps-preview table,
+.ps-preview thead,
+.ps-preview tbody,
+.ps-preview tr,
+.ps-preview td,
+.ps-preview th {
+    background-color: #fff !important;
+    background-image: none !important
+}
+
+.ps-preview :where(td, th, h1, h2, h3, h4, h5, h6, p, li, label, b, strong, small) {
+    color: inherit
+}
+
+.ps-preview .ps-body {
+    background: #fff
+}
+
+.ps-preview .img-fluid {
+    max-width: 100%;
+    height: auto
+}
+
+.ps-preview .ps-table-common {
+    table-layout: fixed;
+    border-collapse: collapse;
+    width: 100%;
+    height: 100%
+}
+
+.ps-preview .ps-table-common td,
+.ps-preview .ps-table-common th {
+    height: 100%
+}
+
+.ps-preview .ps-table-common.br {
+    border: 1px solid #000
+}
+
+.ps-preview .ps-table-common tr.header {
+    border-bottom: 1px solid #000;
+    font-weight: 600
+}
+
+.ps-preview .ps-table-common tr.footer {
+    border-top: 1px solid #000;
+    font-weight: 600
+}
+
+.ps-preview .ps-table-common.br>tbody>tr>td:first-child {
+    border-right: 1px solid #000
+}
+
+.ps-preview .half {
+    text-transform: capitalize;
+    width: 50%;
+    padding: 5px 0 5px 10px;
+    display: inline-block
+}
+
+.ps-preview .half-75 {
+    text-transform: capitalize;
+    width: 75%;
+    padding: 5px 0 5px 10px;
+    display: inline-block
+}
+
+.ps-preview .half-25 {
+    text-transform: capitalize;
+    width: 25%;
+    padding: 5px 0 5px 10px;
+    display: inline-block
+}
+
+.ps-preview .half-2 {
+    text-transform: capitalize;
+    width: 25%;
+    padding: 5px 0;
+    display: inline-block
+}
+
+.ps-preview .half:last-child,
+.ps-preview .half-2:last-child,
+.ps-preview .half-25:last-child,
+.ps-preview .half-75:last-child {
+    padding: 5px 10px 5px 0
+}
+
+.ps-preview .semibold {
+    font-weight: 600
+}
+
+.ps-preview .ps-company-logo {
+    max-height: 100px
+}
+
+.ps-preview .ps-company-title-wrapper {
+    width: 100%
+}
+
+.ps-preview .ps-main-title {
+    margin: 10px 0;
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1
+}
+
+.ps-preview .ps-main-address {
+    font-size: 16px
+}
+
+.ps-preview .ps-time-period {
+    text-align: center;
+    margin: 30px 0 20px;
+    font-size: 22px;
+    font-weight: 400
+}
+
+.ps-preview .ps-wrapper-footer {
+    width: 100%;
+    padding-bottom: 10px;
+    padding-left: 20px;
+    padding-right: 20px
+}
+
+.ps-preview .amount-text {
+    text-transform: capitalize;
+    padding: 5px 10px 5px 0;
+    font-style: italic
+}
+
+.ps-preview hr.ps-hr {
+    border: 0;
+    border-top: 1px solid #000;
+    margin: 10px 0
+}
+
+.ps-preview .text-center {
+    text-align: center
+}
+
+.ps-preview .text-right {
+    text-align: right
+}
+
+.ps-preview .text-left {
+    text-align: left
+}
+
+.ps-preview .m-0 {
+    margin: 0
+}
+
+.ps-preview .br-0 {
+    border-right: none
+}
+
+.ps-preview .float-right {
+    float: right
+}
+
+.ps-preview .bt {
+    border-top: 1px solid #000
+}
+
+.ps-preview .ps-wrapper {
+    font-family: Open Sans;
+    font-size: 16px;
+    position: relative
+}
+
+.ps-preview .format-min-half-fix .half:first-child {
+    width: 45% !important
+}
+
+.ps-preview .format-min-half-fix .half:last-child {
+    width: 55% !important
+}
+
+.ps-preview .d-flex {
+    display: flex
+}
+
+.ps-preview .h-100 {
+    height: 100%
+}
+
+.ps-preview .wordBreak {
+    word-break: break-all
+}
+
+.ps-preview .whitespace-normal {
+    white-space: normal
+}
+
+.ps-preview .footer-placeholder {
+    color: #aaa;
+    font-style: italic
+}
+
+.ps-preview .kredily-branding .brand-name {
+    font-size: 16px
+}
+
+.ps-preview .kredily-branding .gap img {
+    vertical-align: middle;
+    width: 120px;
+    height: 16px
+}
+
+.ps-preview .clearfix:after {
+    content: "";
+    clear: both;
+    display: table
+}
+
+.ps-preview .ps-row {
+    align-items: flex-start;
+    position: relative
+}
+
+.ps-preview .ps-row .half {
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+    flex: 0 0 50%;
+    min-width: 0
+}
+
+.ps-preview .ps-row-edit {
+    padding-right: 112px
+}
+
+.ps-preview .ps-row-controls {
+    align-items: center;
+    gap: 5px;
+    padding-right: 8px;
+    display: inline-flex;
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%)
+}
+
+.ps-preview .btn.bs.bxs {
+    width: 24px;
+    height: 24px;
+    color: var(--ink-muted, #6b7280);
+    cursor: pointer;
+    background: #ffffffe6;
+    border: 1px solid #0f121e1f;
+    border-radius: 6px;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    font-size: 12px;
+    line-height: 1;
+    transition: all .12s;
+    display: inline-flex
+}
+
+.ps-preview .btn.bs.bxs:hover {
+    color: var(--accent, #5b6cff);
+    border-color: var(--accent, #5b6cff);
+    background: #fff
+}
+
+.ps-preview select.p2-cfg-input {
+    color: var(--accent, #5b6cff);
+    cursor: pointer;
+    background: #5b6cff0a;
+    border: 1px dashed #5b6cff80;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-family: inherit;
+    font-size: 12px
+}
+
+.ps-preview select.p2-cfg-input:hover {
+    background: #5b6cff14
+}
+
+.ps-preview select.p2-cfg-input:disabled {
+    color: var(--ink-muted, #9ca3af);
+    cursor: default;
+    background: 0 0;
+    border-style: solid;
+    border-color: #0f121e14
+}
+
+.ps-preview input.p2-cfg-input {
+    background: #fff;
+    border: 1px solid #0f121e26;
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-family: inherit
+}
+
+.ps-preview input.p2-cfg-input:focus {
+    border-color: var(--accent, #5b6cff);
+    outline: none;
+    box-shadow: 0 0 0 3px #5b6cff1f
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+<defs><linearGradient id="sky" x1="0.1" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#CFEDFF"></stop><stop offset="0.55" stop-color="#7FC4F2"></stop><stop offset="1" stop-color="#3E7BD6"></stop></linearGradient>
+<radialGradient id="hl" cx="0.28" cy="0.18" r="0.95"><stop offset="0" stop-color="#fff" stop-opacity="0.5"></stop><stop offset="0.4" stop-color="#fff" stop-opacity="0.12"></stop><stop offset="0.65" stop-color="#fff" stop-opacity="0"></stop></radialGradient>
+<clipPath id="tc"><rect width="600" height="600" rx="150"></rect></clipPath></defs>
+<g clip-path="url(#tc)"><rect width="600" height="600" fill="url(#sky)"></rect><rect width="600" height="600" fill="url(#hl)"></rect>
+<circle cx="300" cy="300" r="162" fill="none" stroke="#ffffff" stroke-width="66" opacity="0.97"></circle>
+<circle cx="414" cy="186" r="54" fill="#EF233C" stroke="rgba(255,255,255,0.85)" stroke-width="15"></circle></g>
+</svg>

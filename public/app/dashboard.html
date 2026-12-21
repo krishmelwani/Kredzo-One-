@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en" data-scene="morning" data-weather="clear">
+
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="96x96" href="/favicon-96x96.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#4f46e5" />
+    <title>Kredily</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <!-- Open Sans: used by the Django payslip templates so the format previews match exactly -->
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        var TOKEN_KEY = 'kredily_demo_token';
+        var API_PREFIX_RE = /^\/(api|kapi|ai|notifications|payroll\/run_payroll)(\/|$|\?)/;
+        try {
+          var origFetch = window.fetch.bind(window);
+          var wrappedFetch = function (input, init) {
+            var urlStr = typeof input === 'string' ? input : (input && input.url) || '';
+            var rel = urlStr;
+            try {
+              if (/^https?:\/\//i.test(urlStr)) {
+                var u = new URL(urlStr, window.location.origin);
+                if (u.origin !== window.location.origin) return origFetch(input, init);
+                rel = u.pathname + u.search;
+              }
+            } catch (_) {}
+            if (!API_PREFIX_RE.test(rel)) return origFetch(input, init);
+            var token = null;
+            try { token = localStorage.getItem(TOKEN_KEY); } catch (_) {}
+            var nextInit = init ? Object.assign({}, init) : {};
+            var headers = new Headers(nextInit.headers || (typeof input !== 'string' && input && input.headers) || undefined);
+            if (token && !headers.has('Authorization')) {
+              headers.set('Authorization', 'Bearer ' + token);
+            }
+            nextInit.headers = headers;
+            var promise = origFetch(input, nextInit);
+            if (/^\/api\/(demo\/)?logout(\/|$|\?)/.test(rel)) {
+              promise.finally(function () {
+                try { localStorage.removeItem(TOKEN_KEY); } catch (_) {}
+              });
+            } else if (/^\/api\/me(\/|$|\?)/.test(rel)) {
+              promise.then(function (resp) {
+                if (resp && resp.status === 401) {
+                  try { localStorage.removeItem(TOKEN_KEY); } catch (_) {}
+                }
+              }).catch(function () {});
+            }
+            return promise;
+          };
+          var desc = Object.getOwnPropertyDescriptor(window, 'fetch');
+          if (!desc || desc.writable || desc.set) {
+            window.fetch = wrappedFetch;
+          } else if (desc.configurable) {
+            Object.defineProperty(window, 'fetch', {
+              value: wrappedFetch,
+              writable: true,
+              configurable: true,
+            });
+          }
+        } catch (_) {}
+
+        // Live permission-change listener: pushes instant role/Manager updates without logout or reload
+        try {
+          var lastPermVersion = null;
+          var sseUrl = '/api/permissions/stream';
+          var tok = null;
+          try { tok = localStorage.getItem(TOKEN_KEY); } catch (_) {}
+          if (tok) sseUrl += '?token=' + encodeURIComponent(tok);
+          if (typeof EventSource !== 'undefined') {
+            var es = new EventSource(sseUrl, { withCredentials: true });
+            es.addEventListener('permissions', function (ev) {
+              try {
+                var data = JSON.parse(ev.data || '{}');
+                if (typeof data.permVersion === 'number') {
+                  if (lastPermVersion !== null && data.permVersion !== lastPermVersion) {
+                    window.dispatchEvent(new CustomEvent('kredily:refresh-auth', { detail: data }));
+                  }
+                  lastPermVersion = data.permVersion;
+                }
+              } catch (_) {}
+            });
+            es.onerror = function () {
+              try {
+                if (es.readyState === 2) es.close();
+              } catch (_) {}
+            };
+          }
+        } catch (_) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-BxvwRR6o.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/chunk-aKtaBQYM.js">
+    <link rel="modulepreload" crossorigin href="/assets/preload-helper-zJ_50EbN.js">
+    <link rel="modulepreload" crossorigin href="/assets/embedpdf-7TNsu-EA-DEjqxF4w.js">
+    <link rel="modulepreload" crossorigin href="/assets/react-DxZHKUKd.js">
+    <link rel="modulepreload" crossorigin href="/assets/react-dom-rMUovVdx.js">
+    <link rel="modulepreload" crossorigin href="/assets/jsx-runtime-BqYSgJeI.js">
+    <link rel="modulepreload" crossorigin href="/assets/dist-DjueOovs.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-BEDrRoWd.js">
+    <link rel="modulepreload" crossorigin href="/assets/circle-x-Jo4LPcZa.js">
+    <link rel="modulepreload" crossorigin href="/assets/info-B4YokhJs.js">
+    <link rel="modulepreload" crossorigin href="/assets/x-CKrXo3m_.js">
+    <link rel="modulepreload" crossorigin href="/assets/Toast-3fL0CG5X.js">
+    <link rel="modulepreload" crossorigin href="/assets/dist-CyobRlBJ2.js">
+    <link rel="modulepreload" crossorigin href="/assets/cn-BtRqtsxU.js">
+    <link rel="modulepreload" crossorigin href="/assets/check-C-6R51ME.js">
+    <link rel="modulepreload" crossorigin href="/assets/chevron-right-DIza4mfl.js">
+    <link rel="modulepreload" crossorigin href="/assets/ConfirmDialog-DgihC2Up.js">
+    <link rel="modulepreload" crossorigin href="/assets/Modal-C3p2NS52.js">
+    <link rel="modulepreload" crossorigin href="/assets/ui-DNbO7hJK.js">
+    <link rel="modulepreload" crossorigin href="/assets/useStore-C_ggVIha.js">
+    <link rel="modulepreload" crossorigin href="/assets/invariant-DEEwAagU.js">
+    <link rel="modulepreload" crossorigin href="/assets/ClientOnly-CA6E5ng8.js">
+    <link rel="modulepreload" crossorigin href="/assets/matchContext-CtRatQWg.js">
+    <link rel="modulepreload" crossorigin href="/assets/useRouter-CuzZg9k9.js">
+    <link rel="modulepreload" crossorigin href="/assets/utils-rDxfLf2W.js">
+    <link rel="modulepreload" crossorigin href="/assets/redirect-CeqMsKIL.js">
+    <link rel="modulepreload" crossorigin href="/assets/Match-dddoHV7C.js">
+    <link rel="modulepreload" crossorigin href="/assets/useQuery-DNYBQ5CA.js">
+    <link rel="modulepreload" crossorigin href="/assets/useInfiniteQuery-B4PVpg4n.js">
+    <link rel="modulepreload" crossorigin href="/assets/useMutation-BkznPyBG.js">
+    <link rel="modulepreload" crossorigin href="/assets/link-5quioLes.js">
+    <link rel="modulepreload" crossorigin href="/assets/useSearch-6ERlZQp-.js">
+    <link rel="modulepreload" crossorigin href="/assets/useNavigate-BdPvFcYt.js">
+    <link rel="modulepreload" crossorigin href="/assets/useParams-Cr0MHsT4.js">
+    <link rel="modulepreload" crossorigin href="/assets/route-ohC5rtM0.js">
+    <link rel="modulepreload" crossorigin href="/assets/lazyRouteComponent-C_Y_tH3O.js">
+    <link rel="modulepreload" crossorigin href="/assets/useLocation-UvCxe_KU.js">
+    <link rel="modulepreload" crossorigin href="/assets/useRouterState-BgxL1LA3.js">
+    <link rel="modulepreload" crossorigin href="/assets/schemas-0EXweDvc.js">
+    <link rel="modulepreload" crossorigin href="/assets/coerce-DnwQ4mW3.js">
+    <link rel="modulepreload" crossorigin href="/assets/client-CDgxSnfv.js">
+    <link rel="modulepreload" crossorigin href="/assets/useAuth-DkEkuI-s.js">
+    <link rel="modulepreload" crossorigin href="/assets/OrgLocaleProvider-DNA7X0rP.js">
+    <link rel="modulepreload" crossorigin href="/assets/KpiStrip-DyeyFTt5.js">
+    <link rel="modulepreload" crossorigin href="/assets/flags-cTElMGO7.js">
+    <link rel="modulepreload" crossorigin href="/assets/flags-NQsAO1qb.js">
+    <link rel="modulepreload" crossorigin href="/assets/anchors-4hyAoLnb.js">
+    <link rel="modulepreload" crossorigin href="/assets/api-J6LtgQA3.js">
+    <link rel="modulepreload" crossorigin href="/assets/use-pf-esi-C6GOz0sj.js">
+    <link rel="modulepreload" crossorigin href="/assets/use-scheduled-pay-items-B2ZbYG5l.js">
+    <link rel="modulepreload" crossorigin href="/assets/schemas-IsLlSFHx.js">
+    <link rel="modulepreload" crossorigin href="/assets/useDebounce-DbuPVcLN.js">
+    <link rel="stylesheet" crossorigin href="/assets/ui-CSx38OoV.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-DSN2e4W9.css">
+</head>
+
+<body>
+    <div id="root"></div>
+</body>
+
+</html>
