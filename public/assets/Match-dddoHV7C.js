@@ -339,6 +339,7 @@ var pe = e => {
     we = async (e, t, n, r, i) => {
         try {
             let a = e.router.getMatch(n);
+            if (!a) return;
             try {
                 L(i);
                 let o = i.options.loader,
@@ -409,7 +410,7 @@ var pe = e => {
                 try {
                     await we(e, t, a, n, u);
                     let r = e.router.getMatch(a);
-                    r._nonReactive.loaderPromise ?.resolve(), r._nonReactive.loadPromise ?.resolve(), r._nonReactive.loaderPromise = void 0, r._nonReactive.loadPromise = void 0
+                    r && (r._nonReactive.loaderPromise ?.resolve(), r._nonReactive.loadPromise ?.resolve(), r._nonReactive.loaderPromise = void 0, r._nonReactive.loadPromise = void 0)
                 } catch (t) {
                     j(t) && await e.router.navigate(t.options)
                 }
@@ -427,21 +428,25 @@ var pe = e => {
                 s = e.router.stores.matchesId.get()[n],
                 c = (s && e.router.stores.matchStores.get(s) || null) ?.routeId === o ? s : e.router.stores.matches.get().find(e => e.routeId === o) ?.id,
                 u = N(e, a);
+            if (!t) return e.matches[n];
             if (t._nonReactive.loaderPromise) {
                 if (t.status === `success` && !e.sync && !t.preload && d) return t;
                 await t._nonReactive.loaderPromise;
-                let n = e.router.getMatch(a),
-                    r = n._nonReactive.error || n.error;
+                let n = e.router.getMatch(a);
+                if (!n) return t;
+                let r = n._nonReactive.error || n.error;
                 r && F(e, n, r), n.status === `pending` && await i(u, t, c, n, l)
             } else {
                 let n = u && !e.router.stores.matchStores.has(a),
                     o = e.router.getMatch(a);
+                if (!o) return t;
                 o._nonReactive.loaderPromise = r(), n !== o.preload && e.updateMatch(a, e => ({ ...e,
                     preload: n
                 })), await i(u, t, c, o, l)
             }
         }
         let f = e.router.getMatch(a);
+        if (!f) return e.matches[n];
         c || (f._nonReactive.loaderPromise ?.resolve(), f._nonReactive.loadPromise ?.resolve(), f._nonReactive.loadPromise = void 0), clearTimeout(f._nonReactive.pendingTimeout), f._nonReactive.pendingTimeout = void 0, c || (f._nonReactive.loaderPromise = void 0), f._nonReactive.dehydrated = void 0;
         let p = c ? f.isFetching : !1;
         return p !== f.isFetching || f.invalid !== !1 ? (e.updateMatch(a, e => ({ ...e,
@@ -1548,6 +1553,7 @@ var Ue = new WeakMap,
                 let e = Date.now();
                 this.clearCache({
                     filter: t => {
+                        if (t.isFetching || t._nonReactive ?.loaderPromise) return !1;
                         let n = this.looseRoutesById[t.routeId];
                         if (!n.options.loader) return !0;
                         let r = (t.preload ? n.options.preloadGcTime ?? this.options.defaultPreloadGcTime : n.options.gcTime ?? this.options.defaultGcTime) ?? 300 * 1e3;

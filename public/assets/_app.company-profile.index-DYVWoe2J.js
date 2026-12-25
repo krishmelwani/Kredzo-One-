@@ -5440,7 +5440,7 @@ var At = e => {
             [`ESS Portal`, Z, Z, Z],
             [`Letter Generation`, Q, $(`₹30/user/mo`), Z],
             [`Asset Management`, Q, $(`₹10/user/mo`), Z],
-            [`Kredily Prime`, Z, Z, Z],
+            [`KredFlow Prime`, Z, Z, Z],
             [`Analytics & Reports`, Q, Z, Z],
             [`Konnect (Employee Social Network)`, Q, Z, Z],
             [`Automated ID / Visiting Card`, Z, Z, Z],

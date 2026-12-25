@@ -838,8 +838,8 @@ var qe = {
         resolved: `This chat was resolved by the support team.`,
         closed: `This chat was closed by the support team.`
     },
-    N = `Kredily Support`,
-    Je = `You're back with Kai. Ask for a human again any time.`,
+    N = `KredFlow Support`,
+    Je = `You're back with Kia. Ask for a human again any time.`,
     Ye = new Set([`resolved`, `closed`]);
 
 function P(e) {
@@ -1640,7 +1640,7 @@ var U = s((e, t) => ({
                             humanHandling: !0
                         }), s({
                             system: !0,
-                            content: t().messages.find(e => e.id === o) ?.content ? `A support agent has joined, so Kai's answer was withdrawn. Your message was sent to them — their replies will appear here.` : `Your message was sent to the support team. Their replies will appear here.`
+                            content: t().messages.find(e => e.id === o) ?.content ? `A support agent has joined, so Kia's answer was withdrawn. Your message was sent to them — their replies will appear here.` : `Your message was sent to the support team. Their replies will appear here.`
                         });
                         break;
                     case `error`:

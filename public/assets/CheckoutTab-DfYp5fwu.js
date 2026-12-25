@@ -381,7 +381,7 @@ function S() {
                                     amount: e.amount_paisa,
                                     currency: e.currency,
                                     order_id: e.razorpay_order_id,
-                                    name: `Kredily`,
+                                    name: `KredFlow`,
                                     description: k(e.intent),
                                     theme: {
                                         color: `#5b5bff`
@@ -549,7 +549,7 @@ function O({
 }
 
 function k(e) {
-    return e === `plan_upgrade` ? `Kredily plan upgrade` : e === `addon` ? `Kredily add-ons` : e === `seats` ? `Kredily licences` : `Kredily subscription`
+    return e === `plan_upgrade` ? `KredFlow plan upgrade` : e === `addon` ? `KredFlow add-ons` : e === `seats` ? `KredFlow licences` : `KredFlow subscription`
 }
 
 function A({

@@ -1496,7 +1496,7 @@ function fn({
                 className: `b1`,
                 children: a ? (0, X.jsx)(`span`, {
                     className: `ltr-lh-powered`,
-                    children: `Powered by Kredily`
+                    children: `Powered by KredFlow`
                 }) : null
             }), (0, X.jsx)(`div`, {
                 className: `c1`

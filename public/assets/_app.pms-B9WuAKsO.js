@@ -177,7 +177,7 @@ var re = [{
         items: [{
             key: `payroll`,
             title: `Payroll rating handoff`,
-            hint: `Final rating + recommended range → Kredily Payroll. Payroll owns bands, % and letters.`
+            hint: `Final rating + recommended range → KredFlow Payroll. Payroll owns bands, % and letters.`
         }, {
             key: `promo`,
             title: `Talent: promotion & succession`,
@@ -16507,7 +16507,7 @@ function uu({
                 }), ` ratings + recommended ranges (your bands below); Payroll’s Increment Letter reads them through the `, (0, W.jsx)(`code`, {
                     children: `{{ pms … }}`
                 }), ` tags — HR adds those tags to the Increment Letter template in Letters; Payroll gets no salary proposal from PMS. `, (0, W.jsx)(`b`, {
-                    children: `Kredily Payroll owns`
+                    children: `KredFlow Payroll owns`
                 }), ` the actual %, payout & letter delivery. Push opens once calibration is locked and stays open after HR sign-off.`]
             })]
         }), (0, W.jsxs)(Y, {
@@ -16676,7 +16676,7 @@ function uu({
             onOpenChange: e => !e && l(null),
             icon: `📄`,
             title: `Increment letter — preview`,
-            subtitle: `Rendered by Kredily Payroll from its own template. Payroll owns final delivery.`,
+            subtitle: `Rendered by KredFlow Payroll from its own template. Payroll owns final delivery.`,
             footer: (0, W.jsxs)(`div`, {
                 style: {
                     display: `flex`,
@@ -21217,7 +21217,7 @@ function Vd({
                     children: `Refused — already handed off.`
                 }), ` `, E ?.subject, `’s rating `, (0, W.jsxs)(`b`, {
                     children: [p.pushed_rating ?? `—`, ` / `, b]
-                }), ` (v`, p.version, `) was pushed to Kredily Payroll`, p.pushed_at ? ` on ${new Date(p.pushed_at).toLocaleDateString(`en-IN`,{day:`2-digit`,month:`short`,year:`numeric`})}` : ``, `; Payroll’s copy is authoritative (D4).`, (0, W.jsxs)(`label`, {
+                }), ` (v`, p.version, `) was pushed to KredFlow Payroll`, p.pushed_at ? ` on ${new Date(p.pushed_at).toLocaleDateString(`en-IN`,{day:`2-digit`,month:`short`,year:`numeric`})}` : ``, `; Payroll’s copy is authoritative (D4).`, (0, W.jsxs)(`label`, {
                     style: {
                         display: `flex`,
                         gap: 8,

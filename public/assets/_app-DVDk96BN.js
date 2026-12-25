@@ -1330,11 +1330,11 @@ function On({
         children: [(0, X.jsx)(`b`, {
             children: `No guide for that yet`
         }), r ? (0, X.jsxs)(X.Fragment, {
-            children: [`Kai can answer from your own data, or do it for you.`, (0, X.jsx)(`br`, {}), (0, X.jsx)(`br`, {}), (0, X.jsxs)(`button`, {
+            children: [`Kia can answer from your own data, or do it for you.`, (0, X.jsx)(`br`, {}), (0, X.jsx)(`br`, {}), (0, X.jsxs)(`button`, {
                 type: `button`,
                 className: `gd-b pri`,
                 onClick: () => n(e),
-                children: [`✦ Ask Kai about ‘`, e, `’`]
+                children: [`✦ Ask Kia about ‘`, e, `’`]
             })]
         }) : `Try other words, or open the Help centre below.`]
     })
@@ -1927,7 +1927,7 @@ function Wn() {
                             color: `var(--gd-muted)`,
                             marginRight: `auto`
                         },
-                        children: `Ask a person from our support team to join your Kai chat?`
+                        children: `Ask a person from our support team to join your Kia chat?`
                     }), (0, X.jsx)(`button`, {
                         type: `button`,
                         className: `gd-mini`,
@@ -1946,7 +1946,7 @@ function Wn() {
                         type: `button`,
                         className: `gd-mini`,
                         onClick: () => w(),
-                        children: `✦ Ask Kai`
+                        children: `✦ Ask Kia`
                     }), (0, X.jsx)(`button`, {
                         type: `button`,
                         className: `gd-mini`,
@@ -2815,7 +2815,7 @@ function Sr({
                 type: `button`,
                 className: `gd-pop-kai`,
                 onClick: a,
-                children: `✦ Let Kai do this`
+                children: `✦ Let Kia do this`
             }), (0, X.jsxs)(`div`, {
                 className: `gd-pop-foot`,
                 children: [(0, X.jsx)(`button`, {
@@ -2899,7 +2899,7 @@ function Sr({
             type: `button`,
             className: `gd-pop-kai`,
             onClick: a,
-            children: `✦ Let Kai do this`
+            children: `✦ Let Kia do this`
         }), (0, X.jsxs)(`div`, {
             className: `gd-pop-foot`,
             children: [(0, X.jsx)(`div`, {
@@ -4439,16 +4439,16 @@ var xi = () => [{
     title: `Hiring OS · ATS (Preview)`,
     feature: `hiring`
 }] : [], ...D(`kaihub.v2`) ? [{
-    label: `Kai Hub`,
+    label: `Kia Hub`,
     href: `/kaihub`,
     icon: ui,
-    title: `Kai Hub · AI Credits & Metering (Preview)`,
+    title: `Kia Hub · AI Credits & Metering (Preview)`,
     feature: `kaihub`
 }] : [], ...D(`referrals.v2`) ? [{
     label: `Referrals`,
     href: `/referrals`,
     icon: Ci,
-    title: `Referrals — Kredily Circle referral engine`,
+    title: `Referrals — KredFlow Circle referral engine`,
     feature: `referral`
 }] : [], ...D(`idstudio.v2`) ? [{
     label: `ID Studio`,
@@ -4570,26 +4570,26 @@ var Ei = () => [...D(`wi.v2`) ? [{
         href: `/staff/communications`,
         icon: hi,
         badge: `Internal`,
-        title: `Kredily Internal · campaigns, flows & nudges across all accounts`,
+        title: `KredFlow Internal · campaigns, flows & nudges across all accounts`,
         showForOps: `isKredilyOps`
     }] : [], {
         label: `Subscription`,
         href: `/staff/subscription`,
         icon: gi,
         badge: `Internal`,
-        title: `Kredily Internal · billing, invoices & plan changes across all accounts`,
+        title: `KredFlow Internal · billing, invoices & plan changes across all accounts`,
         showForOps: `isSubscriptionOps`
     }, {
-        label: `Kai Desk`,
+        label: `Kia Desk`,
         href: `/staff/kai-desk`,
         icon: _i,
         badge: `Internal`,
-        title: `Kredily Internal · escalated Kai chats across all accounts`,
+        title: `KredFlow Internal · escalated Kia chats across all accounts`,
         showForOps: `isSupportStaff`
     }],
     Di = new Set([`/company-profile`, `/my-profile`, `/letters`, `/verification`, `/joining`]),
     Oi = (e, t) => t !== `prejoinee` || Di.has(e),
-    ki = [`Overview`, `Core HR`, `Time & Attendance`, `Payroll & Expenses`, `Talent`, `Insights & Reports`, `Administration`, `Kredily Internal`, `More`],
+    ki = [`Overview`, `Core HR`, `Time & Attendance`, `Payroll & Expenses`, `Talent`, `Insights & Reports`, `Administration`, `KredFlow Internal`, `More`],
     Ai = {
         "/dashboard": `Overview`,
         "/onboarding": `Core HR`,
@@ -4625,9 +4625,9 @@ var Ei = () => [...D(`wi.v2`) ? [{
         "/referrals": `Administration`,
         "/settings": `Administration`,
         "/subscription": `Administration`,
-        "/staff/communications": `Kredily Internal`,
-        "/staff/subscription": `Kredily Internal`,
-        "/staff/kai-desk": `Kredily Internal`
+        "/staff/communications": `KredFlow Internal`,
+        "/staff/subscription": `KredFlow Internal`,
+        "/staff/kai-desk": `KredFlow Internal`
     },
     ji = {
         dawn: `🌅`,
@@ -5051,10 +5051,10 @@ function Ui() {
                     className: `s-name-wrap`,
                     children: [(0, X.jsx)(`span`, {
                         className: `s-name`,
-                        children: e ?.org.name || `Kredily`
+                        children: e ?.org.name || `KredFlow`
                     }), (0, X.jsx)(`span`, {
                         className: `s-client-sub`,
-                        children: `Powered by Kredily`
+                        children: `Powered by KredFlow`
                     })]
                 })]
             }), (0, X.jsx)(`nav`, {
@@ -5187,7 +5187,7 @@ function Ui() {
                     children: (0, X.jsx)(di, {})
                 }), (0, X.jsx)(`div`, {
                     className: `t-brand`,
-                    title: `Kredily HRMS`,
+                    title: `KredFlow Technologies HRMS`,
                     children: (0, X.jsx)(yt, {})
                 }), (0, X.jsxs)(`button`, {
                     type: `button`,
@@ -5464,7 +5464,7 @@ function Gi({
         },
         children: [(0, X.jsx)(`img`, {
             src: xt,
-            alt: `Kredily`,
+            alt: `KredFlow`,
             style: {
                 height: 36,
                 opacity: .9
@@ -5475,14 +5475,14 @@ function Gi({
                 fontWeight: 600,
                 margin: 0
             },
-            children: `Use the Kredily app`
+            children: `Use the KredFlow app`
         }), (0, X.jsx)(`p`, {
             style: {
                 color: `#666`,
                 margin: 0,
                 maxWidth: 320
             },
-            children: `This app is for company admins. Open the Kredily app for attendance, leave and payslips.`
+            children: `This app is for company admins. Open the KredFlow app for attendance, leave and payslips.`
         }), (0, X.jsx)(`a`, {
             href: Xe(),
             style: {
@@ -5493,7 +5493,7 @@ function Gi({
                 textDecoration: `none`,
                 fontWeight: 600
             },
-            children: `Open the Kredily app`
+            children: `Open the KredFlow app`
         }), (0, X.jsx)(`a`, {
             href: `/accounts/logout/`,
             style: {

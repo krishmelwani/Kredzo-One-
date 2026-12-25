@@ -2587,7 +2587,7 @@ function st({
             className: `p2-ai-body`,
             children: [(0, q.jsx)(`div`, {
                 className: `p2-ai-label`,
-                children: `Kai · Asset Assistant`
+                children: `Kia · Asset Assistant`
             }), (0, q.jsx)(`div`, {
                 className: `p2-ai-text`,
                 children: n

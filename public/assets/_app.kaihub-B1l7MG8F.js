@@ -40,7 +40,7 @@ function s() {
             style: {
                 margin: `0 0 16px`
             },
-            children: `Kai Hub`
+            children: `Kia Hub`
         }), (0, r.jsx)(`div`, {
             style: {
                 display: `flex`,

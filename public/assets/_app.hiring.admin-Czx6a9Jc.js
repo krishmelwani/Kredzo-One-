@@ -213,7 +213,7 @@ function S({
                             label: `Exp (months)`
                         }, {
                             key: `score`,
-                            label: `Kai Fit`
+                            label: `Kia Fit`
                         }, {
                             key: `createdAt`,
                             label: `Applied`
@@ -286,7 +286,7 @@ function S({
                         className: `atsx-pill`,
                         children: `ATS`
                     }), (0, y.jsx)(`p`, {
-                        children: `· Pipeline · Candidates · Interviews · Kai`
+                        children: `· Pipeline · Candidates · Interviews · Kia`
                     })]
                 }), (0, y.jsxs)(`div`, {
                     className: `atsx-hdr-actions`,
@@ -297,7 +297,7 @@ function S({
                             to: `/hiring/admin/candidates`,
                             search: {}
                         }),
-                        children: `✦ Kai Search`
+                        children: `✦ Kia Search`
                     }), (0, y.jsx)(`button`, {
                         type: `button`,
                         className: `btn bs bsm`,

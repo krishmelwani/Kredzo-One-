@@ -77,7 +77,7 @@ function b({
                 onError: e => {
                     k(!1), n({
                         variant: `error`,
-                        title: e instanceof Error ? e.message : `Kai Auto-Pilot is unavailable right now`
+                        title: e instanceof Error ? e.message : `Kia Auto-Pilot is unavailable right now`
                     })
                 }
             })
@@ -182,7 +182,7 @@ function b({
                 className: `btn bp bsm`,
                 disabled: D.isPending,
                 onClick: M,
-                children: D.isPending ? `✦ Kai is ranking…` : `✦ Auto-Pilot`
+                children: D.isPending ? `✦ Kia is ranking…` : `✦ Auto-Pilot`
             })]
         }), (0, v.jsx)(`div`, {
             className: `atsx-kanban`,
@@ -237,7 +237,7 @@ function b({
                                     pct: n.score
                                 }), (n.score ?? 0) >= 90 ? (0, v.jsx)(`span`, {
                                     className: `atsx-kpick`,
-                                    children: `Kai Pick`
+                                    children: `Kia Pick`
                                 }) : null, (0, v.jsx)(p, {
                                     days: y(n.createdAt),
                                     stage: n.stage

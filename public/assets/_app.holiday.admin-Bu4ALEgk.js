@@ -840,7 +840,7 @@ function K({
                     color: `var(--ink-muted)`,
                     marginBottom: `9px`
                 },
-                children: `Tick from Kredily’s curated list or from your own holiday list. Master dates can be overridden here; your own holidays are dated by their Holiday List entry.`
+                children: `Tick from KredFlow’s curated list or from your own holiday list. Master dates can be overridden here; your own holidays are dated by their Holiday List entry.`
             }), (0, z.jsx)(`div`, {
                 style: {
                     maxHeight: `290px`,
@@ -863,7 +863,7 @@ function K({
                         className: `hol-pick-sec`,
                         children: [(0, z.jsx)(`span`, {
                             className: `hol-pick-sec-n`,
-                            children: `Kredily master list`
+                            children: `KredFlow master list`
                         }), (0, z.jsxs)(`span`, {
                             className: `hol-pick-sec-c`,
                             children: [N, ` of `, T.length]
@@ -873,7 +873,7 @@ function K({
                             fontSize: `11.5px`,
                             color: `var(--ink-muted)`
                         },
-                        children: v.data ?.available_years ?.length === 0 ? `No master holiday list has been published yet. Pick from your own holiday list below, or ask Kredily to publish the master list.` : `No holidays are published in the master list for ${m}. Pick another year, or use your own holiday list below.`
+                        children: v.data ?.available_years ?.length === 0 ? `No master holiday list has been published yet. Pick from your own holiday list below, or ask KredFlow to publish the master list.` : `No holidays are published in the master list for ${m}. Pick another year, or use your own holiday list below.`
                     }) : T.map(e => {
                         let t = G(m, `m`, e.id),
                             n = k[t],
@@ -2726,7 +2726,7 @@ function ve({
                 label: `Calendar Rules`
             }, {
                 key: `kai`,
-                label: `✨ Kai`,
+                label: `✨ Kia`,
                 v2only: !0
             }],
             children: [n === `cal` && (0, z.jsx)(S, {

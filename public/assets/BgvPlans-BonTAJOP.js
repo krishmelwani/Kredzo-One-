@@ -212,7 +212,7 @@ function k({
     let a = t.data.bgv;
     if (!a || a.plans.length === 0) return (0, S.jsx)(`div`, {
         className: `bgvp-muted`,
-        children: `BGV plans are not on sale yet — contact Kredily to get started.`
+        children: `BGV plans are not on sale yet — contact KredFlow to get started.`
     });
     let o = a.plans.filter(e => w(a, e.code) > 0);
     return (0, S.jsxs)(`div`, {
@@ -245,7 +245,7 @@ function k({
             offer: a
         }) : null, n === !1 ? (0, S.jsx)(`div`, {
             className: `bgvp-muted`,
-            children: `Online purchase is switched off for your account — contact your Kredily account manager to change your BGV plan.`
+            children: `Online purchase is switched off for your account — contact your KredFlow account manager to change your BGV plan.`
         }) : null, r ? (0, S.jsx)(j, {
             offer: a,
             initialPlan: r,
@@ -655,7 +655,7 @@ function j({
                         amount: e.amount_paisa,
                         currency: e.currency,
                         order_id: e.razorpay_order_id,
-                        name: `Kredily`,
+                        name: `KredFlow`,
                         description: `${T(f)} ${X?.name??``}`.trim(),
                         theme: {
                             color: `#5b5bff`

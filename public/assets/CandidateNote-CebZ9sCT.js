@@ -7329,7 +7329,7 @@ function wc({
         label: `Device`,
         children: [(0, I.jsx)(`span`, {
             "data-testid": `dav-captured-in`,
-            children: e.in_app ? `Reported as the Kredily app${t?` (${t})`:``}, not verified` : `Captured in a browser`
+            children: e.in_app ? `Reported as the KredFlow app${t?` (${t})`:``}, not verified` : `Captured in a browser`
         }), n && (0, I.jsxs)(I.Fragment, {
             children: [` `, (0, I.jsx)(vc, {
                 tone: n.tone,

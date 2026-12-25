@@ -487,7 +487,7 @@ function xt() {
                                 fontWeight: 800,
                                 marginTop: 8
                             },
-                            children: n ? `Sign in through Kredily` : `Unable to load`
+                            children: n ? `Sign in through KredFlow` : `Unable to load`
                         }), (0, T.jsx)(`div`, {
                             className: `bgvx-feed-tm`,
                             style: {
@@ -2848,7 +2848,7 @@ function P({
                         children: [(0, T.jsx)(Re, {
                             size: 14,
                             "aria-hidden": `true`
-                        }), ` Background verification isn't switched on for this company yet. Ask Kredily support to turn it on.`]
+                        }), ` Background verification isn't switched on for this company yet. Ask KredFlow support to turn it on.`]
                     }) : (0, T.jsxs)(`div`, {
                         className: `bgvx-card bgvx-empty hr-err`,
                         role: `alert`,
@@ -3089,7 +3089,7 @@ function P({
                             style: {
                                 marginBottom: 10
                             },
-                            children: B ? `Your direct reports’ verification status — view only; HR runs the checks.` : v === `current` ? `Active-directory staff synced from Kredily — initiate or complete any pending verification.` : v === `pre` ? `Candidates being verified before their joining date.` : `People not on your roster — they fill in their verification from the link emailed to them.`
+                            children: B ? `Your direct reports’ verification status — view only; HR runs the checks.` : v === `current` ? `Active-directory staff synced from KredFlow — initiate or complete any pending verification.` : v === `pre` ? `Candidates being verified before their joining date.` : `People not on your roster — they fill in their verification from the link emailed to them.`
                         }), (0, T.jsxs)(`div`, {
                             className: `uni-bar`,
                             style: {
@@ -3815,7 +3815,7 @@ function P({
                                 "data-testid": `nc-outside`,
                                 children: [(0, T.jsx)(`div`, {
                                     className: `bgvx-feed-tm`,
-                                    children: `They get an email with a secure link to fill in their details, upload documents and give consent — no Kredily login needed. The link expires after a set number of days.`
+                                    children: `They get an email with a secure link to fill in their details, upload documents and give consent — no KredFlow login needed. The link expires after a set number of days.`
                                 }), [
                                     [`full_name`, `Full name *`],
                                     [`email`, `Email *`],
@@ -4258,7 +4258,7 @@ function P({
                         style: {
                             marginBottom: 4
                         },
-                        children: `Company profile, branding & directory sync are managed in your Kredily HRMS. BGV settings cover plan, verification rules, notifications & audit.`
+                        children: `Company profile, branding & directory sync are managed in your KredFlow Technologies HRMS. BGV settings cover plan, verification rules, notifications & audit.`
                     }), (0, T.jsx)(`div`, {
                         className: `bgvx-subrow`,
                         children: Yt.map(([e, t]) => (0, T.jsx)(`button`, {

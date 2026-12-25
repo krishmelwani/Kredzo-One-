@@ -91,7 +91,7 @@ var Se = [{
     label: `Exp`
 }, {
     key: `score`,
-    label: `Kai fit`
+    label: `Kia fit`
 }, {
     key: `applied`,
     label: `Applied`
@@ -298,7 +298,7 @@ function Ce({
             },
             onError: e => d({
                 variant: `error`,
-                title: e instanceof Error ? e.message : `Kai could not parse the resume`
+                title: e instanceof Error ? e.message : `Kia could not parse the resume`
             })
         }))
     }, gt = e => {
@@ -354,7 +354,7 @@ function Ce({
             },
             onError: e => d({
                 variant: `error`,
-                title: e instanceof Error ? e.message : `Kai Search is unavailable right now`
+                title: e instanceof Error ? e.message : `Kia Search is unavailable right now`
             })
         })
     }, _t = z ? Object.entries(z.filters).map(([e, t]) => e === `name_contains` ? `Name ~ ${t}` : e === `min_experience_years` ? `Experience ≥ ${t} yrs` : e === `min_score` ? `Match ≥ ${t}%` : e === `stage` ? `Stage: ${a[String(t)]?.l??t}` : `${e[0].toUpperCase()}${e.slice(1)}: ${t}`) : [];
@@ -391,7 +391,7 @@ function Ce({
                         className: `btn bs bsm`,
                         disabled: V.isPending,
                         onClick: () => N.current ?.click(),
-                        children: V.isPending ? `✦ Kai is parsing…` : `⬆ Upload CV`
+                        children: V.isPending ? `✦ Kia is parsing…` : `⬆ Upload CV`
                     }), (0, u.jsx)(`button`, {
                         type: `button`,
                         className: `btn bp bsm`,
@@ -474,7 +474,7 @@ function Ce({
                     className: `btn bs bsm`,
                     disabled: H.isPending,
                     onClick: $,
-                    children: H.isPending ? `✦ Kai is searching…` : `✦ Kai Search`
+                    children: H.isPending ? `✦ Kia is searching…` : `✦ Kia Search`
                 }), (0, u.jsx)(`button`, {
                     type: `button`,
                     className: `btn bs bsm${p||g?` on`:``}`,
@@ -626,13 +626,13 @@ function Ce({
                 },
                 children: [(0, u.jsx)(`span`, {
                     className: `atsx-ai-tag`,
-                    children: `✦ Kai Search`
+                    children: `✦ Kia Search`
                 }), _t.map(e => (0, u.jsx)(c, {
                     children: e
                 }, e)), (0, u.jsxs)(`span`, {
                     children: [`≈ `, (0, u.jsx)(`b`, {
                         children: z.candidates.length
-                    }), ` candidates match · ranked by Kai fit`]
+                    }), ` candidates match · ranked by Kia fit`]
                 }), (0, u.jsx)(`button`, {
                     type: `button`,
                     className: `btn bs bxs`,

@@ -184,7 +184,7 @@ function h({
     onClose: t
 }) {
     let n = `sales@kredily.com`,
-        r = [`I would like to renew my Kredily subscription.`, ``, `Current plan: ${g(e)}`, e.end ? `Renewal date: ${l(e.end)}` : null].filter(Boolean).join(`
+        r = [`I would like to renew my KredFlow subscription.`, ``, `Current plan: ${g(e)}`, e.end ? `Renewal date: ${l(e.end)}` : null].filter(Boolean).join(`
 `),
         i = `mailto:${n}?subject=Renewal%20enquiry&body=${encodeURIComponent(r)}`;
     return (0, f.createPortal)((0, p.jsx)(`div`, {

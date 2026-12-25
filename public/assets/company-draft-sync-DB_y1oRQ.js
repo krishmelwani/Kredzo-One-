@@ -144,7 +144,7 @@ function fe(e) {
 
 function pe(e) {
     let t = fe(e);
-    if (!t) return `Kai takes images (JPEG, PNG), spreadsheets (XLSX, XLS, CSV) and documents (PDF, DOCX).`;
+    if (!t) return `Kia takes images (JPEG, PNG), spreadsheets (XLSX, XLS, CSV) and documents (PDF, DOCX).`;
     let n = ce[t];
     return e.size > n.maxBytes ? `${/^[aeiou]/i.test(n.label)?`An`:`A`} ${n.label} must be under ${Math.round(n.maxBytes/1024/1024)} MB.` : null
 }
@@ -1483,7 +1483,7 @@ function Qt(e, t, n) {
         let t = c,
             n = e === `company` ? `company` : e === `employees_preview` || e === `describe` || e === `employees_map` ? `employees` : `payroll`;
         p = Te.getState().push(r.filter(e => e.ok).map(e => e.message).join(`
-`) || `Kai changes`, () => o.restore(t), n, {
+`) || `Kia changes`, () => o.restore(t), n, {
             screen: e,
             snap: t
         }), m = !0, ht(a)
@@ -2665,13 +2665,13 @@ async function Nr(e) {
 }
 
 function Pr(e) {
-    if (e instanceof Mr) return `Kai took too long to answer. ${U} Or try again.`;
+    if (e instanceof Mr) return `Kia took too long to answer. ${U} Or try again.`;
     let t = e ?.status;
     if (typeof t == `number` && t >= 400 && t < 500 && t !== 429) {
         let t = e.message;
         if (typeof t == `string` && t.trim()) return `${t.trim()} ${U}`
     }
-    return t === 429 ? `Kai is busy right now. ${U} Or try again in a minute.` : `Kai could not reach the setup assistant just now. ${U} Or try again.`
+    return t === 429 ? `Kia is busy right now. ${U} Or try again in a minute.` : `Kia could not reach the setup assistant just now. ${U} Or try again.`
 }
 
 function Fr(e) {
@@ -2681,16 +2681,16 @@ function Fr(e) {
     switch (Or(e)) {
         case `budget`:
         case `budget_exhausted`:
-            return `Kai has used up its chat budget for this setup. ${U}`;
+            return `Kia has used up its chat budget for this setup. ${U}`;
         case `refusal`:
         case `refused`:
-            return `Kai can't help with that one. ${U}`;
+            return `Kia can't help with that one. ${U}`;
         case `malformed`:
         case `invalid`:
         case `invalid_output`:
-            return `Kai's answer didn't make sense, so nothing was changed. ${U} Or try rephrasing.`;
+            return `Kia's answer didn't make sense, so nothing was changed. ${U} Or try rephrasing.`;
         default:
-            return `Kai couldn't do that, so nothing was changed. ${U}`
+            return `Kia couldn't do that, so nothing was changed. ${U}`
     }
 }
 var Ir = /\s*I skipped (\d+) changes? I couldn['’]t apply[^.]*\./i;
@@ -2798,7 +2798,7 @@ async function ei(e, t) {
 function ti(e) {
     if (!e) return `The column matcher is not open.`;
     let t = e.fields(),
-        n = t.filter(e => e.column).map(e => `• ${e.label} ← "${e.column}"${e.tag===`exact`?` (exact)`:e.tag===`guess`?` (Kai's guess)`:``}`),
+        n = t.filter(e => e.column).map(e => `• ${e.label} ← "${e.column}"${e.tag===`exact`?` (exact)`:e.tag===`guess`?` (Kia's guess)`:``}`),
         r = new Set(t.map(e => e.column).filter(Boolean)),
         i = e.columns().filter(e => !r.has(e));
     return G([n.length ? `Here's how your sheet's columns are matched:\n${n.join(`
@@ -2808,7 +2808,7 @@ function ti(e) {
 function ni(e, t) {
     return {
         offTopic: !0,
-        reply: e === `employees_map` ? ti(t.picker) : e === `employees_add` ? `On this step you add your people: upload your sheet (or choose "Describe my people"), check the columns and the rows, then say "add them".` : e === `invites` ? `On this step you invite your people to Kredily — say "send invites", or "skip" to do it later.` : `This step is done or not open yet — the left shows where you are. Use its button to go on, or tell me what you'd like to change.`
+        reply: e === `employees_map` ? ti(t.picker) : e === `employees_add` ? `On this step you add your people: upload your sheet (or choose "Describe my people"), check the columns and the rows, then say "add them".` : e === `invites` ? `On this step you invite your people to KredFlow — say "send invites", or "skip" to do it later.` : `This step is done or not open yet — the left shows where you are. Use its button to go on, or tell me what you'd like to change.`
     }
 }
 var K;
@@ -2846,7 +2846,7 @@ function oi(e) {
 `)}` : !1])
     }
     let n = e.guide ?.steps ?? [];
-    if (!n.length) return `Kai is still setting this up. The left shows where it is.`;
+    if (!n.length) return `Kia is still setting this up. The left shows where it is.`;
     let r = e => e === `done` ? `done` : e === `skipped` ? `skipped` : e === `later` ? `left for later` : e === `current` || e === `blocked` ? `now` : `next`,
         i = n.find(t => t.key === e.guide ?.current),
         a = (e.guide ?.needs_attention ?? []).map(e => `• ${e.text}`);
@@ -3105,7 +3105,7 @@ async function Fi(e) {
         _ = e.ops ?? [], v = e.reply ?? ``;
         let n = Ir.exec(v),
             r = (e.skipped ?? []).map(e => Lr(e, m));
-        if ((r.length || n) && (r.length ? console.warn(`[kai assist] server skipped`, JSON.stringify(e.skipped)) : console.warn(`[kai assist] server skipped`, n ?.[1], `op(s) without a reason:`, v), y = r.length ? r : [`✗ ${n?.[1]??`Some`} change${n?.[1]===`1`?``:`s`} could not be applied (Kai's answer for it was not valid).`], v = ``), _.length === 0 && !v.trim() && y.length === 0) return `I didn't catch a change to make there. Try saying it another way — or ${U.charAt(0).toLowerCase()}${U.slice(1)}`
+        if ((r.length || n) && (r.length ? console.warn(`[kai assist] server skipped`, JSON.stringify(e.skipped)) : console.warn(`[kai assist] server skipped`, n ?.[1], `op(s) without a reason:`, v), y = r.length ? r : [`✗ ${n?.[1]??`Some`} change${n?.[1]===`1`?``:`s`} could not be applied (Kia's answer for it was not valid).`], v = ``), _.length === 0 && !v.trim() && y.length === 0) return `I didn't catch a change to make there. Try saying it another way — or ${U.charAt(0).toLowerCase()}${U.slice(1)}`
     }
     let C = _.filter(e => e ?.op === `add_employee_salary` || e ?.op === `update_employee`);
     if (C.length && (m === `payroll_preview` || m === `payroll_settings`) && !h.payrollPreview ?.holdsSalaries) return Oi = {
@@ -3138,7 +3138,7 @@ async function Fi(e) {
     for (let e of w.results) e.ok || console.warn(`[kai assist] op refused`, e.op, e.message);
     return G([O || w.results.length > 0 || w.asks.length > 0 || T.length > 0 ? !1 : v, !D && (w.results.length || !w.changed) && !(ee.length && !_.length) ? w.summary : !1, y.join(`
 `), ne ? !1 : E ? T[0].replace(/^✓\s*/, ``).trim() : T.join(`
-`), ...w.asks, !D && w.undoable && zr[m] && `You can undo this with "Undo Kai changes" ${zr[m]}.`, !D && ie && `Nothing was changed.`, te]) || (D ? `` : `Nothing was changed. I didn't get a change I could make. ${U}`)
+`), ...w.asks, !D && w.undoable && zr[m] && `You can undo this with "Undo Kia changes" ${zr[m]}.`, !D && ie && `Nothing was changed.`, te]) || (D ? `` : `Nothing was changed. I didn't get a change I could make. ${U}`)
 }
 
 function Ii(e, t) {
@@ -3199,20 +3199,20 @@ function zi(e) {
     return (e[`Full Name`] ?? ``).trim() || [e[j], e[ze]].map(e => (e ?? ``).trim()).filter(Boolean).join(` `)
 }
 var Bi = /^\/(?:_app\/)?onboarding(?:\/|$)/,
-    Vi = `Ask Kai anyway`,
+    Vi = `Ask Kia anyway`,
     Hi = null,
     Ui = null;
 async function Wi(e) {
-    if (Ui !== null && e === Ui) return Ui = null, console.info(`[kai assist] Ask Kai anyway — normal Kai chat`), !1;
-    if (e === `Ask Kai anyway` && Hi !== null) {
+    if (Ui !== null && e === Ui) return Ui = null, console.info(`[kai assist] Ask Kia anyway — normal Kia chat`), !1;
+    if (e === `Ask Kia anyway` && Hi !== null) {
         let e = Hi;
         return Hi = null, x.setState(e => ({
-            messages: e.messages.map(e => e.suggestedReplies ?.includes(`Ask Kai anyway`) ? { ...e,
+            messages: e.messages.map(e => e.suggestedReplies ?.includes(`Ask Kia anyway`) ? { ...e,
                 suggestedReplies: []
             } : e)
         })), Ui = e, setTimeout(() => void x.getState().send(e), 0), !0
     }
-    if (Hi = null, typeof window > `u` || !Bi.test(window.location.pathname)) return console.info(`[kai assist] not on a setup route — normal Kai chat`), !1;
+    if (Hi = null, typeof window > `u` || !Bi.test(window.location.pathname)) return console.info(`[kai assist] not on a setup route — normal Kia chat`), !1;
     console.info(`[kai assist] handling on`, q.getState().active ?.screen);
     let t = {
             id: W(),
@@ -3261,7 +3261,7 @@ async function Wi(e) {
     };
     try {
         let t = await Fi(e);
-        if (t === null) return console.info(`[kai assist] off-topic — handed to normal Kai chat`), r(), !1;
+        if (t === null) return console.info(`[kai assist] off-topic — handed to normal Kia chat`), r(), !1;
         if (typeof t != `string`) return $r = null, console.info(`[kai assist] off-topic — kept in setup`), q.getState().setupOnly ? (a(`${t.reply}\n\n${Ki}`), !0) : (a(t.reply), Hi = e, x.setState(e => ({
             messages: e.messages.map(e => e.id === n ? { ...e,
                 suggestedReplies: [Vi]
@@ -3277,7 +3277,7 @@ async function Wi(e) {
     }
 }
 var Gi = !1,
-    Ki = `Right now I can help with setting up your company here. Kai's full assistant (questions about leave, attendance, payroll and more) comes with the Kai add-on.`;
+    Ki = `Right now I can help with setting up your company here. Kia's full assistant (questions about leave, attendance, payroll and more) comes with the Kia add-on.`;
 async function qi(e) {
     let t = await Wi(e);
     if (t || !q.getState().setupOnly) return t;
@@ -3725,7 +3725,7 @@ async function Fa() {
     await Promise.all([...Na].map(e => e()))
 }
 var Ia = new Set([`will_be_skipped`, `already_executed`, `not_upcoming`]),
-    La = `That approval is no longer valid and Kai could not refresh it — try again.`;
+    La = `That approval is no longer valid and Kia could not refresh it — try again.`;
 
 function Ra({
     runId: e,
@@ -3832,7 +3832,7 @@ function Ra({
                         if (t && t.ok === !1) {
                             let e = t.workflow ?.message;
                             y(typeof e == `string` && e ? e : La)
-                        } else S(`That approval had expired — Kai refreshed it. Approve again.`)
+                        } else S(`That approval had expired — Kia refreshed it. Approve again.`)
                     } catch {
                         y(La)
                     }

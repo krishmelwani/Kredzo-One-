@@ -318,7 +318,7 @@ function g({
                     flexWrap: `wrap`
                 },
                 children: [(0, m.jsx)(u, {
-                    children: `✦ Kai briefing`
+                    children: `✦ Kia briefing`
                 }), (0, m.jsx)(`span`, {
                     style: {
                         fontSize: 11,
@@ -333,7 +333,7 @@ function g({
                         type: `button`,
                         className: `btn bp bxs`,
                         onClick: () => xe(!0),
-                        children: `✦ Ask Kai`
+                        children: `✦ Ask Kia`
                     })
                 }) : null]
             }), (0, m.jsxs)(`div`, {
@@ -446,7 +446,7 @@ function g({
                     marginBottom: 6
                 },
                 children: [(0, m.jsx)(u, {
-                    children: `✦ Kai Auto-Pilot`
+                    children: `✦ Kia Auto-Pilot`
                 }), (0, m.jsxs)(`span`, {
                     style: {
                         fontSize: 11,
@@ -618,7 +618,7 @@ function g({
             onClose: () => T(!1),
             icon: `✦`,
             title: `Top 5 matches · ${Q}`,
-            sub: `Kai Auto-Pilot — ranked by skills, experience and stage signals.`,
+            sub: `Kia Auto-Pilot — ranked by skills, experience and stage signals.`,
             foot: (0, m.jsxs)(m.Fragment, {
                 children: [(0, m.jsx)(`button`, {
                     type: `button`,
@@ -652,7 +652,7 @@ function g({
                     fontSize: 13,
                     color: `var(--ink-muted)`
                 },
-                children: `No scored candidates yet. Kai ranks applicants as they come in.`
+                children: `No scored candidates yet. Kia ranks applicants as they come in.`
             }) : Z.map((t, n) => (0, m.jsxs)(`div`, {
                 style: {
                     display: `flex`,

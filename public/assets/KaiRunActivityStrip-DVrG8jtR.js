@@ -52,15 +52,15 @@ function g(e, t, n) {
     let r = n ?? (e.month && e.year ? `${o[e.month-1]??``} ${e.year} payroll`.trim() : `payroll`);
     switch (t) {
         case `live`:
-            return `Kai · Working on ${r}`;
+            return `Kia · Working on ${r}`;
         case `wait`:
-            return `Kai · Your turn: check and confirm below`;
+            return `Kia · Your turn: check and confirm below`;
         case `done`:
-            return `Kai · ${r} done`;
+            return `Kia · ${r} done`;
         case `failed`:
-            return `Kai · ${r} failed`;
+            return `Kia · ${r} failed`;
         default:
-            return `Kai · ${r} stopped`
+            return `Kia · ${r} stopped`
     }
 }
 
@@ -155,7 +155,7 @@ function b({
                 type: `button`,
                 className: `p2-ai-chip`,
                 onClick: d,
-                children: `Open in Kai ›`
+                children: `Open in Kia ›`
             }), b && (0, l.jsx)(`button`, {
                 type: `button`,
                 className: `p2-ai-chip`,

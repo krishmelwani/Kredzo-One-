@@ -10543,7 +10543,7 @@ function ji({
                         gap: 8,
                         marginBottom: 3
                     },
-                    children: [`Kai · Exit Assistant `, (0, R.jsx)(`span`, {
+                    children: [`Kia · Exit Assistant `, (0, R.jsx)(`span`, {
                         className: `chip ci`,
                         style: {
                             fontSize: 10
@@ -10559,7 +10559,7 @@ function ji({
                         children: [a, ` exit(s) blocked · `]
                     }), o > 0 && (0, R.jsxs)(R.Fragment, {
                         children: [o, ` ready to release · `]
-                    }), s, ` overdue blocking task(s). Ask “why is F&F blocked for …?”`, ` `, `— Kai reads and drafts reminders; it never releases F&F, overrides clearance or sets a rehire flag.`]
+                    }), s, ` overdue blocking task(s). Ask “why is F&F blocked for …?”`, ` `, `— Kia reads and drafts reminders; it never releases F&F, overrides clearance or sets a rehire flag.`]
                 })]
             })]
         }), (0, R.jsxs)(`div`, {

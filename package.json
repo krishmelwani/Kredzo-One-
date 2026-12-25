@@ -2,15 +2,18 @@
   "name": "kredily-site",
   "version": "1.0.0",
   "private": true,
-  "description": "Static site server for imported Kredily HTML pages",
+  "description": "HRMS and payroll server for KredFlow Technologies",
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
     "build": "node -e \"console.log('Static site ready')\"",
-    "lint": "node --check server.js && node --check lib/kapi-sanitizer.js && node --check lib/role-policy.js && node --check lib/demo-rbac-store.js",
-    "test": "node --test lib/role-policy.test.js"
+    "lint": "node --check server.js && node --check lib/app-url.js && node --check lib/kapi-sanitizer.js && node --check lib/role-policy.js && node --check lib/demo-rbac-store.js && node --check lib/supabase-client.js && node --check lib/supabase-store.js && node --check lib/profile-photo.js && node --check lib/company-profile-store.js && node --check lib/profile-sections-store.js && node --check lib/hrms-operations-store.js && node --check lib/subscription-service.js && node --check lib/registration-service.js && node --check lib/email-otp-service.js && node --check lib/employee-invitation-service.js && node --check lib/employee-lifecycle-service.js",
+    "test": "node --test lib/role-policy.test.js lib/supabase-client.test.js lib/profile-photo.test.js lib/company-profile-store.test.js lib/hrms-operations-store.test.js lib/registration-and-subscription.test.js lib/directory-people.test.js lib/email-otp-service.test.js lib/employee-invitation-service.test.js lib/employee-lifecycle-service.test.js"
   },
   "dependencies": {
-    "express": "^4.21.2"
+    "@supabase/supabase-js": "^2.120.1",
+    "express": "^4.21.2",
+    "multer": "^2.5.0",
+    "nodemailer": "^11.1.0"
   }
 }

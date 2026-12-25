@@ -1,19 +1,19 @@
 import {
     t as e
 } from "./jsx-runtime-BqYSgJeI.js";
-var t = `/assets/kredily-logo-navy-CsQuaXaT.png`,
-    n = `/assets/kredily-logo-white-B-LATKee.png`,
+var t = `/assets/kredflow-logo.png`,
+    n = `/assets/kredflow-logo.png`,
     r = e();
 
 function i() {
     return (0, r.jsxs)(r.Fragment, {
         children: [(0, r.jsx)(`img`, {
             src: t,
-            alt: `Kredily`,
+            alt: `KredFlow Technologies`,
             className: `t-brand-logo t-brand-logo--light`
         }), (0, r.jsx)(`img`, {
             src: n,
-            alt: ``,
+            alt: `KredFlow Technologies`,
             "aria-hidden": `true`,
             className: `t-brand-logo t-brand-logo--dark`
         })]

@@ -417,17 +417,17 @@ function J({
                 children: (0, G.jsx)(`h3`, {
                     className: `kob-wel-h`,
                     children: e ? (0, G.jsxs)(G.Fragment, {
-                        children: [`Welcome to Kredily 3.0, `, (0, G.jsx)(`span`, {
+                        children: [`Welcome to KredFlow, `, (0, G.jsx)(`span`, {
                             id: `kob-wel-name`,
                             children: e
                         }), `!`]
-                    }) : `Welcome to Kredily 3.0!`
+                    }) : `Welcome to KredFlow!`
                 })
             }), (0, G.jsx)(h, {
                 asChild: !0,
                 children: (0, G.jsxs)(`p`, {
                     className: `kob-wel-sub`,
-                    children: [`Same Kredily, a `, (0, G.jsx)(`b`, {
+                    children: [`Same KredFlow, a `, (0, G.jsx)(`b`, {
                         children: `new way to work`
                     }), `. Here is where things live now.`]
                 })

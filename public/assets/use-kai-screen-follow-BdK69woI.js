@@ -157,7 +157,7 @@ function b() {
         role: `status`,
         "aria-live": `polite`,
         "data-testid": `kai-drives`,
-        children: `✦ Kai drives the screen`
+        children: `✦ Kia drives the screen`
     }) : null
 }
 
@@ -186,7 +186,7 @@ function x({
             className: `kai-focus-body`,
             children: [(0, v.jsx)(`span`, {
                 className: `kai-focus-k`,
-                children: `Kai is on this`
+                children: `Kia is on this`
             }), (0, v.jsx)(`span`, {
                 className: `kai-focus-tx`,
                 children: i.who ?.name ? (0, v.jsxs)(v.Fragment, {

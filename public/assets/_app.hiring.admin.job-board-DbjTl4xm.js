@@ -184,7 +184,7 @@ function C({
             }), (0, x.jsxs)(`div`, {
                 className: `carx-foot`,
                 children: [`Powered by `, (0, x.jsx)(`b`, {
-                    children: `Kredily Hiring OS`
+                    children: `KredFlow Hiring OS`
                 }), ` · applications flow straight into your pipeline`]
             })]
         })]

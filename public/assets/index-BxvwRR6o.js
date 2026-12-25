@@ -10379,7 +10379,7 @@ function bi({
             className: `max-w-md text-center`,
             children: [(0, Z.jsx)(`p`, {
                 className: `text-xs font-medium uppercase tracking-wider text-[var(--ink-faint)]`,
-                children: `Kredily internal`
+                children: `KredFlow internal`
             }), (0, Z.jsx)(`h1`, {
                 className: `mt-3 text-xl font-semibold text-[var(--ink)]`,
                 children: e
@@ -10541,7 +10541,7 @@ var Oi = [{
         requires: `isSubscriptionOps`
     }, {
         to: `/ops/kai`,
-        label: `Kai Metering`,
+        label: `Kia Metering`,
         requires: `isSubscriptionOps`
     }],
     ki = class extends Error {
@@ -14726,7 +14726,7 @@ function ms() {
 }
 var hs = {
     title: `You don’t have access to the campaigns console`,
-    body: `This is internal Kredily tooling for sending campaigns across customer accounts. Access is granted per person — ask the communications owner to add you if you need it.`
+    body: `This is internal KredFlow tooling for sending campaigns across customer accounts. Access is granted per person — ask the communications owner to add you if you need it.`
 };
 
 function gs({
@@ -14783,7 +14783,7 @@ function bs({
     }) : e === `staff-communications` ? (0, Z.jsx)(Cs, {
         mode: i
     }) : (0, Z.jsx)(Di, {
-        title: `Kredily · Communications`,
+        title: `KredFlow · Communications`,
         subtitle: `Internal — all customer accounts`,
         tabs: Oi,
         banner: a
@@ -19043,7 +19043,7 @@ var ad = {
     "/multiCityCalendar/employee/": `Calendar · My holidays`,
     "/company/subscription_plans/": `Subscription · Plans`,
     "/kredily-rewards/": `Rewards`,
-    "/bazaar/dashboard/": `Kredily Bazaar`
+    "/bazaar/dashboard/": `KredFlow Bazaar`
 };
 
 function od(e) {
@@ -21014,12 +21014,12 @@ var cee = new Set([`2`, `3`, `4`, `9`, `10`]),
     Gp = e => cee.has(String(e ?? ``)),
     lee = {
         customer_request: `customer asked for a human`,
-        low_confidence: `Kai low confidence`,
+        low_confidence: `Kia low confidence`,
         workflow_blocked: `workflow blocked`,
         sensitive: `sensitive topic`,
         manual: `escalated manually`,
         user_requested: `customer asked for a human`,
-        ai_uncertain: `Kai low confidence`,
+        ai_uncertain: `Kia low confidence`,
         repeated_failure: `same failure repeated`,
         negative_sentiment: `frustration detected`,
         approval_required: `write needs approval`
@@ -21348,7 +21348,7 @@ var im = (e, t, n) => ({
         title: t,
         text: n
     }),
-    mee = [im(`hi`, `Taking over from Kai`, `Hi {customer_first_name}, I'm {agent_name} from the Kredily support team. I've taken over this chat from Kai and I've read the conversation so far, so you don't need to repeat anything. Let me look into this for you.`), im(`hello`, `Greeting`, `Hi {customer_first_name}, thanks for reaching out to Kredily support. I'm {agent_name} and I'll be helping you today.`), im(`info`, `Need more information`, `To look into this, could you share a few more details: the employee name or ID, the month (if it's payroll related), and a screenshot of what you're seeing?`), im(`checking`, `Checking`, `Thanks, {customer_first_name}. I'm checking this on {company_name}'s account now and will update you here shortly.`), im(`payroll-wait`, `Payroll still processing`, `Your payroll run is still being processed. I'll keep an eye on it and update you here as soon as it completes.`), im(`handover`, `Transferring to a specialist`, `I'm transferring you to a colleague who specialises in this area. They'll have the full conversation, so you won't need to repeat anything.`), im(`escalate`, `Escalated to the team`, `I've escalated this to our technical team for a closer look. We'll update you in this chat as soon as we have news.`), im(`sorry`, `Apology`, `I'm sorry for the trouble this has caused, {customer_first_name}. I understand how important this is, and I'm on it.`), im(`followup`, `Follow-up`, `Hi {customer_first_name}, just following up on your earlier question. Were you able to try the steps above, or do you still need help?`), im(`kb`, `Help article`, `Here's a help article that walks through this step by step. Let me know if anything is unclear.`), im(`thanks`, `Thanks for waiting`, `Thanks for your patience, {customer_first_name}. I appreciate you waiting while I looked into this.`), im(`resolved`, `Resolved / closing`, `I'm glad that's sorted, {customer_first_name}! I'll mark this conversation as resolved. If you need anything else, just message us here. Have a great day!`)],
+    mee = [im(`hi`, `Taking over from Kia`, `Hi {customer_first_name}, I'm {agent_name} from the KredFlow support team. I've taken over this chat from Kia and I've read the conversation so far, so you don't need to repeat anything. Let me look into this for you.`), im(`hello`, `Greeting`, `Hi {customer_first_name}, thanks for reaching out to KredFlow support. I'm {agent_name} and I'll be helping you today.`), im(`info`, `Need more information`, `To look into this, could you share a few more details: the employee name or ID, the month (if it's payroll related), and a screenshot of what you're seeing?`), im(`checking`, `Checking`, `Thanks, {customer_first_name}. I'm checking this on {company_name}'s account now and will update you here shortly.`), im(`payroll-wait`, `Payroll still processing`, `Your payroll run is still being processed. I'll keep an eye on it and update you here as soon as it completes.`), im(`handover`, `Transferring to a specialist`, `I'm transferring you to a colleague who specialises in this area. They'll have the full conversation, so you won't need to repeat anything.`), im(`escalate`, `Escalated to the team`, `I've escalated this to our technical team for a closer look. We'll update you in this chat as soon as we have news.`), im(`sorry`, `Apology`, `I'm sorry for the trouble this has caused, {customer_first_name}. I understand how important this is, and I'm on it.`), im(`followup`, `Follow-up`, `Hi {customer_first_name}, just following up on your earlier question. Were you able to try the steps above, or do you still need help?`), im(`kb`, `Help article`, `Here's a help article that walks through this step by step. Let me know if anything is unclear.`), im(`thanks`, `Thanks for waiting`, `Thanks for your patience, {customer_first_name}. I appreciate you waiting while I looked into this.`), im(`resolved`, `Resolved / closing`, `I'm glad that's sorted, {customer_first_name}! I'll mark this conversation as resolved. If you need anything else, just message us here. Have a great day!`)],
     am = e => `kd-sr-opt-${e}`,
     om = {
         customer_first_name: `there`,
@@ -22298,9 +22298,9 @@ function Iee({
             className: `kd-gate-ic`,
             children: `💬`
         }), (0, Z.jsx)(`h4`, {
-            children: `Kai is handling this chat`
+            children: `Kia is handling this chat`
         }), (0, Z.jsxs)(`p`, {
-            children: [t.customer.user_name, `'s chat has not been escalated, so no agent can open or claim it yet. If the customer asks for a human (or Kai escalates it), it moves to the`, ` `, (0, Z.jsx)(`b`, {
+            children: [t.customer.user_name, `'s chat has not been escalated, so no agent can open or claim it yet. If the customer asks for a human (or Kia escalates it), it moves to the`, ` `, (0, Z.jsx)(`b`, {
                 children: `Waiting`
             }), ` queue and can be claimed there.`]
         })]
@@ -23119,7 +23119,7 @@ function zee({
         className: `kd-msg kai`,
         children: [(0, Z.jsx)(`div`, {
             className: `kd-sender`,
-            children: `Kai`
+            children: `Kia`
         }), (0, Z.jsx)(`div`, {
             className: `kd-md`,
             children: (0, Z.jsx)(rm, {
@@ -23557,7 +23557,7 @@ function Yee(e) {
             document.title = e
         }
     }, []), (0, X.useEffect)(() => {
-        document.title = e > 0 ? `(${e}) Kai Desk` : `Kai Desk`
+        document.title = e > 0 ? `(${e}) Kia Desk` : `Kia Desk`
     }, [e])
 }
 var Xee = `/staff/kai-desk`,
@@ -23655,7 +23655,7 @@ function Qee() {
                     children: [(0, Z.jsx)(`div`, {
                         className: `stf-title`,
                         children: (0, Z.jsx)(`h2`, {
-                            children: `Kai Support Desk`
+                            children: `Kia Support Desk`
                         })
                     }), (0, Z.jsx)(`span`, {
                         className: `stf-pill`,
@@ -23674,7 +23674,7 @@ function Qee() {
                             id: `kd-sound`,
                             onClick: () => {
                                 let e = !r;
-                                i(e), qee(e), e || (th(), rh(`Kai Desk buzzer on`, `You will hear a ring while chats wait for an agent.`)), t({
+                                i(e), qee(e), e || (th(), rh(`Kia Desk buzzer on`, `You will hear a ring while chats wait for an agent.`)), t({
                                     variant: `success`,
                                     title: e ? `Buzzer off` : `Buzzer on — rings while chats wait for an agent`
                                 })
@@ -23684,7 +23684,7 @@ function Qee() {
                         })]
                     }), (0, Z.jsx)(`p`, {
                         className: `stf-tag`,
-                        children: `Escalated Kai chats — claim, reply, resolve. Cross-tenant, conversation-scoped, every read audited.`
+                        children: `Escalated Kia chats — claim, reply, resolve. Cross-tenant, conversation-scoped, every read audited.`
                     })]
                 }), (0, Z.jsx)(`div`, {
                     className: `sub-subtabs`,
@@ -23736,9 +23736,9 @@ function $ee({
             className: `kd-gate-ic`,
             children: `🔒`
         }), (0, Z.jsx)(`h4`, {
-            children: `You don’t have access to the Kai Support Desk`
+            children: `You don’t have access to the Kia Support Desk`
         }), (0, Z.jsxs)(`p`, {
-            children: [`This is internal Kredily tooling for escalated customer chats. Access is granted per person — ask the support owner to add you to the `, (0, Z.jsx)(`b`, {
+            children: [`This is internal KredFlow tooling for escalated customer chats. Access is granted per person — ask the support owner to add you to the `, (0, Z.jsx)(`b`, {
                 children: `Support Staff`
             }), ` group if you need it.`, e ? (0, Z.jsxs)(Z.Fragment, {
                 children: [(0, Z.jsx)(`br`, {}), (0, Z.jsx)(`span`, {
@@ -23868,7 +23868,7 @@ function tte() {
                     children: o.active_users
                 }), (0, Z.jsx)(`div`, {
                     className: `stf-kpi-sub`,
-                    children: `talked to Kai this window`
+                    children: `talked to Kia this window`
                 })]
             })]
         }), (0, Z.jsxs)(`div`, {
@@ -24018,7 +24018,7 @@ function rte({
                     children: c.data ?.website_escalated_count ?? `—`
                 }), (0, Z.jsx)(`div`, {
                     className: `stf-kpi-sub`,
-                    children: `anonymous marketing-site Kai`
+                    children: `anonymous marketing-site Kia`
                 })]
             }), (0, Z.jsxs)(`div`, {
                 className: `stf-kpi`,
@@ -24288,7 +24288,7 @@ function ate({
                 className: `kd-msg ${e.role===`user`?`user`:`kai`}`,
                 children: [(0, Z.jsx)(`div`, {
                     className: `kd-sender`,
-                    children: e.role === `user` ? `Visitor` : `Kai`
+                    children: e.role === `user` ? `Visitor` : `Kia`
                 }), (0, Z.jsx)(`div`, {
                     className: `kd-md`,
                     children: (0, Z.jsx)(rm, {
@@ -29784,19 +29784,19 @@ var o_ = Object.fromEntries(Object.entries({
     kai: {
         kind: `module`,
         legacy_key: `kai`,
-        name: `Kai`,
+        name: `Kia`,
         parent: null
     },
     kai_autopayroll: {
         kind: `feature`,
         legacy_key: `kai_autopayroll`,
-        name: `Kai autonomous payroll`,
+        name: `Kia autonomous payroll`,
         parent: `kai`
     },
     kaihub: {
         kind: `module`,
         legacy_key: `kaihub`,
-        name: `Kai Hub`,
+        name: `Kia Hub`,
         parent: null
     },
     klocky: {
@@ -29850,7 +29850,7 @@ var o_ = Object.fromEntries(Object.entries({
     letters_no_footer: {
         kind: `feature`,
         legacy_key: `letters_no_footer`,
-        name: `Letters without Kredily footer`,
+        name: `Letters without KredFlow footer`,
         parent: `letters`
     },
     livetrack: {
@@ -29868,7 +29868,7 @@ var o_ = Object.fromEntries(Object.entries({
     machax: {
         kind: `module`,
         legacy_key: `machax`,
-        name: `Kredily app`,
+        name: `KredFlow app`,
         parent: null
     },
     mcp_connector: {
@@ -53684,7 +53684,7 @@ function ew(e) {
 }
 var Ule = `This browser can’t open the camera here. Take a photo with your device camera instead.`,
     Wle = `Camera access was blocked. Allow camera access for this site, or take a photo with your device camera.`,
-    Gle = `This browser can’t open a camera. Use a device with a camera, or clock in from the Kredily mobile app.`,
+    Gle = `This browser can’t open a camera. Use a device with a camera, or clock in from the KredFlow mobile app.`,
     Kle = `Camera access was blocked. Allow camera access for this site in your browser settings, then try again.`,
     tw = () => typeof navigator < `u` && !!navigator.mediaDevices ?.getUserMedia;
 
@@ -65384,7 +65384,7 @@ function tme({
             style: {
                 color: `var(--ink-muted)`
             },
-            children: t ?.applied ? `Every changed cell was applied.` : `Nothing in this file differs from Kredily, so nothing was applied.`
+            children: t ?.applied ? `Every changed cell was applied.` : `Nothing in this file differs from KredFlow, so nothing was applied.`
         }) : (0, Z.jsx)(`div`, {
             style: {
                 maxHeight: 320,
@@ -82122,7 +82122,7 @@ function m_e({
             Le.current = Ie, e.rule && he.some(t => t.rule_set_uu === e.rule) && c(e.rule), i({
                 variant: `info`,
                 title: `The zone editor isn’t enabled for your company yet`,
-                description: `Geofence zones can’t be drawn here until Kredily turns the editor on. The rule is selected — everything else about it can be edited.`
+                description: `Geofence zones can’t be drawn here until KredFlow turns the editor on. The rule is selected — everything else about it can be edited.`
             }), t ?.();
             return
         }
@@ -86249,7 +86249,7 @@ function X_e({
                 style: {
                     marginBottom: `8px`
                 },
-                children: [`✨ Kai insight`, ` `, (0, Z.jsx)(`span`, {
+                children: [`✨ Kia insight`, ` `, (0, Z.jsx)(`span`, {
                     className: `a2-plan-badge`,
                     style: {
                         background: `rgba(91,91,255,.12)`,
@@ -86488,7 +86488,7 @@ function Z_e({
                     children: [`Tracking unavailable — `, HM(e.gate_reasons ?.device_permission)]
                 }), (0, Z.jsxs)(`div`, {
                     className: `lt2-attn-s`,
-                    children: [`Ask `, D.split(` `)[0], ` to re-enable location permission (Settings → Apps → Kredily → Location → Allow all the time).`]
+                    children: [`Ask `, D.split(` `)[0], ` to re-enable location permission (Settings → Apps → KredFlow → Location → Allow all the time).`]
                 })]
             })]
         }), k && (0, Z.jsx)(`div`, {
@@ -126380,7 +126380,7 @@ function oMe({
                             "data-kai-ref": e.uu,
                             ...e === Ce ? {
                                 "data-kai-pinned": ``,
-                                title: `Opened from Kai · not on this page`
+                                title: `Opened from Kia · not on this page`
                             } : {},
                             children: [(0, Z.jsx)(`td`, {
                                 className: `tfz tfz-cb`,
@@ -126389,7 +126389,7 @@ function oMe({
                                     checked: b.includes(e.uu),
                                     onChange: () => Le(e.uu),
                                     disabled: XS(e) || e === Ce,
-                                    title: e === Ce ? `Opened from Kai — act on it here` : XS(e) ? `Still with the manager at level 1` : void 0
+                                    title: e === Ce ? `Opened from Kia — act on it here` : XS(e) ? `Still with the manager at level 1` : void 0
                                 })
                             }), (0, Z.jsx)(`td`, {
                                 className: `tfz tfz-id`,
@@ -155788,7 +155788,7 @@ function lze({
                         fontSize: 10.5,
                         opacity: .75
                     },
-                    children: `PNG or JPG · used across Kredily — letters, documents and ID cards`
+                    children: `PNG or JPG · used across KredFlow — letters, documents and ID cards`
                 })]
             })]
         }), u && (0, Z.jsx)(`div`, {
@@ -158033,9 +158033,9 @@ var QBe = {
     mailbox_not_found: `The mailbox does not exist. Please check the address.`,
     mailbox_full: `The mailbox is full.`,
     mailbox_disabled: `The mailbox is disabled.`,
-    policy: `The receiving mail server refused our mail. Your IT team may need to allow mails from Kredily.`,
+    policy: `The receiving mail server refused our mail. Your IT team may need to allow mails from KredFlow.`,
     domain: `The email domain could not be reached. Please check the address.`,
-    complaint: `A mail to this address was marked as spam. Please contact Kredily support.`
+    complaint: `A mail to this address was marked as spam. Please contact KredFlow support.`
 };
 
 function W5({
@@ -158052,7 +158052,7 @@ function W5({
         }), e.retry_available_on && (0, Z.jsx)(`div`, {
             children: `Unblocked in the last 24 hours and refused again. You can unblock it again tomorrow.`
         }), e.tries_used_up && (0, Z.jsx)(`div`, {
-            children: `It was refused again after every unblock. Please correct the address, or contact Kredily support.`
+            children: `It was refused again after every unblock. Please correct the address, or contact KredFlow support.`
         })]
     })
 }
@@ -163121,7 +163121,7 @@ function tUe() {
                     style: {
                         marginTop: 2
                     }
-                }), `I acknowledge and accept the `, w ?.title, ` of Kredily.`]
+                }), `I acknowledge and accept the `, w ?.title, ` of KredFlow.`]
             }), (0, Z.jsx)(L7, {
                 label: `Enter OTP`,
                 children: (0, Z.jsx)(`input`, {

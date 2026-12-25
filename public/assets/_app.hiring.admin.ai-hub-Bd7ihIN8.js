@@ -12,7 +12,7 @@ import {
     u as i
 } from "./atoms-DRm8jihV.js";
 var a = e(),
-    o = [`Resume auto-parse on apply`, `Kai scoring on new candidates`, `Kai Auto-Pilot shortlists`, `Smart natural-language search`, `Feedback synthesis`],
+    o = [`Resume auto-parse on apply`, `Kia scoring on new candidates`, `Kia Auto-Pilot shortlists`, `Smart natural-language search`, `Feedback synthesis`],
     s = (e, t) => e == null ? `—` : t(e / 1e3, 1);
 
 function c() {
@@ -30,7 +30,7 @@ function c() {
                 children: [(0, a.jsxs)(`div`, {
                     className: `atsx-card-t`,
                     children: [`AI Hub `, (0, a.jsx)(`small`, {
-                        children: `Kai credits & usage across hiring`
+                        children: `Kia credits & usage across hiring`
                     })]
                 }), p && d ?.plan ? (0, a.jsxs)(`span`, {
                     className: `atsx-chip`,
@@ -85,7 +85,7 @@ function c() {
                     },
                     children: [(0, a.jsx)(`span`, {
                         className: `atsx-ai-tag`,
-                        children: `✦ Kai`
+                        children: `✦ Kia`
                     }), (0, a.jsx)(`span`, {
                         style: {
                             fontSize: 11,
@@ -99,7 +99,7 @@ function c() {
                         color: `var(--ink)`,
                         lineHeight: 1.55
                     },
-                    children: `Kai-powered hiring features are metered by credits shared across your workspace. Credit balance, per-feature usage, and top-ups will appear here once your Kai / AI plan is connected. This ATS is wired for it — activation is a workspace-level switch, no per-tenant setup.`
+                    children: `Kia-powered hiring features are metered by credits shared across your workspace. Credit balance, per-feature usage, and top-ups will appear here once your Kia / AI plan is connected. This ATS is wired for it — activation is a workspace-level switch, no per-tenant setup.`
                 })]
             })]
         }), p && g.length > 0 ? (0, a.jsxs)(`div`, {
@@ -135,7 +135,7 @@ function c() {
                 children: (0, a.jsxs)(`div`, {
                     className: `atsx-card-t`,
                     children: [`AI features`, ` `, (0, a.jsx)(`small`, {
-                        children: p ? `live on this workspace` : `activate with your Kai plan`
+                        children: p ? `live on this workspace` : `activate with your Kia plan`
                     })]
                 })
             }), o.map(e => (0, a.jsxs)(`div`, {
@@ -148,7 +148,7 @@ function c() {
                     style: {
                         marginLeft: `auto`
                     },
-                    children: p ? `✦ Active` : `Awaiting Kai`
+                    children: p ? `✦ Active` : `Awaiting Kia`
                 })]
             }, e))]
         })]

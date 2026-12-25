@@ -2659,7 +2659,7 @@ function Hn({
                         amount: t.amount_paisa,
                         currency: t.currency,
                         order_id: t.razorpay_order_id,
-                        name: `Kredily`,
+                        name: `KredFlow`,
                         description: `${e.brand} voucher · ₹${A.toLocaleString(`en-IN`)}${R===`employees`?` × ${_.length}`:``}`,
                         prefill: t.prefill,
                         theme: {
@@ -3553,7 +3553,7 @@ function Zn({
             children: [h && (0, L.jsxs)(`div`, {
                 className: `crm-head`,
                 "data-testid": `crm-sent`,
-                children: [`OTP has been sent to Kredily Registered`, (0, L.jsx)(`br`, {}), `Mobile Number/Email`]
+                children: [`OTP has been sent to KredFlow Registered`, (0, L.jsx)(`br`, {}), `Mobile Number/Email`]
             }), !h && !c && n.isPending && (0, L.jsx)(`div`, {
                 className: `crm-note`,
                 role: `status`,
@@ -5725,7 +5725,7 @@ function Vr({
                         amount: t.amount_paisa,
                         currency: `INR`,
                         order_id: t.razorpay_order_id,
-                        name: `Kredily`,
+                        name: `KredFlow`,
                         description: `PeopleXP points (${t.points.toLocaleString(`en-IN`)} pts)`,
                         theme: {
                             color: `#5b5bff`
@@ -7417,7 +7417,7 @@ function hi() {
                         fontSize: 12,
                         color: `var(--ink-muted)`
                     },
-                    children: [`Kredily AI merged `, (0, L.jsxs)(`b`, {
+                    children: [`KredFlow AI merged `, (0, L.jsxs)(`b`, {
                         children: [c.values.length, ` values`]
                     }), ` from your `, e, ` archetype`, e > 1 ? `s` : ``, ` — edit everything next.`]
                 })]
@@ -8493,7 +8493,7 @@ function vi({
                     className: `pxp-ai-body`,
                     children: [(0, L.jsx)(`div`, {
                         className: `pxp-ai-label`,
-                        children: `Kredily AI · Culture Summary`
+                        children: `KredFlow AI · Culture Summary`
                     }), (0, L.jsx)(`div`, {
                         className: `pxp-ai-text`,
                         children: c.data.summary
@@ -10353,7 +10353,7 @@ function Pi({
                     children: `PeopleXP Settings`
                 }), (0, L.jsx)(`div`, {
                     className: `pxp-kpi-sub`,
-                    children: `Recognition rules, notifications & audit — company profile, branding & directory sync are managed in Kredily.`
+                    children: `Recognition rules, notifications & audit — company profile, branding & directory sync are managed in KredFlow.`
                 })]
             }), C && (h === `recognition` || h === `notifications`) && (0, L.jsx)(`button`, {
                 type: `button`,

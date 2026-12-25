@@ -50,7 +50,7 @@ function v({
         open: !0,
         onOpenChange: t => !t && e(),
         icon: `✦`,
-        title: `Generate with Kai`,
+        title: `Generate with Kia`,
         subtitle: `Prompt → structured course draft`,
         footer: (0, g.jsxs)(g.Fragment, {
             children: [r > 0 ? (0, g.jsx)(`button`, {
@@ -84,13 +84,13 @@ function v({
                     onSuccess: n => {
                         t({
                             variant: `success`,
-                            title: `✦ “${n.title}” drafted — Author: Kai (AI-assisted), awaiting review ✅`
+                            title: `✦ “${n.title}” drafted — Author: Kia (AI-assisted), awaiting review ✅`
                         }), e()
                     },
                     onError: e => {
                         t({
                             variant: `error`,
-                            title: e instanceof p ? e.code === `CREDITS_EXHAUSTED` ? `Kai credits exhausted — top up in Kai Hub` : e.message : `Draft failed — please retry`
+                            title: e instanceof p ? e.code === `CREDITS_EXHAUSTED` ? `Kia credits exhausted — top up in Kia Hub` : e.message : `Draft failed — please retry`
                         })
                     }
                 }),
@@ -148,7 +148,7 @@ function v({
                     color: `var(--ink-muted)`,
                     marginBottom: 10
                 },
-                children: [`Kai proposed this outline from `, (0, g.jsx)(`b`, {
+                children: [`Kia proposed this outline from `, (0, g.jsx)(`b`, {
                     children: `your prompt`
                 }), ` — edit before drafting lessons.`]
             }), d.map((e, t) => (0, g.jsxs)(`div`, {
@@ -210,7 +210,7 @@ function v({
                     margin: `6px 0 12px`
                 },
                 children: [`Enters the library as `, (0, g.jsx)(`b`, {
-                    children: `Author: Kai (AI-assisted)`
+                    children: `Author: Kia (AI-assisted)`
                 }), `, status in-review. A human must review & publish.`]
             }), (0, g.jsxs)(`div`, {
                 style: {
@@ -250,7 +250,7 @@ function y({
         open: !0,
         onOpenChange: t => !t && e(),
         icon: `📚`,
-        title: `Kredily starter library`,
+        title: `KredFlow starter library`,
         subtitle: `Ready-made courses — import in one click; they land as drafts`,
         footer: (0, g.jsxs)(g.Fragment, {
             children: [(0, g.jsx)(`button`, {
@@ -394,7 +394,7 @@ function x() {
                         type: `button`,
                         className: `btn bp bsm`,
                         onClick: () => d(!0),
-                        children: `✦ Generate with Kai`
+                        children: `✦ Generate with Kia`
                     })]
                 })]
             }), (0, g.jsx)(`div`, {

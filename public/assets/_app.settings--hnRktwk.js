@@ -1914,8 +1914,8 @@ function Lt() {
 }
 var Rt = [`Trial / testing`, `Moving to another tool`, `Business closed`, `Duplicate account`, `Other`],
     zt = {
-        pending: `Sent to Kredily`,
-        awaiting_second: `Awaiting second Kredily approval`,
+        pending: `Sent to KredFlow`,
+        awaiting_second: `Awaiting second KredFlow approval`,
         rejected: `Rejected`,
         suspended: `Suspended`,
         restored: `Restored`,
@@ -1969,7 +1969,7 @@ function Vt() {
                 children: [`Reason: `, s.reason]
             }), s.kredily_comments && (0, Z.jsxs)(`div`, {
                 className: `set-sec-d`,
-                children: [`Kredily: `, s.kredily_comments]
+                children: [`KredFlow: `, s.kredily_comments]
             }), c && e.is_ceo && (a ? (0, Z.jsxs)(`div`, {
                 style: {
                     display: `flex`,
@@ -2067,7 +2067,7 @@ function Ut({
                 }
                 r({
                     variant: `success`,
-                    title: `Deletion request sent to Kredily`
+                    title: `Deletion request sent to KredFlow`
                 }), n()
             },
             onError: e => r({
@@ -2151,8 +2151,8 @@ function Ut({
                 }), `. You have 30 days to restore it, and a data export is emailed to you. After that everything is deleted for good.`]
             }) : (0, Z.jsxs)(`div`, {
                 children: [`This is `, (0, Z.jsx)(`b`, {
-                    children: `sent to Kredily for review`
-                }), `. The company keeps working until Kredily approves.`]
+                    children: `sent to KredFlow for review`
+                }), `. The company keeps working until KredFlow approves.`]
             }), t.open_payroll_run && (0, Z.jsxs)(`label`, {
                 style: {
                     display: `flex`,
@@ -3090,21 +3090,21 @@ function Zt() {
                     children: `Support Access`
                 }), (0, Z.jsx)(`div`, {
                     className: `set-pane-s`,
-                    children: `Grant Kredily support a time-boxed window into your account.`
+                    children: `Grant KredFlow support a time-boxed window into your account.`
                 })]
             })
         }), (0, Z.jsxs)(`div`, {
             className: `set-card`,
             children: [(0, Z.jsx)(`div`, {
                 className: `set-acc-warn`,
-                children: p ? `Kredily support has access to your account${e?.end_time?` until ${e.end_time}`:``}.` : `Kredily support doesn't have access to your account.`
+                children: p ? `KredFlow support has access to your account${e?.end_time?` until ${e.end_time}`:``}.` : `KredFlow support doesn't have access to your account.`
             }), (0, Z.jsx)(`div`, {
                 style: {
                     fontSize: 13,
                     color: `var(--ink-muted)`,
                     marginBottom: 14
                 },
-                children: `Allow Kredily support team to access your account to assist you:`
+                children: `Allow KredFlow support team to access your account to assist you:`
             }), (0, Z.jsxs)(`div`, {
                 className: `set-acc-row`,
                 children: [(0, Z.jsx)(`label`, {
@@ -3141,7 +3141,7 @@ function Zt() {
                     type: `checkbox`,
                     checked: d,
                     onChange: e => f(e.target.checked)
-                }), ` I agree that Kredily support team will have access to my account between the time selected above.`]
+                }), ` I agree that KredFlow support team will have access to my account between the time selected above.`]
             }), (0, Z.jsxs)(`div`, {
                 style: {
                     display: `flex`,
@@ -3286,7 +3286,7 @@ function $t() {
             children: [(0, Z.jsx)(`b`, {
                 children: `KredPay Wallet not connected`
             }), (0, Z.jsx)(`span`, {
-                children: `Enable KredPay in your Kredily dashboard to see your wallet ledger and payout logs here.`
+                children: `Enable KredPay in your KredFlow dashboard to see your wallet ledger and payout logs here.`
             })]
         })
     })
@@ -3708,7 +3708,7 @@ function mn({
             onOpenChange: i,
             icon: `⚠️`,
             title: `Disable ICICI?`,
-            subtitle: `Kredily's access at ICICI is withdrawn, and salary payouts from this account stop until you link it again.`,
+            subtitle: `KredFlow's access at ICICI is withdrawn, and salary payouts from this account stop until you link it again.`,
             footer: (0, Z.jsxs)(Z.Fragment, {
                 children: [(0, Z.jsx)(`button`, {
                     className: `btn bs`,

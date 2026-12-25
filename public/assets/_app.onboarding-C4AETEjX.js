@@ -719,7 +719,7 @@ function nn(e, t) {
 
 function rn({
     context: e,
-    title: t = `Ask Kai about this`,
+    title: t = `Ask Kia about this`,
     className: n = `onb-kmini`
 }) {
     return (0, X.jsx)(`button`, {
@@ -754,9 +754,9 @@ function on({
                 n = t ? e.undoLastIn(t) : e.undoLast();
             if (n === null) return;
             let r = bt.getState();
-            R(`edit`, `You undid Kai's last change — ${an(n)}.`, r.active ?.runId ?? r.liveRunId ?? null)
+            R(`edit`, `You undid Kia's last change — ${an(n)}.`, r.active ?.runId ?? r.liveRunId ?? null)
         },
-        children: `↶ Undo Kai changes`
+        children: `↶ Undo Kia changes`
     }) : null
 }
 var sn = 25,
@@ -1639,13 +1639,13 @@ function $n({
             if (n.length === 0) throw Error(`empty`);
             _(!1), Hn(null), O(n), pe(t ?.default_columns ?? []), s(`review`), U({
                 title: `Your sheet is open`,
-                message: `Fix the cells marked in red, then click Save Changes. Kai takes it from there.`,
+                message: `Fix the cells marked in red, then click Save Changes. Kia takes it from there.`,
                 variant: `success`
             })
         } catch {
             s(`add`), U({
                 title: `Upload your sheet here`,
-                message: `Kai couldn't reopen your sheet. Upload it again, then fix the rows below.`,
+                message: `Kia couldn't reopen your sheet. Upload it again, then fix the rows below.`,
                 variant: `error`
             })
         }
@@ -2200,7 +2200,7 @@ function $n({
                 }), (0, X.jsx)(`div`, {
                     className: `onb-ai-text`,
                     children: V && yt ?.e2e ?.flow !== `payroll` ? (0, X.jsxs)(X.Fragment, {
-                        children: [`Kai has opened your sheet below. Check the columns, then the rows, then add your employees. `, (0, X.jsx)(`b`, {
+                        children: [`Kia has opened your sheet below. Check the columns, then the rows, then add your employees. `, (0, X.jsx)(`b`, {
                             children: `Names are all we need to start`
                         }), `; salary, PAN and bank details can come later.`]
                     }) : (0, X.jsxs)(X.Fragment, {
@@ -2610,7 +2610,7 @@ function $n({
                 color: `var(--ink)`,
                 margin: `0 0 10px`
             },
-            children: [`✦ Kai read `, (0, X.jsx)(`b`, {
+            children: [`✦ Kia read `, (0, X.jsx)(`b`, {
                 children: T
             }), `. Check the columns first, then the rows.`]
         }), a === `map` && (0, X.jsxs)(`div`, {
@@ -2697,7 +2697,7 @@ function $n({
                                             marginLeft: 6,
                                             fontSize: 10
                                         },
-                                        children: `Kai's guess, check it`
+                                        children: `Kia's guess, check it`
                                     }), u === `none` && (0, X.jsx)(`span`, {
                                         className: `chip ci`,
                                         style: {
@@ -3053,7 +3053,7 @@ function $n({
                                     color: `var(--ink-muted)`,
                                     fontSize: 12
                                 },
-                                children: h ? `Tell Kai who to add in the chat, e.g. "Add Sasi Kumar, sasi@acme.com". They'll show up here.` : `No employees`
+                                children: h ? `Tell Kia who to add in the chat, e.g. "Add Sasi Kumar, sasi@acme.com". They'll show up here.` : `No employees`
                             })
                         })]
                     })]
@@ -4551,7 +4551,7 @@ function yi(e, t) {
 function bi(e) {
     let t = e instanceof s ? String(e.details ?.error ?? e.code ?? ``) : ``,
         n = e instanceof s ? e.status : 0;
-    return /no_salaries_in_file/.test(t) ? `That file has no salaries Kai can read — it needs each person's CTC or gross.` : /bad_attachment/.test(t) || n === 400 ? `Kai couldn't read that file — upload an Excel or CSV salary sheet.` : /not_waiting_for_salaries/.test(t) || n === 409 ? `Salaries are no longer needed here. This step has moved on.` : e instanceof xt ? e.message : `Couldn't send that file — try again.`
+    return /no_salaries_in_file/.test(t) ? `That file has no salaries Kia can read — it needs each person's CTC or gross.` : /bad_attachment/.test(t) || n === 400 ? `Kia couldn't read that file — upload an Excel or CSV salary sheet.` : /not_waiting_for_salaries/.test(t) || n === 409 ? `Salaries are no longer needed here. This step has moved on.` : e instanceof xt ? e.message : `Couldn't send that file — try again.`
 }
 
 function xi({
@@ -4581,7 +4581,7 @@ function xi({
                         action: `payroll_file`,
                         attachment_id: r.attachment_id
                     })
-                }), Fe(e), Ee(P), f(n.name), R(`edit`, `You uploaded the salary file ${n.name} — Kai is working out the salaries`, e)
+                }), Fe(e), Ee(P), f(n.name), R(`edit`, `You uploaded the salary file ${n.name} — Kia is working out the salaries`, e)
             } catch (e) {
                 u(bi(e))
             } finally {
@@ -4638,7 +4638,7 @@ function xi({
                 fontSize: 12.5,
                 marginBottom: 10
             },
-            children: [`⟳ Kai is reading `, d, `. Salaries will show here when it's done.`]
+            children: [`⟳ Kia is reading `, d, `. Salaries will show here when it's done.`]
         }), l && (0, X.jsx)(`div`, {
             role: `alert`,
             className: `onb-kai-err`,
@@ -4672,7 +4672,7 @@ function xi({
                 className: `btn bs bsm`,
                 disabled: !!s,
                 onClick: () => Te.getState().setOpen(!0),
-                children: `Tell Kai the salaries`
+                children: `Tell Kia the salaries`
             }), i && (0, X.jsx)(`button`, {
                 className: `btn bs bsm`,
                 disabled: !!s,
@@ -4692,7 +4692,7 @@ function Si(e) {
     if (r) return r;
     let i = e ?.cards.payroll_propose ?? {},
         a = [i.message, i.status_text, i.text].find(e => typeof e == `string` && e.trim());
-    return typeof a == `string` ? a.trim() : `Kai couldn't set up salaries from your sheet. Upload a salary sheet, tell Kai each person's salary, or do it later.`
+    return typeof a == `string` ? a.trim() : `Kia couldn't set up salaries from your sheet. Upload a salary sheet, tell Kia each person's salary, or do it later.`
 }
 
 function Ci(e) {
@@ -4975,20 +4975,20 @@ function ki({
         if (!dt && It.current) return Kt.current();
         if (!dt) return !q && m ? St ? {
             ok: !1,
-            message: `Approve the salaries in Kai first. Upload the salary sheet on the left again and Kai shows them here with an Approve card.`
+            message: `Approve the salaries in Kia first. Upload the salary sheet on the left again and Kia shows them here with an Approve card.`
         } : (kn(), {
             ok: !0,
             message: `Setting up payroll now. The left shows how it goes.`
         }) : q ? {
             ok: !1,
-            message: `Kai is still working out the salaries. Approve once they show on the left.`
+            message: `Kia is still working out the salaries. Approve once they show on the left.`
         } : {
             ok: !1,
             message: `There are no salaries to set up yet. Upload a salary sheet on the left, or tell me each person's CTC.`
         };
         if (St && !e) return {
             ok: !1,
-            message: `Approve the salaries in Kai first. Press Approve on the "Approve payroll" card in this panel.`
+            message: `Approve the salaries in Kia first. Press Approve on the "Approve payroll" card in this panel.`
         };
         if (Zt || en.length) return {
             ok: !1,
@@ -5011,7 +5011,7 @@ function ki({
         let t = Q.current.map(e => fi(e, pn.current));
         return R(`payroll_approved`, `Salaries approved for ${B(t)||`${Q.current.length} employees`}`, I), {
             ok: !0,
-            message: `Approved — Kai is applying the salaries for ${B(t)||`your employees`} now.`
+            message: `Approved — Kia is applying the salaries for ${B(t)||`your employees`} now.`
         }
     }, (0, Y.useEffect)(() => Pe(`payroll`, `confirm`, () => dn.current()), []), (0, Y.useEffect)(() => {
         let e = e => {
@@ -5151,8 +5151,8 @@ function ki({
                         },
                         cancelable: !0
                     })) && u({
-                        title: `Open Kai to continue`,
-                        message: `Open the Kai panel, then upload the salary sheet again.`,
+                        title: `Open Kia to continue`,
+                        message: `Open the Kia panel, then upload the salary sheet again.`,
                         variant: `error`
                     });
                     return
@@ -5166,9 +5166,9 @@ function ki({
                                 action: `payroll_file`,
                                 attachment_id: t.attachment_id
                             })
-                        }), Fe(q), Ee(P), R(`edit`, `You uploaded the salary file ${e.name} — Kai is working out the salaries`, q), u({
+                        }), Fe(q), Ee(P), R(`edit`, `You uploaded the salary file ${e.name} — Kia is working out the salaries`, q), u({
                             title: `Salary sheet sent`,
-                            message: `Kai is reading ${e.name}. Salaries will show here when it's done.`,
+                            message: `Kia is reading ${e.name}. Salaries will show here when it's done.`,
                             variant: `success`
                         })
                     } catch (e) {
@@ -5671,15 +5671,15 @@ function ki({
                 }), (0, X.jsx)(`div`, {
                     className: `onb-ai-text`,
                     children: Pt ? (0, X.jsx)(X.Fragment, {
-                        children: `Add a salary for each employee. Upload a salary sheet below, or tell Kai each person's CTC.`
+                        children: `Add a salary for each employee. Upload a salary sheet below, or tell Kia each person's CTC.`
                     }) : rt ? (0, X.jsx)(X.Fragment, {
-                        children: `Your sheet had no salaries. Upload a salary sheet below or tell Kai, or set up payroll later.`
+                        children: `Your sheet had no salaries. Upload a salary sheet below or tell Kia, or set up payroll later.`
                     }) : it && ot && !m ? (0, X.jsxs)(X.Fragment, {
-                        children: [`You chose to do payroll later. Set it up any time from Payroll.`, F ?.e2e ?.guide ?.steps.some(e => e.key === `invites`) ? ` Kai has moved on to the invites.` : ``]
+                        children: [`You chose to do payroll later. Set it up any time from Payroll.`, F ?.e2e ?.guide ?.steps.some(e => e.key === `invites`) ? ` Kia has moved on to the invites.` : ``]
                     }) : it ? z ? (0, X.jsxs)(X.Fragment, {
-                        children: [`Kai worked out each person's salary breakdown`, L, `. Check it below, then approve.`]
+                        children: [`Kia worked out each person's salary breakdown`, L, `. Check it below, then approve.`]
                     }) : (0, X.jsxs)(X.Fragment, {
-                        children: [`Kai is working out the salaries`, L, `…`]
+                        children: [`Kia is working out the salaries`, L, `…`]
                     }) : N ? (0, X.jsxs)(X.Fragment, {
                         children: [`Your employee sheet already had `, (0, X.jsx)(`b`, {
                             children: `salary data`
@@ -5812,7 +5812,7 @@ function ki({
                     margin: `-4px 0 12px`,
                     lineHeight: 1.5
                 },
-                children: `Tell Kai each person and their salary, like “Gamma10 Third 8 LPA, HRA 2 lakh”. Check them here, then Proceed to see the salary breakdown.`
+                children: `Tell Kia each person and their salary, like “Gamma10 Third 8 LPA, HRA 2 lakh”. Check them here, then Proceed to see the salary breakdown.`
             }), (() => {
                 let e = [...new Set(Lt.flatMap(e => Object.keys(e.components ?? {})))];
                 return (0, X.jsx)(`div`, {
@@ -5902,7 +5902,7 @@ function ki({
                                         padding: `12px 10px`,
                                         color: `var(--ink-muted)`
                                     },
-                                    children: `No salaries yet — tell Kai who and how much.`
+                                    children: `No salaries yet — tell Kia who and how much.`
                                 })
                             })]
                         })]
@@ -6059,7 +6059,7 @@ function ki({
             style: {
                 margin: `0 0 10px`
             },
-            children: [`Kai is working out salaries`, L, `. They'll show here in a moment.`]
+            children: [`Kia is working out salaries`, L, `. They'll show here in a moment.`]
         }), Wn && m && (0, X.jsx)(`div`, {
             role: `tablist`,
             "aria-label": `Payroll setup`,
@@ -6259,7 +6259,7 @@ function ki({
                     color: `var(--ink-muted)`,
                     margin: `-4px 0 12px`
                 },
-                children: q ? `Kai put each person on a salary structure${L}. Change an amount by telling Kai, then approve.` : `Based on the uploaded document, AI has crafted an optimized salary structure — balancing compliance, benefits, and employee expectations.`
+                children: q ? `Kia put each person on a salary structure${L}. Change an amount by telling Kia, then approve.` : `Based on the uploaded document, AI has crafted an optimized salary structure — balancing compliance, benefits, and employee expectations.`
             }), (0, X.jsxs)(`div`, {
                 className: `onb-ssb`,
                 children: [(0, X.jsxs)(`div`, {
@@ -6269,7 +6269,7 @@ function ki({
                         style: {
                             marginBottom: 8
                         },
-                        children: [`✦ `, q ? `Kai's suggestion` : `AI Recommended`]
+                        children: [`✦ `, q ? `Kia's suggestion` : `AI Recommended`]
                     }), (0, X.jsxs)(`div`, {
                         style: {
                             fontSize: 12,
@@ -6573,7 +6573,7 @@ function ki({
                             alignSelf: `center`,
                             color: ft.error ? `var(--danger)` : void 0
                         },
-                        children: ln && A && A.run_id === q ? me ? `Setting up salaries… ${Math.min(A.done+1,A.total)} of ${A.total}` : A.status === `failed` ? `The salary setup stopped — carry on above.` : A.failed ? `${A.added} set up, ${A.failed} not set up.` : `${A.added} salaries set up.` : ft.error ?? ft.notice ?? (dt && typeof ut == `string` && ut.trim() ? ut.trim() : null) ?? (ft.busy ? `Approving…` : ft.decided ? G ?.assigned ? `Saving ${G.assigned} of ${In.length}…` : `Saving…` : dt ? `Approve to save these salaries.` : `Kai is getting this ready for you to approve…`)
+                        children: ln && A && A.run_id === q ? me ? `Setting up salaries… ${Math.min(A.done+1,A.total)} of ${A.total}` : A.status === `failed` ? `The salary setup stopped — carry on above.` : A.failed ? `${A.added} set up, ${A.failed} not set up.` : `${A.added} salaries set up.` : ft.error ?? ft.notice ?? (dt && typeof ut == `string` && ut.trim() ? ut.trim() : null) ?? (ft.busy ? `Approving…` : ft.decided ? G ?.assigned ? `Saving ${G.assigned} of ${In.length}…` : `Saving…` : dt ? `Approve to save these salaries.` : `Kia is getting this ready for you to approve…`)
                     }), (0, X.jsx)(`button`, {
                         className: `btn bp bsm`,
                         disabled: ln ? !dt || fe.isPending || !!A && (me || A.run_id === q) || !!J ?.reproposing || en.length > 0 : !dt || ft.busy || ft.decided || !!J ?.reproposing || en.length > 0,
@@ -6941,7 +6941,7 @@ function Ni({
                 !e && !a && i(!1)
             },
             title: `Skip ${t.label}?`,
-            subtitle: Mi[t.key] ?? `Skip this step for now? Kai moves on to the next one.`,
+            subtitle: Mi[t.key] ?? `Skip this step for now? Kia moves on to the next one.`,
             footer: (0, X.jsxs)(X.Fragment, {
                 children: [(0, X.jsx)(`button`, {
                     className: `btn bs`,
@@ -6987,9 +6987,9 @@ function Ii({
             action: `cancel`
         }, {
             onSuccess: () => {
-                r(!1), R(`edit`, `You left this Kai setup — back to onboarding`, e), Fi(e)
+                r(!1), R(`edit`, `You left this Kia setup — back to onboarding`, e), Fi(e)
             },
-            onError: () => a(`Couldn't leave Kai setup. Please try again.`)
+            onError: () => a(`Couldn't leave Kia setup. Please try again.`)
         })
     }, (0, Y.useEffect)(() => {
         let e = () => o.current();
@@ -7014,7 +7014,7 @@ function Ii({
                     fontSize: 12,
                     color: `var(--ink-muted)`
                 },
-                children: `Leave Kai setup? Anything already saved stays.`
+                children: `Leave Kia setup? Anything already saved stays.`
             }), (0, X.jsx)(`button`, {
                 className: `btn bp bxs`,
                 "data-testid": `kai-exit-confirm`,
@@ -7112,7 +7112,7 @@ function Ri(e) {
         case `payroll`:
             return `Check the salaries, then approve`;
         case `invites`:
-            return `Invite your employees to Kredily, or skip for now`;
+            return `Invite your employees to KredFlow, or skip for now`;
         default:
             return e.label
     }
@@ -7295,7 +7295,7 @@ function Hi({
                 let t = await u.approve();
                 return t && R(`payroll_approved`, n ? `Salaries approved` : `You approved payroll`, e), t ? {
                     ok: t,
-                    message: `Approved — Kai is applying the salaries now.`
+                    message: `Approved — Kia is applying the salaries now.`
                 } : {
                     ok: t,
                     message: `I couldn't approve payroll — the left says why.`
@@ -7557,7 +7557,7 @@ function Xi({
         } finally {
             d(!1)
         }
-    }, v = r > 0 ? `${r} ${r===1?`was`:`were`} not added. You can fix ${r===1?`it`:`them`} now or go to payroll without ${r===1?`it`:`them`}.` : `Their employee IDs and ID cards are ready. ${a?`Next, Kai proposes a salary for each person from your sheet — you approve before anything is saved.`:`Next, set up their salaries.`}`, y = typeof i == `number` ? 3 : 2;
+    }, v = r > 0 ? `${r} ${r===1?`was`:`were`} not added. You can fix ${r===1?`it`:`them`} now or go to payroll without ${r===1?`it`:`them`}.` : `Their employee IDs and ID cards are ready. ${a?`Next, Kia proposes a salary for each person from your sheet — you approve before anything is saved.`:`Next, set up their salaries.`}`, y = typeof i == `number` ? 3 : 2;
     return (0, X.jsxs)(`div`, {
         "data-testid": `kai-employees-added`,
         className: `onb-card`,
@@ -8697,7 +8697,7 @@ function ha({
         let e = await S.current() === !0;
         return e && R(`company_confirm`, `Company setup confirmed from chat ✓`, t), e ? {
             ok: e,
-            message: `Company setup confirmed — Kai is creating your departments, work week and leave rules now.`
+            message: `Company setup confirmed — Kia is creating your departments, work week and leave rules now.`
         } : {
             ok: e,
             message: `I couldn't confirm the company setup — the left says what is missing.`
@@ -8822,15 +8822,15 @@ function ha({
             style: {
                 marginBottom: 8
             },
-            children: `Setting up your company. Kai is adding your departments, designations, work week and leave rules. This takes a moment.`
+            children: `Setting up your company. Kia is adding your departments, designations, work week and leave rules. This takes a moment.`
         }), (0, X.jsx)(m, {
             open: ee,
             onOpenChange: e => {
                 !e && !te && C(!1)
             },
             icon: `↺`,
-            title: `Reset to Kai's draft?`,
-            subtitle: `Your changes on this step will be lost, and the details go back to what Kai read from your sheet.`,
+            title: `Reset to Kia's draft?`,
+            subtitle: `Your changes on this step will be lost, and the details go back to what Kia read from your sheet.`,
             footer: (0, X.jsxs)(X.Fragment, {
                 children: [(0, X.jsx)(`button`, {
                     className: `btn bs`,
@@ -8873,7 +8873,7 @@ function ha({
                     className: `btn bs bsm`,
                     onClick: () => C(!0),
                     disabled: oe,
-                    children: `Reset to Kai's draft`
+                    children: `Reset to Kia's draft`
                 }), (0, X.jsx)(`button`, {
                     type: `button`,
                     className: `btn bp bsm`,
@@ -9081,7 +9081,7 @@ function wa({
             return
         }
         let e = setTimeout(() => {
-            console.warn(`[onboarding wizard] Kai run read still unknown after ${ne/1e3} s — rendering the body`, {
+            console.warn(`[onboarding wizard] Kia run read still unknown after ${ne/1e3} s — rendering the body`, {
                 kaiOn: _,
                 kaiObserved: h,
                 kaiDeciding: v
@@ -9369,7 +9369,7 @@ function wa({
             style: {
                 margin: `0 0 10px`
             },
-            children: `Can't reach Kai right now, trying again. Your changes here still save.`
+            children: `Can't reach Kia right now, trying again. Your changes here still save.`
         }), M < je && (j ? (0, X.jsx)(Li, {
             steps: _e,
             current: M,
@@ -9462,10 +9462,10 @@ function wa({
                         fontWeight: 700,
                         marginBottom: 6
                     },
-                    children: `Your Kai setup is still in progress`
+                    children: `Your Kia setup is still in progress`
                 }), (0, X.jsx)(`div`, {
                     className: `onb-card-sub`,
-                    children: `Finish it with Kai on the right. It sends the invites once your team is ready.`
+                    children: `Finish it with Kia on the right. It sends the invites once your team is ready.`
                 })]
             }) : (0, X.jsx)(Ai, {}))]
         }), j && E && B && !qe && !Ze && !U && !f && !n && (0, X.jsx)(Hi, {
@@ -9549,7 +9549,7 @@ function Ta({
                 fontSize: 15,
                 marginBottom: 4
             },
-            children: `Invite your team to Kredily`
+            children: `Invite your team to KredFlow`
         }), (0, X.jsxs)(`div`, {
             className: `onb-card-sub`,
             style: {
@@ -9613,7 +9613,7 @@ function Ta({
             },
             children: [(0, X.jsx)(`b`, {
                 children: `The email:`
-            }), ` “You’re invited to your company on Kredily. Sign in to see your payslips, apply for leave and mark attendance.”`]
+            }), ` “You’re invited to your company on KredFlow. Sign in to see your payslips, apply for leave and mark attendance.”`]
         })]
     })
 }
@@ -10056,7 +10056,7 @@ function Ha() {
             children: [(0, X.jsxs)(`div`, {
                 children: [(0, X.jsx)(`div`, {
                     className: `gx-eyebrow`,
-                    children: `🎁 KREDILY SETUP PRIZES`
+                    children: `🎁 KREDFLOW SETUP PRIZES`
                 }), (0, X.jsxs)(`div`, {
                     className: `gx-h1`,
                     children: [`Win up to `, u, ` months of`, (0, X.jsx)(`br`, {}), `Bharat Payroll OS — free`]
@@ -10065,7 +10065,7 @@ function Ha() {
                     style: {
                         marginTop: 6
                     },
-                    children: [`Worth `, ka(e.value_total ?? 0), `. Set up Kredily properly, run payroll, and the months are yours.`]
+                    children: [`Worth `, ka(e.value_total ?? 0), `. Set up KredFlow properly, run payroll, and the months are yours.`]
                 })]
             }), (0, X.jsxs)(`div`, {
                 className: `gx-val`,
@@ -10517,7 +10517,7 @@ function qa({
                         children: `✦`
                     }), (0, X.jsx)(`div`, {
                         className: `onb-action-t`,
-                        children: `Ask Kai about setup`
+                        children: `Ask Kia about setup`
                     }), (0, X.jsx)(`div`, {
                         className: `onb-action-s`,
                         children: `Import, payroll, what’s left`

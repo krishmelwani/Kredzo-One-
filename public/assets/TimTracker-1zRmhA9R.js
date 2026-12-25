@@ -1278,7 +1278,7 @@ var dt = `Aditi Rao`,
         }]
     }, {
         name: `Internal — HRMS 2.0`,
-        desc: `Kredily revamp`,
+        desc: `KredFlow revamp`,
         client: null,
         mgr: `Arjun Devraj`,
         type: `Internal`,

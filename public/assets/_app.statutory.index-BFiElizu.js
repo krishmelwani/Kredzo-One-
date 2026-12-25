@@ -608,7 +608,7 @@ function ye({
         icon: `⚖️`,
         children: [(0, C.jsx)(`b`, {
             children: `Verify before filing.`
-        }), ` `, e === `filing` ? `Documents are generated from your payroll data against versioned form definitions. Kredily applies no internal legal-review gate — please have a qualified compliance expert verify the data and the completed form before you file or submit it to any authority.` : `This catalog is compiled from published sources and carries no internal legal-review gate. Rows marked `, e === `catalog` && (0, C.jsxs)(C.Fragment, {
+        }), ` `, e === `filing` ? `Documents are generated from your payroll data against versioned form definitions. KredFlow applies no internal legal-review gate — please have a qualified compliance expert verify the data and the completed form before you file or submit it to any authority.` : `This catalog is compiled from published sources and carries no internal legal-review gate. Rows marked `, e === `catalog` && (0, C.jsxs)(C.Fragment, {
             children: [(0, C.jsx)(`b`, {
                 children: `TBV`
             }), ` are research placeholders from secondary references, not verified fact. Have a qualified compliance expert verify any form before you rely on it for a filing.`]
@@ -1639,7 +1639,7 @@ function Ue() {
         if (!p || U === null) return;
         let e = p.klc_id,
             t = window.open(``, `_blank`);
-        t && (t.document.write(`<title>Generating…</title><body style="margin:0;display:grid;place-items:center;height:100vh;background:#0b0d14;color:#e7e9f0;font:600 15px system-ui">Generating ${e}… <br/><span style="font-weight:400;font-size:12px;opacity:.7">This tab will show the PDF (or close if generation is blocked — see the panel in Kredily).</span></body>`), t.document.close()), h.mutate({
+        t && (t.document.write(`<title>Generating…</title><body style="margin:0;display:grid;place-items:center;height:100vh;background:#0b0d14;color:#e7e9f0;font:600 15px system-ui">Generating ${e}… <br/><span style="font-weight:400;font-size:12px;opacity:.7">This tab will show the PDF (or close if generation is blocked — see the panel in KredFlow).</span></body>`), t.document.close()), h.mutate({
             klcId: e,
             runId: U.id
         }, {
@@ -2677,7 +2677,7 @@ function at() {
                     fontSize: 11,
                     color: `var(--ink-subtle)`
                 },
-                children: `source: Kredily Labour Forms Master Tracker`
+                children: `source: KredFlow Labour Forms Master Tracker`
             }),
             children: [(0, C.jsxs)(`div`, {
                 className: `ce-subtabs`,
@@ -2935,7 +2935,7 @@ function at() {
                     }), ` `, I.data.artifact.authority, (0, C.jsx)(`br`, {}), (0, C.jsx)(`b`, {
                         children: `Applicability:`
                     }), ` `, I.data.artifact.applicability_text, (0, C.jsx)(`br`, {}), (0, C.jsx)(`b`, {
-                        children: `Kredily data source:`
+                        children: `KredFlow data source:`
                     }), ` `, I.data.artifact.data_source]
                 }), I.data.revisions.length > 0 ? (0, C.jsx)(Q, {
                     headers: [`Rev`, `Effective`, `Frequency`, `Due rule`, `Research`, `Legal`],
@@ -3433,7 +3433,7 @@ function pt() {
                 })]
             }), (0, C.jsx)(`p`, {
                 className: `ce-tag`,
-                children: `Registers, returns, registrations, challans, wage slips & notices — auto-generated from Kredily payroll & attendance. Central + every state & UT (top 10 detailed), dual-regime aware.`
+                children: `Registers, returns, registrations, challans, wage slips & notices — auto-generated from KredFlow payroll & attendance. Central + every state & UT (top 10 detailed), dual-regime aware.`
             }), (0, C.jsx)(`div`, {
                 className: `ce-subtabs`,
                 children: ft.map(r => (0, C.jsxs)(`button`, {

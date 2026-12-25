@@ -176,7 +176,7 @@ var D = {
     A = e(f(), 1);
 
 function j(e) {
-    return `We run our payroll + attendance on Kredily — took us from spreadsheets to one app. This link gets you 2 months of their full Elite plan free: ${e.link}. Worth a look before your next payroll cycle.`
+    return `We run our payroll + attendance on KredFlow — took us from spreadsheets to one app. This link gets you 2 months of their full Elite plan free: ${e.link}. Worth a look before your next payroll cycle.`
 }
 
 function M(e) {
@@ -350,7 +350,7 @@ function z({
         onClose: t,
         children: [(0, L.jsx)(u, {
             icon: `📜`,
-            title: `How Kredily Circle works`,
+            title: `How KredFlow Circle works`,
             sub: `The whole deal, in plain words`,
             onClose: t
         }), [
@@ -364,7 +364,7 @@ function z({
                 children: `1.5× the cash value, auto-applied to your invoices (default)`
             }, `v`)],
             [`You unlock`, (0, L.jsx)(`b`, {
-                children: `Kredily features for your own team, up to full Elite free`
+                children: `KredFlow features for your own team, up to full Elite free`
             }, `v`)],
             [`Rewards fire on`, (0, L.jsx)(`b`, {
                 children: `Real usage (activation) and collected payments — never on signups`

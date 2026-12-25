@@ -61,9 +61,9 @@ function v() {
                 }), (0, _.jsx)(`h3`, {
                     children: `Referrals are managed by company admins`
                 }), (0, _.jsxs)(`p`, {
-                    children: [`Kredily Circle rewards accrue to `, (0, _.jsx)(`b`, {
+                    children: [`KredFlow Circle rewards accrue to `, (0, _.jsx)(`b`, {
                         children: `your company`
-                    }), `, so the program lives with your admin team. Know a founder who'd love Kredily? Share their details with your HR admin — they can send a gifted 60-day Elite trial in one tap.`]
+                    }), `, so the program lives with your admin team. Know a founder who'd love KredFlow? Share their details with your HR admin — they can send a gifted 60-day Elite trial in one tap.`]
                 }), (0, _.jsx)(`button`, {
                     type: `button`,
                     className: `btn bp bsm`,
@@ -106,7 +106,7 @@ function y() {
                 }), (0, _.jsx)(`h3`, {
                     children: `Employee referrals are coming`
                 }), (0, _.jsx)(`p`, {
-                    children: `Right now, referral rewards are earned by your company and its admins. An employee referral program — where you can gift companies you know 60 days of Kredily Elite — is planned as an opt-in pilot in a later phase.`
+                    children: `Right now, referral rewards are earned by your company and its admins. An employee referral program — where you can gift companies you know 60 days of KredFlow Elite — is planned as an opt-in pilot in a later phase.`
                 }), (0, _.jsx)(`button`, {
                     type: `button`,
                     className: `btn bs bsm`,
@@ -167,13 +167,13 @@ function b() {
                             children: `Referrals`
                         }), (0, _.jsx)(`span`, {
                             className: `p2-pill`,
-                            children: `Kredily Circle`
+                            children: `KredFlow Circle`
                         }), (0, _.jsx)(`div`, {
                             style: {
                                 marginLeft: 12
                             },
                             children: (0, _.jsx)(`p`, {
-                                children: `Refer companies you know — earn cash & unlock Kredily free`
+                                children: `Refer companies you know — earn cash & unlock KredFlow free`
                             })
                         })]
                     }), (0, _.jsxs)(`span`, {

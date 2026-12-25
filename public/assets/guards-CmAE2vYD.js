@@ -31,7 +31,7 @@ function c() {
         },
         children: [(0, o.jsx)(`img`, {
             src: i,
-            alt: `Kredily`,
+            alt: `KredFlow`,
             style: {
                 height: 36,
                 opacity: .9
@@ -67,7 +67,7 @@ function l() {
         },
         children: [(0, o.jsx)(`img`, {
             src: i,
-            alt: `Kredily`,
+            alt: `KredFlow`,
             style: {
                 height: 36,
                 opacity: .9
@@ -84,7 +84,7 @@ function l() {
                 color: `#666`,
                 margin: 0
             },
-            children: `Your account type doesn't have access to Kredily 3.0 yet.`
+            children: `Your account type doesn't have access to KredFlow yet.`
         }), (0, o.jsx)(`a`, {
             href: `${s}/company/dashboard/`,
             style: {

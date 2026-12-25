@@ -75,14 +75,14 @@ var h = [{
         route: `/dashboard`,
         mins: `1 min`,
         t: `Find your way around`,
-        d: `Where setup, modules, search, Kai and help live.`,
+        d: `Where setup, modules, search, Kia and help live.`,
         doneT: `You know your way around`,
         doneB: `Next, add your employees. Everything else builds on them.`,
         next: `add-employees`,
         steps: [{
-            t: `Welcome to Kredily 3.0`,
+            t: `Welcome to KredFlow`,
             b: `A one-minute look at where everything lives. Press Esc to leave at any point; you can pick it up again later.`,
-            say: `Welcome to Kredily 3.0. Here is a one minute look at where everything lives.`
+            say: `Welcome to KredFlow. Here is a one minute look at where everything lives.`
         }, {
             to: `/dashboard`,
             anchor: [`dashboard.setupNext`, `dashboard.setup`],
@@ -105,7 +105,7 @@ var h = [{
         }, {
             anchor: `shell.kai`,
             place: `left`,
-            t: `Kai, your assistant`,
+            t: `Kia, your assistant`,
             b: `Ask a question or hand over the work: import employees, check payroll, draft a letter.`,
             say: `This is Kaai, your assistant. Ask a question, or hand over the work.`
         }, {
@@ -125,7 +125,7 @@ var h = [{
         mins: `2 min`,
         video: `v-add-employees`,
         t: `Add your employees`,
-        d: `Import the spreadsheet you already have, or let Kai do it.`,
+        d: `Import the spreadsheet you already have, or let Kia do it.`,
         doneT: `You know how to add employees`,
         doneB: `Upload your sheet now. Attendance, leave and payroll all build on this list.`,
         next: `attendance-rules`,
@@ -139,7 +139,7 @@ var h = [{
             place: `bottom`,
             ifMissing: {
                 t: `Your employees are already added`,
-                b: `Use Add more people on Onboarding to upload more, or hand the file to Kai.`,
+                b: `Use Add more people on Onboarding to upload more, or hand the file to Kia.`,
                 kai: `Add more employees from my employee export`
             },
             t: `Start with one spreadsheet`,
@@ -150,8 +150,8 @@ var h = [{
             anchor: `onboarding.upload`,
             place: `top`,
             t: `Drop your file here`,
-            b: `Excel or CSV, in any column order. Kredily reads the headers and maps them to the right fields for you to confirm.`,
-            say: `Drop the file here. Excel or C S V, in any column order. Kredily reads your headers and maps them to the right fields, and you confirm the mapping.`,
+            b: `Excel or CSV, in any column order. KredFlow reads the headers and maps them to the right fields for you to confirm.`,
+            say: `Drop the file here. Excel or C S V, in any column order. KredFlow reads your headers and maps them to the right fields, and you confirm the mapping.`,
             cam: {
                 zoom: 1.25
             }
@@ -168,8 +168,8 @@ var h = [{
             anchor: [`kai.primaryAction`, `shell.kai`, `kai.panel`],
             place: `left`,
             kai: `Set up my company from my employee export`,
-            t: `Or hand it to Kai`,
-            b: `Give Kai the same file and it sets up employees, payroll and attendance in one run, stopping for your approval.`,
+            t: `Or hand it to Kia`,
+            b: `Give Kia the same file and it sets up employees, payroll and attendance in one run, stopping for your approval.`,
             say: `Or hand the same file to Kaai. It sets up employees, payroll and attendance in one run, and stops for your approval.`,
             cam: `wide`
         }, {
@@ -202,7 +202,7 @@ var h = [{
             place: `bottom`,
             t: `Open Attendance Rules`,
             b: `Shift timings and week-offs live in their own tab. Click it.`,
-            say: `Next, tell Kredily how your team works. In Attendance, open Attendance Rules.`,
+            say: `Next, tell KredFlow how your team works. In Attendance, open Attendance Rules.`,
             cam: `wide`
         }, {
             to: `/attendance`,
@@ -353,7 +353,7 @@ var h = [{
         t: `Run your first payroll`,
         d: `From readiness to payslips, stage by stage.`,
         doneT: `You are ready to run payroll`,
-        doneB: `Clear the items Kredily flagged, then start the run. Nothing is paid until you approve.`,
+        doneB: `Clear the items KredFlow flagged, then start the run. Nothing is paid until you approve.`,
         steps: [{
             to: `/payroll/admin/hub`,
             anchor: `payroll.hero`,
@@ -367,8 +367,8 @@ var h = [{
             anchor: `payroll.alerts`,
             place: `bottom`,
             t: `Fix these first`,
-            b: `Kredily lists what would change pay or break compliance, like a missing PAN. Clear these before you run.`,
-            say: `Before you run, Kredily lists anything that would change pay or break compliance, like a missing PAN. Clear these first.`,
+            b: `KredFlow lists what would change pay or break compliance, like a missing PAN. Clear these before you run.`,
+            say: `Before you run, KredFlow lists anything that would change pay or break compliance, like a missing PAN. Clear these first.`,
             cam: {
                 zoom: 1.15
             }
@@ -406,8 +406,8 @@ var h = [{
             anchor: [`kai.primaryAction`, `shell.kai`, `kai.panel`],
             place: `left`,
             kai: `Run this month's payroll`,
-            t: `Or let Kai run it`,
-            b: `Kai checks every stage, stops at anything that changes pay and waits for your approval before it commits or releases payslips.`,
+            t: `Or let Kia run it`,
+            b: `Kia checks every stage, stops at anything that changes pay and waits for your approval before it commits or releases payslips.`,
             say: `Or let Kaai run it. Kaai checks every stage, stops at anything that changes pay, and waits for your approval before payslips go out.`,
             cam: `wide`
         }]
@@ -462,7 +462,7 @@ var h = [{
         route: `/dashboard`,
         requires: [`dashboard.v2`, `leave.v2`, `payroll.v2`],
         mins: `1 min`,
-        t: `Your first day on Kredily`,
+        t: `Your first day on KredFlow`,
         d: `Your dashboard, applying for leave, your payslip, and how to clock in where your company allows it.`,
         doneT: `That is everything for day one`,
         doneB: `Leave, payslips and the rest are a click away from your dashboard. Open the Guide whenever you are unsure.`,
@@ -471,8 +471,8 @@ var h = [{
             anchor: `emp.clockIn`,
             place: `left`,
             t: `Clock in from here`,
-            b: `One click when you start, one when you finish. The Kredily app on your phone does the same.`,
-            say: `Welcome to Kredily 3.0. Clock in from your dashboard when you start work, and clock out when you finish.`
+            b: `One click when you start, one when you finish. The KredFlow app on your phone does the same.`,
+            say: `Welcome to KredFlow. Clock in from your dashboard when you start work, and clock out when you finish.`
         }, {
             anchor: `emp.quickAccess`,
             place: `top`,
@@ -496,8 +496,8 @@ var h = [{
         }, {
             anchor: [`shell.kai`, `kai.panel`],
             place: `left`,
-            t: `Ask Kai anything`,
-            b: `"How many leaves do I have?" "When is salary credited?" Kai answers from your own records.`,
+            t: `Ask Kia anything`,
+            b: `"How many leaves do I have?" "When is salary credited?" Kia answers from your own records.`,
             say: `And you can ask Kaai anything. It answers from your own records.`
         }]
     }, {
@@ -557,7 +557,7 @@ var h = [{
             anchor: `hiring.header`,
             place: `bottom`,
             t: `Your hiring workspace`,
-            b: `Kai Search, Export and New Job are always at the top.`
+            b: `Kia Search, Export and New Job are always at the top.`
         }, {
             to: `/hiring/admin/overview`,
             anchor: `hiring.sections`,
@@ -732,7 +732,7 @@ s({
     tour: l().optional(),
     video: l().optional()
 });
-var ce = [`Watch now`, `Performance management, step by step`, `Kai, the AI agent`, `Hire and onboard`, `Attendance, leave and timesheets`, `Payroll, compliance and expenses`, `Learning, culture and insights`],
+var ce = [`Watch now`, `Performance management, step by step`, `Kia, the AI agent`, `Hire and onboard`, `Attendance, leave and timesheets`, `Payroll, compliance and expenses`, `Learning, culture and insights`],
     y = [{
         id: `v-add-employees`,
         n: 1,
@@ -807,7 +807,7 @@ var ce = [`Watch now`, `Performance management, step by step`, `Kai, the AI agen
         },
         dur: `1:42`,
         t: `File PF, ESI, PT and TDS`,
-        d: `What Kredily prepares and what you upload.`,
+        d: `What KredFlow prepares and what you upload.`,
         src: null,
         youtubeId: `jGWJphu6UIQ`,
         poster: `https://i.ytimg.com/vi/jGWJphu6UIQ/hqdefault.jpg`
@@ -855,15 +855,15 @@ var ce = [`Watch now`, `Performance management, step by step`, `Kai, the AI agen
         id: `v-kai-payroll`,
         n: 11,
         role: `admin`,
-        t: `Let Kai run payroll`,
-        d: `What Kai does alone and where it stops for you.`,
+        t: `Let Kia run payroll`,
+        d: `What Kia does alone and where it stops for you.`,
         src: null,
         youtubeId: null
     }, {
         id: `v-overview`,
         n: 12,
         role: `all`,
-        t: `Kredily in 3 minutes`,
+        t: `KredFlow in 3 minutes`,
         d: `The whole product, quickly.`,
         src: null,
         youtubeId: null
@@ -927,10 +927,10 @@ var ce = [`Watch now`, `Performance management, step by step`, `Kai, the AI agen
         id: `v-yt-kai-onboarding-ov`,
         n: 17,
         role: `admin`,
-        section: `Kai, the AI agent`,
+        section: `Kia, the AI agent`,
         dur: `1:17`,
-        t: `Kai AI sets up your company from one spreadsheet`,
-        d: `Kai, Kredily's AI agent, sets up a brand-new company from one master sheet: departments, offices, people and salaries. You confirm each step, and nothing is saved until you approve.`,
+        t: `Kia AI sets up your company from one spreadsheet`,
+        d: `Kia, KredFlow's AI agent, sets up a brand-new company from one master sheet: departments, offices, people and salaries. You confirm each step, and nothing is saved until you approve.`,
         src: null,
         youtubeId: `61L-vLAj4Lk`,
         poster: `https://i.ytimg.com/vi/61L-vLAj4Lk/hqdefault.jpg`
@@ -938,9 +938,9 @@ var ce = [`Watch now`, `Performance management, step by step`, `Kai, the AI agen
         id: `v-yt-kaihub-ov`,
         n: 19,
         role: `admin`,
-        section: `Kai, the AI agent`,
+        section: `Kia, the AI agent`,
         dur: `1:26`,
-        t: `Kai Hub: steer how AI works across your company`,
+        t: `Kia Hub: steer how AI works across your company`,
         d: `One place to decide how AI works across your company, module by module.`,
         where: {
             route: `/kaihub`
@@ -952,10 +952,10 @@ var ce = [`Watch now`, `Performance management, step by step`, `Kai, the AI agen
         id: `v-yt-kai-onboarding-demo`,
         n: 20,
         role: `admin`,
-        section: `Kai, the AI agent`,
+        section: `Kia, the AI agent`,
         dur: `5:53`,
-        t: `Kai AI full demo: empty company to payroll-ready`,
-        d: `Kai, Kredily's AI agent, sets up a brand-new company from one spreadsheet: its structure, its people and their salaries. You check each part, and nothing is saved until you say so.`,
+        t: `Kia AI full demo: empty company to payroll-ready`,
+        d: `Kia, KredFlow's AI agent, sets up a brand-new company from one spreadsheet: its structure, its people and their salaries. You check each part, and nothing is saved until you say so.`,
         src: null,
         youtubeId: `_zfUfaywxVs`,
         poster: `https://i.ytimg.com/vi/_zfUfaywxVs/hqdefault.jpg`
@@ -964,10 +964,10 @@ var ce = [`Watch now`, `Performance management, step by step`, `Kai, the AI agen
         n: 21,
         role: `admin`,
         tours: [`salary-structure`],
-        section: `Kai, the AI agent`,
+        section: `Kia, the AI agent`,
         dur: `5:15`,
-        t: `Kai AI payroll setup full demo: salaries in plain English`,
-        d: `A company has just joined Kredily and never run payroll. Kai sets up salary structures, PF and professional tax, and you approve before anything is saved.`,
+        t: `Kia AI payroll setup full demo: salaries in plain English`,
+        d: `A company has just joined KredFlow and never run payroll. Kia sets up salary structures, PF and professional tax, and you approve before anything is saved.`,
         src: null,
         youtubeId: `8ZNvv0k2ys4`,
         poster: `https://i.ytimg.com/vi/8ZNvv0k2ys4/hqdefault.jpg`
@@ -978,7 +978,7 @@ var ce = [`Watch now`, `Performance management, step by step`, `Kai, the AI agen
         section: `Hire and onboard`,
         dur: `1:34`,
         t: `Asset management: issue, track and recover devices`,
-        d: `Laptops, monitors, phones and headsets. How Kredily keeps track of company assets.`,
+        d: `Laptops, monitors, phones and headsets. How KredFlow keeps track of company assets.`,
         where: {
             route: `/assets`
         },
@@ -1034,7 +1034,7 @@ var ce = [`Watch now`, `Performance management, step by step`, `Kai, the AI agen
         section: `Hire and onboard`,
         dur: `1:50`,
         t: `HR letters from templates, previewed every time`,
-        d: `Offer letters, confirmations, address proofs. How Kredily writes employee letters, from the admin's seat.`,
+        d: `Offer letters, confirmations, address proofs. How KredFlow writes employee letters, from the admin's seat.`,
         where: {
             route: `/letters`
         },
@@ -1146,7 +1146,7 @@ var ce = [`Watch now`, `Performance management, step by step`, `Kai, the AI agen
         section: `Attendance, leave and timesheets`,
         dur: `2:52`,
         t: `Timesheet: log, approve and bill client hours`,
-        d: `Your team's hours are your revenue. How Kredily tracks them, from the first log to a paid invoice.`,
+        d: `Your team's hours are your revenue. How KredFlow tracks them, from the first log to a paid invoice.`,
         where: {
             route: `/timesheet`
         },
@@ -1554,7 +1554,7 @@ var ce = [`Watch now`, `Performance management, step by step`, `Kai, the AI agen
         anchor: `payroll.aiSetup`,
         tour: `salary-structure`,
         t: `Salary structures, built by AI`,
-        b: `Upload a salary sheet and Kredily proposes the structures for you to approve.`
+        b: `Upload a salary sheet and KredFlow proposes the structures for you to approve.`
     }, {
         id: `hs-att-quick`,
         route: `/attendance`,
@@ -1568,7 +1568,7 @@ var ce = [`Watch now`, `Performance management, step by step`, `Kai, the AI agen
         route: `/leave`,
         role: `employee`,
         anchor: `leave.aiTips`,
-        t: `Kredily spots the long weekends`,
+        t: `KredFlow spots the long weekends`,
         b: `Your tips show the one leave day that turns a holiday into a long break.`
     }],
     ue = [{
@@ -1595,8 +1595,8 @@ var ce = [`Watch now`, `Performance management, step by step`, `Kai, the AI agen
         id: `n-kai-setup`,
         date: `2026-10-03`,
         tag: `New`,
-        t: `Kai sets up your company from one export`,
-        b: `Give Kai your employee sheet. It creates employees, salary structures and attendance, and stops for your approval.`,
+        t: `Kia sets up your company from one export`,
+        b: `Give Kia your employee sheet. It creates employees, salary structures and attendance, and stops for your approval.`,
         try: {
             tour: `add-employees`
         },

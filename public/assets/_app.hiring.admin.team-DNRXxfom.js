@@ -146,7 +146,7 @@ function w() {
                 children: [(0, g.jsxs)(`div`, {
                     className: `atsx-card-t`,
                     children: [`Team`, ` `, (0, g.jsxs)(`small`, {
-                        children: [z.length, ` members · straight from your Kredily directory`]
+                        children: [z.length, ` members · straight from your KredFlow directory`]
                     })]
                 }), (0, g.jsx)(`span`, {
                     style: {
@@ -454,7 +454,7 @@ function E({
         onClose: e,
         icon: `👥`,
         title: `Add team members`,
-        sub: `Pick people from your Kredily directory and give them a hiring role — no invites or sync needed.`,
+        sub: `Pick people from your KredFlow directory and give them a hiring role — no invites or sync needed.`,
         foot: (0, g.jsxs)(g.Fragment, {
             children: [(0, g.jsx)(`button`, {
                 type: `button`,

@@ -1,7 +1,7 @@
 {
-  "name": "Kredily Admin",
-  "short_name": "Kredily Admin",
-  "description": "Kredily for company admins.",
+  "name": "KredFlow Technologies",
+  "short_name": "KredFlow",
+  "description": "KredFlow Technologies HRMS and payroll platform.",
   "id": "/",
   "start_url": "/?source=twa",
   "scope": "/",

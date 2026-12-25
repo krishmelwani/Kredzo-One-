@@ -94,14 +94,14 @@ function d() {
 }
 var f = {
         pending_ceo: `Waiting for CEO`,
-        pending_kredily: `Waiting for Kredily`,
-        kredily_review: `Kredily is reviewing (payroll data)`,
+        pending_kredily: `Waiting for KredFlow`,
+        kredily_review: `KredFlow is reviewing (payroll data)`,
         suspended: `Suspended`,
         restored: `Restored`,
         cancelled: `Cancelled`,
         purged: `Deleted`,
         rejected: `Rejected`,
-        review: `Kredily is reviewing`,
+        review: `KredFlow is reviewing`,
         queued: `Queued`,
         running: `Deleting…`,
         failed: `Failed`,

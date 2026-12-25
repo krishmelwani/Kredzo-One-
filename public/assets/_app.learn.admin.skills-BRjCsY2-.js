@@ -35,7 +35,7 @@ function h() {
     }), i = d(), o = c(), [s, l] = (0, f.useState)(null), [m, h] = (0, f.useState)(null), v = () => o.mutate({}, {
         onSuccess: t => e({
             variant: `success`,
-            title: t.created ? `Kredily default taxonomy synced — ${t.created} skill${t.created>1?`s`:``} added` : `Kredily default taxonomy already in place — nothing to add`
+            title: t.created ? `KredFlow default taxonomy synced — ${t.created} skill${t.created>1?`s`:``} added` : `KredFlow default taxonomy already in place — nothing to add`
         }),
         onError: () => e({
             variant: `error`,

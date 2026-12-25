@@ -1,500 +1,1769 @@
-<!DOCTYPE html>
-<html lang="en" data-scene="morning">
+<!doctype html>
+<html lang="en" data-scene="morning" data-weather="clear">
+
 <head>
   <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="/assets/kredflow-logo.png" />
+  <link rel="apple-touch-icon" href="/assets/kredflow-logo.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sign in — Kredily HRMS Demo</title>
-  <link rel="icon" type="image/png" href="/wp-content/themes/kredily-liquidglass/assets/img/brand/favicon/favicon-32.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#092354" />
+  <title>Sign In — KredFlow Technologies</title>
+  <meta name="description" content="Sign in to your KredFlow Technologies HRMS and payroll workspace." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" crossorigin href="/assets/ui-CSx38OoV.css" />
+  <link rel="stylesheet" crossorigin href="/assets/index-DSN2e4W9.css" />
   <style>
-    @font-face {
-      font-family: "Inter";
-      src: url("/wp-content/themes/kredily-liquidglass/assets/fonts/inter-normal-latin.woff2") format("woff2");
-      font-weight: 100 900;
-      font-display: swap;
-    }
-
-    :root {
-      --r-xl: 25px;
-      --r-lg: 19px;
-      --r-md: 16px;
-      --r-sm: 12px;
-      --r-xs: 9px;
-      --ink: #202843;
-      --ink-muted: #202843b3;
-      --ink-subtle: #20284385;
-      --edge-soft: #0f121e14;
-      --glass-strong: #ffffffcc;
-      --gloss-strong: inset 0 1px 0 #fffffff2, inset 0 -1px 0 #0f121e12;
-      --drop-lg: 0 14px 30px -8px #0f121e24, 0 36px 80px -22px #0f121e38;
-      --accent: #535ce7;
-      --accent-2: #5250e8;
-      --danger: #dd3e3e;
-      --mesh-a: #ffb3c8;
-      --mesh-b: #c9b3ff;
-      --mesh-c: #8ec5ff;
-      --mesh-d: #ffd9a3;
-      --mesh-e: #aef0d1;
-      --mesh-base-1: #fbf3ec;
-      --mesh-base-2: #f5eefb;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
+    body.auth-open {
       margin: 0;
-      min-height: 100dvh;
       font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: var(--ink);
-      display: flex;
+    }
+    #view-login .au-logo-link {
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      padding: 24px;
-      position: relative;
-      overflow-x: hidden;
+      text-decoration: none;
     }
-
-    .kredily-bg {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      background:
-        radial-gradient(50% 42% at 8% 6%, var(--mesh-a) 0%, transparent 68%),
-        radial-gradient(38% 46% at 95% 10%, var(--mesh-d) 0%, transparent 65%),
-        radial-gradient(46% 50% at 5% 95%, var(--mesh-c) 0%, transparent 68%),
-        radial-gradient(50% 46% at 96% 88%, var(--mesh-b) 0%, transparent 65%),
-        radial-gradient(32% 32% at 50% 50%, var(--mesh-e) 0%, transparent 62%),
-        linear-gradient(180deg, var(--mesh-base-1) 0%, var(--mesh-base-2) 100%);
-    }
-
-    .auth-shell {
-      width: 100%;
-      max-width: 900px;
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 20px;
-      align-items: stretch;
-    }
-
-    .card {
-      background: var(--glass-strong);
-      backdrop-filter: blur(28px) saturate(180%);
-      -webkit-backdrop-filter: blur(28px) saturate(180%);
-      border: 1px solid #ffffffeb;
-      border-radius: var(--r-xl);
-      box-shadow: var(--gloss-strong), var(--drop-lg);
-      padding: 32px;
-    }
-
-    .brand-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 24px;
-    }
-
-    .brand-row img {
-      height: 28px;
+    #view-login .au-logo-img {
+      height: 36px;
       width: auto;
       display: block;
     }
-
-    .back-link {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--ink-muted);
-      text-decoration: none;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: #ffffff99;
-      border: 1px solid var(--edge-soft);
-      transition: all 0.15s;
-    }
-
-    .back-link:hover {
-      color: var(--accent);
-      border-color: #5b5bff40;
-    }
-
-    h1 {
-      margin: 0 0 6px;
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-    }
-
-    .sub {
-      margin: 0 0 22px;
-      color: var(--ink-muted);
-      font-size: 13.5px;
-      line-height: 1.5;
-    }
-
-    label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink-muted);
-      margin-bottom: 6px;
-    }
-
-    .field { margin-bottom: 14px; }
-
-    input {
-      width: 100%;
-      height: 42px;
-      border-radius: var(--r-sm);
-      border: 1px solid var(--edge-soft);
-      background: #fffffff0;
-      padding: 0 13px;
-      font-family: inherit;
-      font-size: 13.5px;
-      color: var(--ink);
-      outline: none;
-      transition: border-color 0.15s, box-shadow 0.15s;
-    }
-
-    input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px #5b5bff22;
-    }
-
-    .pw-wrap { position: relative; }
-    .pw-toggle {
-      position: absolute;
-      right: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      border: none;
-      background: transparent;
-      color: var(--ink-subtle);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      padding: 4px 6px;
-    }
-
-    .error-box {
+    #view-login .au-v {
       display: none;
-      margin-bottom: 14px;
-      padding: 10px 12px;
-      border-radius: var(--r-xs);
-      background: #fee2e2cc;
-      border: 1px solid #ef444444;
-      color: #b91c1c;
-      font-size: 12.5px;
-      font-weight: 500;
     }
-
-    .error-box.show { display: block; }
-
-    .btn-primary {
-      width: 100%;
-      height: 42px;
-      border: none;
-      border-radius: 20px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #fff;
-      font-family: inherit;
-      font-size: 13.5px;
+    #view-login .au-v.on {
+      display: block;
+      animation: .22s fadeUp;
+    }
+    #view-login .au-err-msg {
+      color: var(--danger);
+      font-size: 12.5px;
+      margin: -4px 0 12px;
       font-weight: 600;
-      cursor: pointer;
-      box-shadow: inset 0 1px #fff6, inset 0 -1px #0f121e29, 0 8px 18px -4px #5b5bff5c, 0 16px 34px -10px #8a4dff52;
-      transition: transform 0.15s, opacity 0.15s;
-      margin-top: 4px;
+      line-height: 1.45;
+      display: none;
     }
-
-    .btn-primary:hover { transform: translateY(-1px); }
-    .btn-primary:disabled { opacity: 0.7; cursor: wait; transform: none; }
-
-    .demo-panel {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
+    #view-login .au-err-msg.show {
+      display: block;
     }
-
-    .demo-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-      background: #5b5bff18;
-      padding: 5px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-    .demo-panel h2 {
-      margin: 0 0 6px;
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .demo-note {
-      margin: 0 0 14px;
+    #view-login .au-ok-msg {
+      color: var(--success);
       font-size: 12.5px;
-      color: var(--ink-muted);
-      line-height: 1.5;
+      margin: -4px 0 12px;
+      font-weight: 600;
+      line-height: 1.45;
+      display: none;
     }
-
-    .cred-list {
+    #view-login .au-ok-msg.show {
+      display: block;
+    }
+    #view-login .au-alt-link-btn {
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       gap: 8px;
-    }
-
-    .cred-btn {
+      text-decoration: none;
       width: 100%;
-      text-align: left;
-      background: #ffffffc7;
-      border: 1px solid var(--edge-soft);
-      border-radius: var(--r-sm);
-      padding: 11px 13px;
+      box-sizing: border-box;
       cursor: pointer;
+    }
+    #view-login .au-sentto {
+      margin-bottom: 16px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--glass);
+      border: 1px solid var(--edge-soft);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      transition: all 0.15s;
-      font-family: inherit;
     }
-
-    .cred-btn:hover {
-      border-color: #5b5bff66;
-      background: #ffffff;
-      box-shadow: 0 6px 18px -6px #5b5bff2b;
+    #view-login .au-sentto-lbl {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--ink-subtle);
+      font-weight: 700;
     }
-
-    .cred-role {
-      font-size: 12.5px;
+    #view-login .au-sentto-val {
+      font-size: 14px;
       font-weight: 700;
       color: var(--ink);
-      margin-bottom: 2px;
+      margin-top: 2px;
+      word-break: break-all;
     }
-
-    .cred-email {
-      font-size: 11.5px;
-      color: var(--ink-muted);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
-
-    .cred-pill {
-      font-size: 11px;
-      font-weight: 600;
+    #view-login .au-change {
+      font-size: 12px;
+      font-weight: 700;
       color: var(--accent);
-      background: #5b5bff14;
-      padding: 4px 9px;
-      border-radius: 999px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px 6px;
+      font-family: inherit;
       white-space: nowrap;
     }
-
-    .pw-shared {
-      padding: 10px 12px;
-      border-radius: var(--r-sm);
-      background: #5b5bff0f;
-      border: 1px solid #5b5bff24;
+    #view-login .au-otp-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 12px 2px 16px;
       font-size: 12.5px;
       color: var(--ink-muted);
+    }
+    #view-login .au-timer-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--glass);
+      border: 1px solid var(--edge-soft);
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-size: 12.5px;
+    }
+    #view-login .au-timer-badge.expired {
+      color: var(--danger);
+      border-color: rgba(221, 62, 62, 0.35);
+    }
+    #view-login .au-resend-btn {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+      font-family: inherit;
+      padding: 0;
+    }
+    #view-login .au-resend-btn:disabled {
+      color: var(--ink-subtle);
+      cursor: not-allowed;
+    }
+    #view-login .au-demo-box {
+      display: none;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--edge-soft);
+    }
+    #view-login .au-demo-box.show {
+      display: block;
+    }
+    #view-login .au-demo-head {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-subtle);
+      margin-bottom: 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
-
-    .pw-shared code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-weight: 700;
-      color: var(--ink);
-      background: #ffffffcc;
-      padding: 2px 8px;
-      border-radius: 6px;
+    #view-login .au-demo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
     }
-
-    @media (max-width: 780px) {
-      .auth-shell { grid-template-columns: 1fr; }
-      .card { padding: 24px; }
+    #view-login .au-demo-chip {
+      border: 1px solid var(--edge-soft);
+      background: var(--glass);
+      color: var(--ink);
+      border-radius: 9px;
+      padding: 6px 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color .15s, color .15s;
+    }
+    #view-login .au-demo-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    #view-login .inv-spinner {
+      width: 26px;
+      height: 26px;
+      border: 3px solid var(--edge-soft);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: invSpin 0.8s linear infinite;
+      margin: 6px 0 14px;
+    }
+    @keyframes invSpin {
+      to { transform: rotate(360deg); }
+    }
+    #view-login .inv-rules {
+      list-style: none;
+      margin: -2px 0 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--glass);
+      border: 1px solid var(--edge-soft);
+      display: grid;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    #view-login .inv-rules li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+    }
+    #view-login .inv-rules li.ok {
+      color: var(--success);
+      font-weight: 600;
+    }
+    #view-login .inv-rule-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1.5px solid currentColor;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      flex-shrink: 0;
+    }
+    #view-login .inv-status-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      background: rgba(221, 62, 62, 0.12);
+      color: var(--danger);
+    }
+    #view-login .inv-resend-wrap {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--edge-soft);
+    }
+    #view-login .inv-field-lbl {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin: 0 0 6px 2px;
+    }
+    .au-popup-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .au-popup-backdrop.open {
+      display: flex;
+      animation: .18s fadeUp;
+    }
+    .au-popup-card {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      border-radius: 20px;
+      box-shadow: 0 24px 64px -16px rgba(15, 23, 42, 0.35);
+      padding: 28px 26px 24px;
+      position: relative;
+      color: var(--ink, #0f172a);
+      box-sizing: border-box;
+    }
+    .au-popup-card .au-title {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink, #0f172a);
+      line-height: 1.25;
+    }
+    .au-popup-card .au-card-sub {
+      font-size: 13px;
+      color: var(--ink-muted, #475569);
+      line-height: 1.5;
+      margin: 6px 0 18px;
+    }
+    .au-popup-card .au-field {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      height: 46px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      background: #f8fafc;
+      margin-bottom: 12px;
+      box-sizing: border-box;
+    }
+    .au-popup-card .au-field:focus-within {
+      border-color: var(--accent, #6344f5);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(99, 68, 245, 0.14);
+    }
+    .au-popup-card .au-field svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      color: var(--ink-subtle, #64748b);
+    }
+    .au-popup-card .au-field input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ink, #0f172a);
+    }
+    .au-popup-card .au-field input[readonly] {
+      color: var(--ink-muted, #475569);
+    }
+    .au-popup-card .au-eye {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: var(--ink-subtle, #64748b);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .au-popup-card .au-eye svg {
+      width: 18px;
+      height: 18px;
+    }
+    .au-popup-card .au-err-msg {
+      color: var(--danger, #dd3e3e);
+      font-size: 12.5px;
+      margin: -2px 0 12px;
+      font-weight: 600;
+      line-height: 1.45;
+      display: none;
+    }
+    .au-popup-card .au-err-msg.show {
+      display: block;
+    }
+    .au-popup-card .au-cta {
+      width: 100%;
+      margin-top: 4px;
+      justify-content: center;
+    }
+    .au-popup-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      background: #f8fafc;
+      color: var(--ink-muted, #475569);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      line-height: 1;
+    }
+    .au-popup-logo {
+      height: 28px;
+      width: auto;
+      display: block;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 900px) {
+      #view-login {
+        grid-template-columns: 1fr;
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+      }
+      #view-login .au-hero {
+        padding: 28px 24px 20px;
+        border-right: none;
+        border-bottom: 1px solid var(--edge-soft);
+      }
+      #view-login .au-hero-mid,
+      #view-login .au-trust {
+        display: none;
+      }
+      #view-login .au-form-wrap {
+        height: auto;
+        padding: 24px 16px 40px;
+      }
+      #view-login .au-card {
+        padding: 26px 22px;
+      }
     }
   </style>
 </head>
-<body>
-  <div class="kredily-bg" aria-hidden="true"></div>
 
-  <main class="auth-shell">
-    <section class="card">
-      <div class="brand-row">
-        <img src="/assets/brand/kredily-logo-navy.png" alt="Kredily" />
-        <a class="back-link" href="/">← Back to website</a>
+<body class="auth-open">
+  <div id="view-login">
+    <!-- Left Hero Panel (Restored verbatim from original sign in page design) -->
+    <div class="au-hero">
+      <div class="au-logo">
+        <a href="/" class="au-logo-link" aria-label="KredFlow Technologies Home">
+          <img src="/assets/kredflow-logo.png" alt="KredFlow Technologies" class="au-logo-img" />
+        </a>
       </div>
 
-      <h1>Sign in to Kredily</h1>
-      <p class="sub">Access the local HRMS dashboard preview with your demo credentials. No external redirect required.</p>
+      <div class="au-hero-mid">
+        <h1 class="au-h1" id="au-hero-h">Welcome back</h1>
+        <p class="au-sub" id="au-hero-sub">Payroll, attendance, and compliance — all synced and ready for you.</p>
 
-      <div id="errorBox" class="error-box" role="alert"></div>
-
-      <form id="loginForm" novalidate>
-        <div class="field">
-          <label for="email">Work Email</label>
-          <input id="email" name="email" type="email" autocomplete="username" placeholder="admin@demo.kredily.local" required />
-        </div>
-
-        <div class="field">
-          <label for="password">Password</label>
-          <div class="pw-wrap">
-            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter password" required />
-            <button id="pwToggle" type="button" class="pw-toggle">Show</button>
+        <div class="au-carousel">
+          <div class="au-track" id="au-track">
+            <div class="au-slide on" data-slide="0">
+              <div class="au-slide-ic">👁️</div>
+              <div>
+                <div class="au-slide-kick">Face AI Attendance</div>
+                <div class="au-slide-t">AI Face Recognition Attendance</div>
+                <div class="au-slide-d">Face / Mobile / Geo tracking</div>
+              </div>
+            </div>
+            <div class="au-slide" data-slide="1">
+              <div class="au-slide-ic">💸</div>
+              <div>
+                <div class="au-slide-kick">Payroll Automation</div>
+                <div class="au-slide-t">Run payroll in minutes</div>
+                <div class="au-slide-d">Auto compliance built-in</div>
+              </div>
+            </div>
+            <div class="au-slide" data-slide="2">
+              <div class="au-slide-ic">🎯</div>
+              <div>
+                <div class="au-slide-kick">Performance (PMS)</div>
+                <div class="au-slide-t">Goals, reviews, tracking</div>
+                <div class="au-slide-d">360° employee evaluations</div>
+              </div>
+            </div>
+          </div>
+          <div class="au-dots" id="au-dots">
+            <button type="button" class="au-dot on" data-dot="0" aria-label="Slide 1"></button>
+            <button type="button" class="au-dot" data-dot="1" aria-label="Slide 2"></button>
+            <button type="button" class="au-dot" data-dot="2" aria-label="Slide 3"></button>
           </div>
         </div>
+      </div>
 
-        <button id="submitBtn" class="btn-primary" type="submit">Sign in to Dashboard →</button>
-      </form>
-    </section>
+      <div class="au-trust">
+        <span>⭐ Trusted by 25,000+ companies</span>
+        <span class="au-dot-sep"></span>
+        <span>👥 10 Lakh+ employees</span>
+        <span class="au-dot-sep"></span>
+        <span>🔒 Encrypted · ⚡ Setup &lt; 30s</span>
+      </div>
+    </div>
 
-    <aside class="card demo-panel">
-      <div>
-        <span class="demo-tag">Local Demo Access</span>
-        <h2>Demo Login Credentials</h2>
-        <p class="sub demo-note">Select any role below to autofill and enter the original Kredily dashboard using synthetic demo data.</p>
-
-        <div class="cred-list">
-          <button type="button" class="cred-btn" data-email="admin@demo.kredily.local">
-            <div>
-              <div class="cred-role">HR Admin</div>
-              <div class="cred-email">admin@demo.kredily.local</div>
+    <!-- Right Form Panel -->
+    <div class="au-form-wrap">
+      <div class="au-card">
+        <div class="au-pane on" id="au-login">
+          <!-- Sign In View -->
+          <form class="au-v on" id="au-v-pwd" novalidate>
+            <div class="au-card-head">
+              <div class="au-title">Sign In</div>
+              <div class="au-switch">
+                New to KredFlow?<br />
+                <a href="/register">Sign Up</a>
+              </div>
             </div>
-            <span class="cred-pill">Use</span>
-          </button>
+            <div class="au-card-sub">Welcome back — sign in to your workspace.</div>
 
-          <button type="button" class="cred-btn" data-email="ceo@demo.kredily.local">
-            <div>
-              <div class="cred-role">CEO Cockpit</div>
-              <div class="cred-email">ceo@demo.kredily.local</div>
+            <div class="au-field">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <circle cx="10" cy="6.5" r="3"></circle>
+                <path d="M4 16.5c0-3 2.7-5 6-5s6 2 6 5"></path>
+              </svg>
+              <input id="email" name="email" type="text" placeholder="Work Email or Mobile" autocomplete="username" required />
             </div>
-            <span class="cred-pill">Use</span>
-          </button>
 
-          <button type="button" class="cred-btn" data-email="manager@demo.kredily.local">
-            <div>
-              <div class="cred-role">Manager View</div>
-              <div class="cred-email">manager@demo.kredily.local</div>
+            <div class="au-field">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <rect x="4" y="9" width="12" height="8" rx="2"></rect>
+                <path d="M7 9V6.5a3 3 0 016 0V9"></path>
+              </svg>
+              <input id="password" name="password" type="password" placeholder="Password" autocomplete="current-password" required />
+              <button class="au-eye" id="pwToggle" type="button" aria-label="Show password">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M1.5 10S4.5 4.5 10 4.5 18.5 10 18.5 10 15.5 15.5 10 15.5 1.5 10 1.5 10z"></path>
+                  <circle cx="10" cy="10" r="2.4"></circle>
+                </svg>
+              </button>
             </div>
-            <span class="cred-pill">Use</span>
-          </button>
 
-          <button type="button" class="cred-btn" data-email="finance@demo.kredily.local">
-            <div>
-              <div class="cred-role">Finance Admin</div>
-              <div class="cred-email">finance@demo.kredily.local</div>
-            </div>
-            <span class="cred-pill">Use</span>
-          </button>
+            <div id="resetNotice" class="au-ok-msg" role="status"></div>
+            <div id="errorFeedback" class="au-err-msg" role="alert"></div>
 
-          <button type="button" class="cred-btn" data-email="hr_exec@demo.kredily.local">
-            <div>
-              <div class="cred-role">HR Executive</div>
-              <div class="cred-email">hr_exec@demo.kredily.local</div>
-            </div>
-            <span class="cred-pill">Use</span>
-          </button>
+            <a class="au-forgot" id="forgotLink" href="#forgot">Forgot password?</a>
 
-          <button type="button" class="cred-btn" data-email="employee@demo.kredily.local">
-            <div>
-              <div class="cred-role">Employee Self-Service</div>
-              <div class="cred-email">employee@demo.kredily.local</div>
+            <button id="submitBtn" type="submit" class="btn bp au-cta">
+              <span id="submitLabel">Sign In</span>
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M4 10h11M11 6l4 4-4 4"></path>
+              </svg>
+            </button>
+
+            <div class="au-or">OR</div>
+
+            <button type="button" class="btn bs au-alt au-alt-link-btn" id="emailOtpLoginBtn">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="2.5" y="4.5" width="15" height="11" rx="2"></rect>
+                <path d="M3 5.5l7 5 7-5"></path>
+              </svg>
+              Sign In with Email OTP
+            </button>
+
+            <!-- Shown only when server is in local demo preview mode (never shown in Supabase live mode) -->
+            <div class="au-demo-box" id="demoBox">
+              <div class="au-demo-head">
+                <span>Local Demo Accounts</span>
+                <code>Demo@2026</code>
+              </div>
+              <div class="au-demo-grid">
+                <button type="button" class="au-demo-chip" data-email="admin@demo.kredily.local">HR Admin</button>
+                <button type="button" class="au-demo-chip" data-email="ceo@demo.kredily.local">CEO</button>
+                <button type="button" class="au-demo-chip" data-email="manager@demo.kredily.local">Manager</button>
+                <button type="button" class="au-demo-chip" data-email="finance@demo.kredily.local">Finance</button>
+                <button type="button" class="au-demo-chip" data-email="hr_exec@demo.kredily.local">HR Exec</button>
+                <button type="button" class="au-demo-chip" data-email="employee@demo.kredily.local">Employee</button>
+              </div>
             </div>
-            <span class="cred-pill">Use</span>
-          </button>
+          </form>
+
+          <!-- Forgot Password View (preserved from original sign-in design) -->
+          <form class="au-v" id="au-v-forgot" novalidate>
+            <a class="au-back" id="backToLogin" href="#login">
+              <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 5l-5 5 5 5"></path>
+              </svg>
+              Back to Sign In
+            </a>
+            <div class="au-title">Reset your password</div>
+            <div class="au-card-sub">Enter your registered work email address to receive a password reset link.</div>
+
+            <div class="au-field">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <rect x="3" y="5" width="14" height="10" rx="2"></rect>
+                <path d="M3.5 6l6.5 5 6.5-5"></path>
+              </svg>
+              <input id="forgot_email" name="forgot_email" type="email" placeholder="Work Email Address" autocomplete="email" required />
+            </div>
+
+            <div id="forgotError" class="au-err-msg" role="alert"></div>
+            <div id="forgotSuccess" class="au-ok-msg" role="status"></div>
+
+            <button id="forgotSubmit" type="submit" class="btn bp au-cta">
+              <span id="forgotLabel">Send Reset Link</span>
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M4 10h11M11 6l4 4-4 4"></path>
+              </svg>
+            </button>
+
+            <div class="au-foot">
+              <span>🔒 Secure reset</span>
+              <span>·</span>
+              <span>⚡ &lt; 30s</span>
+            </div>
+          </form>
+
+          <!-- Sign In with Email OTP — Step 1: Enter registered email -->
+          <form class="au-v" id="au-v-email-otp" novalidate>
+            <a class="au-back" id="backFromEmailOtp" href="#login">
+              <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 5l-5 5 5 5"></path>
+              </svg>
+              Back to Sign In
+            </a>
+            <div class="au-title">Sign In with Email OTP</div>
+            <div class="au-card-sub">Enter your registered email address and we'll send you a 6-digit login code.</div>
+
+            <div class="au-field">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <rect x="3" y="5" width="14" height="10" rx="2"></rect>
+                <path d="M3.5 6l6.5 5 6.5-5"></path>
+              </svg>
+              <input id="otpLoginEmail" name="otp_login_email" type="email" placeholder="Registered Work Email" autocomplete="email" required />
+            </div>
+
+            <div id="otpLoginError" class="au-err-msg" role="alert"></div>
+
+            <button id="otpLoginSendBtn" type="submit" class="btn bp au-cta">
+              <span id="otpLoginSendLabel">Send OTP</span>
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M4 10h11M11 6l4 4-4 4"></path>
+              </svg>
+            </button>
+
+            <div class="au-foot">
+              <span>🔒 Existing accounts only</span>
+              <span>·</span>
+              <span>Expires in 01:59</span>
+            </div>
+          </form>
+
+          <!-- Sign In with Email OTP — Step 2: Verify 6-digit OTP -->
+          <form class="au-v" id="au-v-email-otp-verify" novalidate>
+            <a class="au-back" id="backToOtpEmail" href="#email-otp">
+              <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 5l-5 5 5 5"></path>
+              </svg>
+              Back
+            </a>
+            <div class="au-title">Verify your email</div>
+            <div class="au-card-sub">Enter the 6-digit login code sent to your email address.</div>
+
+            <div class="au-sentto">
+              <div>
+                <div class="au-sentto-lbl">Login code sent to</div>
+                <div class="au-sentto-val" id="loginMaskedEmail">—</div>
+              </div>
+              <button type="button" class="au-change" id="loginChangeEmailBtn">Change</button>
+            </div>
+
+            <div class="au-otp-boxes" id="loginOtpBoxes" role="group" aria-label="6-digit login verification code">
+              <input type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1" />
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2" />
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3" />
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4" />
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5" />
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6" />
+            </div>
+
+            <div class="au-otp-meta">
+              <div>
+                <span id="loginTimerPrefix">Expires in</span>
+                <span class="au-timer-badge" id="loginOtpTimer">01:59</span>
+              </div>
+              <button type="button" class="au-resend-btn" id="loginResendOtpBtn">Resend OTP</button>
+            </div>
+
+            <div id="loginOtpInfo" class="au-ok-msg" role="status"></div>
+            <div id="loginOtpError" class="au-err-msg" role="alert"></div>
+
+            <button id="loginVerifyOtpBtn" type="submit" class="btn bp au-cta">
+              <span id="loginVerifyOtpLabel">Verify &amp; Sign In</span>
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M4 10h11M11 6l4 4-4 4"></path>
+              </svg>
+            </button>
+
+            <div class="au-foot">
+              <span>🔒 Verified via Supabase Auth</span>
+              <span>·</span>
+              <span>Expires in 01:59</span>
+            </div>
+          </form>
+
+          <!-- Employee Invitation — Verifying session/token -->
+          <div class="au-v" id="au-v-invite-loading" role="status" aria-live="polite">
+            <div class="inv-spinner" aria-hidden="true"></div>
+            <div class="au-title">Verifying invitation…</div>
+            <div class="au-card-sub">Checking your secure invitation link. Please wait a moment.</div>
+          </div>
+
+          <!-- Employee Invitation — Set Your Password -->
+          <form class="au-v" id="au-v-invite-setpw" novalidate>
+            <div class="au-title" id="invTitle">Set Your Password</div>
+            <div class="au-card-sub" id="invSubtitle">Activate your employee account to join your organization on KredFlow.</div>
+
+            <div class="au-sentto">
+              <div>
+                <div class="au-sentto-lbl" id="invOrgLabel">Invited Organization</div>
+                <div class="au-sentto-val" id="invEmpName">—</div>
+                <div style="font-size:12.5px;color:var(--ink-muted);margin-top:2px;word-break:break-all;" id="invEmpEmail">—</div>
+              </div>
+            </div>
+
+            <label class="inv-field-lbl" id="invPwLabel" for="invPassword">New Password</label>
+            <div class="au-field" id="invPwFieldWrap">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <rect x="4" y="9" width="12" height="8" rx="2"></rect>
+                <path d="M7 9V6.5a3 3 0 016 0V9"></path>
+              </svg>
+              <input id="invPassword" name="new_password" type="password" placeholder="Create a strong password" autocomplete="new-password" required />
+              <button class="au-eye" id="invPwToggle" type="button" aria-label="Show password">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M1.5 10S4.5 4.5 10 4.5 18.5 10 18.5 10 15.5 15.5 10 15.5 1.5 10 1.5 10z"></path>
+                  <circle cx="10" cy="10" r="2.4"></circle>
+                </svg>
+              </button>
+            </div>
+
+            <ul class="inv-rules" id="invRules" aria-label="Password requirements">
+              <li id="invRuleLen"><span class="inv-rule-dot" aria-hidden="true">•</span>At least 8 characters</li>
+              <li id="invRuleUp"><span class="inv-rule-dot" aria-hidden="true">•</span>At least 1 uppercase letter (A–Z)</li>
+              <li id="invRuleNum"><span class="inv-rule-dot" aria-hidden="true">•</span>At least 1 number (0–9)</li>
+            </ul>
+
+            <label class="inv-field-lbl" id="invCpwLabel" for="invConfirmPassword">Confirm Password</label>
+            <div class="au-field" id="invCpwFieldWrap">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <rect x="4" y="9" width="12" height="8" rx="2"></rect>
+                <path d="M7 9V6.5a3 3 0 016 0V9"></path>
+              </svg>
+              <input id="invConfirmPassword" name="confirm_password" type="password" placeholder="Re-enter your password" autocomplete="new-password" required />
+              <button class="au-eye" id="invCpwToggle" type="button" aria-label="Show confirm password">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M1.5 10S4.5 4.5 10 4.5 18.5 10 18.5 10 15.5 15.5 10 15.5 1.5 10 1.5 10z"></path>
+                  <circle cx="10" cy="10" r="2.4"></circle>
+                </svg>
+              </button>
+            </div>
+
+            <div id="invFormError" class="au-err-msg" role="alert"></div>
+
+            <button id="invSubmitBtn" type="submit" class="btn bp au-cta">
+              <span id="invSubmitLabel">Activate Account</span>
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M4 10h12M11 5l5 5-5 5"></path>
+              </svg>
+            </button>
+
+            <div class="au-foot">
+              <span>🔒 Secure Employee Onboarding</span>
+            </div>
+          </form>
+
+          <!-- Employee Invitation — Expired / Used / Invalid -->
+          <div class="au-v" id="au-v-invite-error" role="alert">
+            <div class="inv-status-badge" aria-hidden="true">!</div>
+            <div class="au-title" id="invErrHeading">Invitation unavailable</div>
+            <div class="au-card-sub" id="invErrDetail">This invitation link is invalid or has expired.</div>
+
+            <div class="inv-resend-wrap" id="invResendWrap" style="display:none;">
+              <label class="inv-field-lbl" for="invResendEmail">Request a new invitation email</label>
+              <div class="au-field">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <rect x="3" y="5" width="14" height="10" rx="2"></rect>
+                  <path d="M3.5 6l6.5 5 6.5-5"></path>
+                </svg>
+                <input id="invResendEmail" type="email" placeholder="Your invited work email" autocomplete="email" />
+              </div>
+              <div id="invResendError" class="au-err-msg" role="alert"></div>
+              <div id="invResendSuccess" class="au-ok-msg" role="status"></div>
+              <button type="button" id="invResendBtn" class="btn bs au-alt au-alt-link-btn" style="margin-bottom:10px;">
+                <span id="invResendLabel">Resend Invitation Email</span>
+              </button>
+            </div>
+
+            <button type="button" id="invGoToLoginBtn" class="btn bp au-cta" style="margin-top:8px;">
+              <span>Go to Sign In</span>
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M4 10h11M11 6l4 4-4 4"></path>
+              </svg>
+            </button>
+          </div>
         </div>
       </div>
+    </div>
+  </div>
 
-      <div class="pw-shared">
-        <span>Demo password (all roles)</span>
-        <code>Demo@2026</code>
-      </div>
-    </aside>
-  </main>
+  <!-- Post-Activation KredFlow Sign In Popup (shown after successful password creation) -->
+  <div class="au-popup-backdrop" id="au-login-popup" role="dialog" aria-modal="true" aria-labelledby="auPopupTitle">
+    <div class="au-popup-card">
+      <button type="button" class="au-popup-close" id="auPopupClose" aria-label="Close sign in popup">&times;</button>
+      <img src="/assets/kredflow-logo.png" alt="KredFlow Technologies" class="au-popup-logo" />
+      <div class="au-title" id="auPopupTitle" style="font-size:21px;">Sign In to Your Workspace</div>
+      <div class="au-card-sub" id="auPopupSub" style="margin-top:4px;margin-bottom:16px;">Your account has been activated. Enter your newly created password to continue.</div>
+
+      <form id="auPopupForm" novalidate>
+        <div class="au-field">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <circle cx="10" cy="6.5" r="3"></circle>
+            <path d="M4 16.5c0-3 2.7-5 6-5s6 2 6 5"></path>
+          </svg>
+          <input id="popupEmail" type="email" placeholder="Work Email" autocomplete="username" readonly required />
+        </div>
+
+        <div class="au-field">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <rect x="4" y="9" width="12" height="8" rx="2"></rect>
+            <path d="M7 9V6.5a3 3 0 016 0V9"></path>
+          </svg>
+          <input id="popupPassword" type="password" placeholder="Enter your new password" autocomplete="current-password" required />
+          <button class="au-eye" id="popupPwToggle" type="button" aria-label="Show password">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M1.5 10S4.5 4.5 10 4.5 18.5 10 18.5 10 15.5 15.5 10 15.5 1.5 10 1.5 10z"></path>
+              <circle cx="10" cy="10" r="2.4"></circle>
+            </svg>
+          </button>
+        </div>
+
+        <div id="popupError" class="au-err-msg" role="alert"></div>
+
+        <button id="popupSubmitBtn" type="submit" class="btn bp au-cta">
+          <span id="popupSubmitLabel">Sign In</span>
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 10h11M11 6l4 4-4 4"></path>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </div>
 
   <script>
-    const TOKEN_KEY = 'kredily_demo_token';
-    const form = document.getElementById('loginForm');
-    const emailInput = document.getElementById('email');
-    const passwordInput = document.getElementById('password');
-    const errorBox = document.getElementById('errorBox');
-    const submitBtn = document.getElementById('submitBtn');
-    const pwToggle = document.getElementById('pwToggle');
+    (function () {
+      const TOKEN_KEY = 'kredily_demo_token';
+      const savedScene = localStorage.getItem('kredily-scene');
+      if (savedScene) document.documentElement.setAttribute('data-scene', savedScene);
 
-    // Apply saved scene if set
-    const savedScene = localStorage.getItem('kredily-scene');
-    if (savedScene) document.documentElement.setAttribute('data-scene', savedScene);
-
-    // Check if already signed in
-    (async () => {
-      const token = localStorage.getItem(TOKEN_KEY);
-      if (!token) return;
-      const headers = token ? { Authorization: 'Bearer ' + token } : {};
-      try {
-        const res = await fetch('/api/demo/me', { headers, credentials: 'same-origin' });
-        if (res.ok) {
-          window.location.replace('/dashboard');
-        } else if (res.status === 401) {
-          localStorage.removeItem(TOKEN_KEY);
-        }
-      } catch {}
-    })();
-
-    pwToggle.addEventListener('click', () => {
-      const show = passwordInput.type === 'password';
-      passwordInput.type = show ? 'text' : 'password';
-      pwToggle.textContent = show ? 'Hide' : 'Show';
-    });
-
-    document.querySelectorAll('.cred-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        emailInput.value = btn.dataset.email || '';
-        passwordInput.value = 'Demo@2026';
-        errorBox.classList.remove('show');
-        form.requestSubmit();
+      // Carousel matching original AuthShell timing (3500ms)
+      let slideIdx = 0;
+      const slides = Array.from(document.querySelectorAll('.au-slide'));
+      const dots = Array.from(document.querySelectorAll('.au-dot'));
+      function showSlide(i) {
+        slideIdx = i % slides.length;
+        slides.forEach((el, idx) => el.classList.toggle('on', idx === slideIdx));
+        dots.forEach((el, idx) => el.classList.toggle('on', idx === slideIdx));
+      }
+      dots.forEach((dot) => {
+        dot.addEventListener('click', () => showSlide(Number(dot.dataset.dot || 0)));
       });
-    });
+      if (slides.length > 1) {
+        setInterval(() => showSlide(slideIdx + 1), 3500);
+      }
 
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      errorBox.classList.remove('show');
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Signing in…';
+      const loginView = document.getElementById('au-v-pwd');
+      const forgotView = document.getElementById('au-v-forgot');
+      const emailOtpView = document.getElementById('au-v-email-otp');
+      const emailOtpVerifyView = document.getElementById('au-v-email-otp-verify');
+      const inviteLoadingView = document.getElementById('au-v-invite-loading');
+      const inviteSetPwView = document.getElementById('au-v-invite-setpw');
+      const inviteErrorView = document.getElementById('au-v-invite-error');
+      const emailInput = document.getElementById('email');
+      const passwordInput = document.getElementById('password');
+      const pwToggle = document.getElementById('pwToggle');
+      const submitBtn = document.getElementById('submitBtn');
+      const submitLabel = document.getElementById('submitLabel');
+      const errorBox = document.getElementById('errorFeedback');
+      const resetNotice = document.getElementById('resetNotice');
+      const forgotEmail = document.getElementById('forgot_email');
+      const forgotBtn = document.getElementById('forgotSubmit');
+      const forgotLabel = document.getElementById('forgotLabel');
+      const forgotError = document.getElementById('forgotError');
+      const forgotSuccess = document.getElementById('forgotSuccess');
+      const demoBox = document.getElementById('demoBox');
 
-      try {
-        const res = await fetch('/api/demo/login', {
+      // Parse invitation parameters (query + hash) once at startup before any URL cleanup.
+      const urlParams = new URLSearchParams(window.location.search || '');
+      const hashParams = new URLSearchParams(String(window.location.hash || '').replace(/^#/, ''));
+      const rawInviteToken = String(urlParams.get('token') || '').trim();
+      let supabaseInviteAccessToken = String(hashParams.get('access_token') || '').trim() || null;
+      const inviteCallbackType = String(hashParams.get('type') || urlParams.get('type') || '').trim().toLowerCase();
+      const inviteTokenHash = String(urlParams.get('token_hash') || hashParams.get('token_hash') || '').trim() || null;
+      const inviteAuthCode = String(urlParams.get('code') || '').trim() || null;
+      const inviteCallbackError = String(hashParams.get('error') || urlParams.get('error') || '').trim() || null;
+      const inviteCallbackErrorCode = String(hashParams.get('error_code') || urlParams.get('error_code') || '').trim().toLowerCase() || null;
+      const inviteCallbackErrorDesc = String(hashParams.get('error_description') || urlParams.get('error_description') || '').replace(/\+/g, ' ').trim() || null;
+      const isInviteRoute = /^\/invite(\/|$)/i.test(window.location.pathname || '');
+      const hasInviteCallback =
+        inviteCallbackType !== 'recovery' &&
+        (inviteCallbackType === 'invite' ||
+          /^[a-f0-9]{64}$/i.test(rawInviteToken) ||
+          Boolean(supabaseInviteAccessToken && (inviteCallbackType === '' || inviteCallbackType === 'invite' || inviteCallbackType === 'signup' || inviteCallbackType === 'magiclink')) ||
+          Boolean(inviteTokenHash || inviteAuthCode) ||
+          Boolean(inviteCallbackError || inviteCallbackErrorCode) ||
+          isInviteRoute);
+      const hasActualInvitePayload =
+        Boolean(rawInviteToken || supabaseInviteAccessToken || inviteTokenHash || inviteAuthCode || inviteCallbackError || inviteCallbackErrorCode || inviteCallbackType === 'invite');
+      const isInviteMode = hasInviteCallback && hasActualInvitePayload;
+
+      if (isInviteMode && (supabaseInviteAccessToken || inviteCallbackError || inviteCallbackErrorCode || inviteTokenHash || inviteAuthCode) && window.history && window.history.replaceState) {
+        try {
+          const cleanUrl = window.location.pathname + (rawInviteToken ? '?token=' + encodeURIComponent(rawInviteToken) : '');
+          window.history.replaceState(null, document.title, cleanUrl);
+        } catch (_) {}
+      }
+
+      const prefillEmailParam = String(urlParams.get('email') || '').trim();
+      if (!isInviteMode && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(prefillEmailParam) && !emailInput.value) {
+        emailInput.value = prefillEmailParam;
+      }
+
+      // Email OTP Sign In elements
+      const otpLoginEmailInput = document.getElementById('otpLoginEmail');
+      const otpLoginError = document.getElementById('otpLoginError');
+      const otpLoginSendBtn = document.getElementById('otpLoginSendBtn');
+      const otpLoginSendLabel = document.getElementById('otpLoginSendLabel');
+      const loginMaskedEmail = document.getElementById('loginMaskedEmail');
+      const loginOtpInputs = Array.from(document.querySelectorAll('#loginOtpBoxes input'));
+      const loginTimerPrefix = document.getElementById('loginTimerPrefix');
+      const loginOtpTimerEl = document.getElementById('loginOtpTimer');
+      const loginResendBtn = document.getElementById('loginResendOtpBtn');
+      const loginOtpInfo = document.getElementById('loginOtpInfo');
+      const loginOtpError = document.getElementById('loginOtpError');
+      const loginVerifyBtn = document.getElementById('loginVerifyOtpBtn');
+      const loginVerifyLabel = document.getElementById('loginVerifyOtpLabel');
+
+      // Invitation & Login Popup elements
+      const invTitle = document.getElementById('invTitle');
+      const invSubtitle = document.getElementById('invSubtitle');
+      const invOrgLabel = document.getElementById('invOrgLabel');
+      const invEmpName = document.getElementById('invEmpName');
+      const invEmpEmail = document.getElementById('invEmpEmail');
+      const invPwLabel = document.getElementById('invPwLabel');
+      const invPwFieldWrap = document.getElementById('invPwFieldWrap');
+      const invPasswordInput = document.getElementById('invPassword');
+      const invPwToggle = document.getElementById('invPwToggle');
+      const invRules = document.getElementById('invRules');
+      const invRuleLen = document.getElementById('invRuleLen');
+      const invRuleUp = document.getElementById('invRuleUp');
+      const invRuleNum = document.getElementById('invRuleNum');
+      const invCpwLabel = document.getElementById('invCpwLabel');
+      const invCpwFieldWrap = document.getElementById('invCpwFieldWrap');
+      const invConfirmPasswordInput = document.getElementById('invConfirmPassword');
+      const invCpwToggle = document.getElementById('invCpwToggle');
+      const invFormError = document.getElementById('invFormError');
+      const invSubmitBtn = document.getElementById('invSubmitBtn');
+      const invSubmitLabel = document.getElementById('invSubmitLabel');
+      const invErrHeading = document.getElementById('invErrHeading');
+      const invErrDetail = document.getElementById('invErrDetail');
+      const invResendWrap = document.getElementById('invResendWrap');
+      const invResendEmail = document.getElementById('invResendEmail');
+      const invResendError = document.getElementById('invResendError');
+      const invResendSuccess = document.getElementById('invResendSuccess');
+      const invResendBtn = document.getElementById('invResendBtn');
+      const invResendLabel = document.getElementById('invResendLabel');
+      const invGoToLoginBtn = document.getElementById('invGoToLoginBtn');
+      const loginPopup = document.getElementById('au-login-popup');
+      const popupCloseBtn = document.getElementById('auPopupClose');
+      const popupSub = document.getElementById('auPopupSub');
+      const popupForm = document.getElementById('auPopupForm');
+      const popupEmail = document.getElementById('popupEmail');
+      const popupPassword = document.getElementById('popupPassword');
+      const popupPwToggle = document.getElementById('popupPwToggle');
+      const popupError = document.getElementById('popupError');
+      const popupSubmitBtn = document.getElementById('popupSubmitBtn');
+      const popupSubmitLabel = document.getElementById('popupSubmitLabel');
+
+      let activeLoginOtpEmail = '';
+      let loginOtpExpiresAt = 0;
+      let loginResendAvailableAt = 0;
+      let loginTimerHandle = null;
+
+      function stopLoginOtpTimer() {
+        if (loginTimerHandle) {
+          clearInterval(loginTimerHandle);
+          loginTimerHandle = null;
+        }
+      }
+      function formatCountdown(totalSec) {
+        const clamped = Math.max(0, Math.floor(totalSec));
+        return String(Math.floor(clamped / 60)).padStart(2, '0') + ':' + String(clamped % 60).padStart(2, '0');
+      }
+      function tickLoginOtpTimer() {
+        const now = Date.now();
+        const remainSec = Math.max(0, Math.ceil((loginOtpExpiresAt - now) / 1000));
+        if (remainSec <= 0) {
+          loginTimerPrefix.textContent = 'Code';
+          loginOtpTimerEl.textContent = '00:00 · Expired';
+          loginOtpTimerEl.classList.add('expired');
+          loginVerifyBtn.disabled = true;
+        } else {
+          loginTimerPrefix.textContent = 'Expires in';
+          loginOtpTimerEl.textContent = formatCountdown(remainSec);
+          loginOtpTimerEl.classList.remove('expired');
+          loginVerifyBtn.disabled = false;
+        }
+        const cooldownSec = Math.max(0, Math.ceil((loginResendAvailableAt - now) / 1000));
+        if (cooldownSec > 0 && remainSec > 0) {
+          loginResendBtn.disabled = true;
+          loginResendBtn.textContent = 'Resend OTP (' + cooldownSec + 's)';
+        } else {
+          loginResendBtn.disabled = false;
+          loginResendBtn.textContent = 'Resend OTP';
+        }
+      }
+      function startLoginOtpTimer(expiresAtMs, expiresInSec, cooldownSec) {
+        stopLoginOtpTimer();
+        const now = Date.now();
+        const ttlSec = Number.isFinite(expiresInSec) && expiresInSec > 0 ? expiresInSec : 119;
+        loginOtpExpiresAt = Number.isFinite(expiresAtMs) && expiresAtMs > now ? expiresAtMs : (now + ttlSec * 1000);
+        loginResendAvailableAt = now + ((Number.isFinite(cooldownSec) && cooldownSec > 0 ? cooldownSec : 10) * 1000);
+        loginOtpTimerEl.textContent = formatCountdown(Math.min(119, ttlSec));
+        loginTimerPrefix.textContent = 'Expires in';
+        loginOtpTimerEl.classList.remove('expired');
+        loginVerifyBtn.disabled = false;
+        tickLoginOtpTimer();
+        loginTimerHandle = setInterval(tickLoginOtpTimer, 250);
+      }
+      function clearLoginOtpBoxes() {
+        loginOtpInputs.forEach((inp) => { inp.value = ''; });
+        if (loginOtpInputs[0]) loginOtpInputs[0].focus();
+      }
+      function getLoginOtpValue() {
+        return loginOtpInputs.map((inp) => inp.value.replace(/\D/g, '')).join('');
+      }
+
+      loginOtpInputs.forEach((inp, idx) => {
+        inp.addEventListener('input', (e) => {
+          const digits = String(e.target.value || '').replace(/\D/g, '');
+          if (digits.length > 1) {
+            for (let i = 0; i < digits.length && idx + i < loginOtpInputs.length; i++) {
+              loginOtpInputs[idx + i].value = digits[i];
+            }
+            loginOtpInputs[Math.min(loginOtpInputs.length - 1, idx + digits.length)].focus();
+            return;
+          }
+          inp.value = digits;
+          if (digits && idx < loginOtpInputs.length - 1) loginOtpInputs[idx + 1].focus();
+        });
+        inp.addEventListener('keydown', (e) => {
+          if (e.key === 'Backspace' && !inp.value && idx > 0) loginOtpInputs[idx - 1].focus();
+        });
+        inp.addEventListener('paste', (e) => {
+          const pasted = (e.clipboardData || window.clipboardData).getData('text') || '';
+          const digits = pasted.replace(/\D/g, '').slice(0, 6);
+          if (!digits) return;
+          e.preventDefault();
+          loginOtpInputs.forEach((box, i) => { box.value = digits[i] || ''; });
+          loginOtpInputs[Math.min(5, digits.length - 1)].focus();
+        });
+      });
+
+      function showLoginError(msg) {
+        errorBox.textContent = msg;
+        errorBox.classList.add('show');
+      }
+      function clearLoginError() {
+        errorBox.textContent = '';
+        errorBox.classList.remove('show');
+      }
+      function switchView(name) {
+        clearLoginError();
+        forgotError.classList.remove('show');
+        forgotSuccess.classList.remove('show');
+        otpLoginError.classList.remove('show');
+        loginOtpError.classList.remove('show');
+        loginOtpInfo.classList.remove('show');
+        if (name !== 'email-otp-verify') stopLoginOtpTimer();
+        loginView.classList.toggle('on', name === 'pwd');
+        forgotView.classList.toggle('on', name === 'forgot');
+        emailOtpView.classList.toggle('on', name === 'email-otp');
+        emailOtpVerifyView.classList.toggle('on', name === 'email-otp-verify');
+        inviteLoadingView.classList.toggle('on', name === 'invite-loading');
+        inviteSetPwView.classList.toggle('on', name === 'invite-setpw');
+        inviteErrorView.classList.toggle('on', name === 'invite-error');
+        if (name === 'forgot' && emailInput.value.trim().includes('@')) {
+          forgotEmail.value = emailInput.value.trim();
+        }
+        if (name === 'email-otp' && emailInput.value.trim().includes('@') && !otpLoginEmailInput.value.trim()) {
+          otpLoginEmailInput.value = emailInput.value.trim();
+        }
+      }
+
+      document.getElementById('forgotLink').addEventListener('click', (e) => {
+        e.preventDefault();
+        switchView('forgot');
+      });
+      document.getElementById('backToLogin').addEventListener('click', (e) => {
+        e.preventDefault();
+        switchView('pwd');
+      });
+      document.getElementById('emailOtpLoginBtn').addEventListener('click', () => {
+        switchView('email-otp');
+        otpLoginEmailInput.focus();
+      });
+      document.getElementById('backFromEmailOtp').addEventListener('click', (e) => {
+        e.preventDefault();
+        switchView('pwd');
+      });
+      document.getElementById('backToOtpEmail').addEventListener('click', (e) => {
+        e.preventDefault();
+        switchView('email-otp');
+      });
+      document.getElementById('loginChangeEmailBtn').addEventListener('click', () => {
+        switchView('email-otp');
+        otpLoginEmailInput.focus();
+      });
+
+      pwToggle.addEventListener('click', () => {
+        const show = passwordInput.type === 'password';
+        passwordInput.type = show ? 'text' : 'password';
+        pwToggle.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+      });
+
+      // Check auth mode and existing valid session (skipped when accepting an employee invitation)
+      (async () => {
+        try {
+          const stRes = await fetch('/api/supabase/status', { credentials: 'same-origin' });
+          if (stRes.ok) {
+            const st = await stRes.json();
+            if (st.activeMode !== 'supabase-live' && demoBox && !isInviteMode) {
+              demoBox.classList.add('show');
+            }
+          }
+        } catch {}
+
+        if (isInviteMode) return;
+
+        const token = localStorage.getItem(TOKEN_KEY);
+        if (!token) return;
+        try {
+          const meRes = await fetch('/api/demo/me', {
+            headers: { Authorization: 'Bearer ' + token },
+            credentials: 'same-origin',
+          });
+          if (meRes.ok) {
+            window.location.replace('/dashboard');
+          } else if (meRes.status === 401) {
+            localStorage.removeItem(TOKEN_KEY);
+          }
+        } catch {}
+      })();
+
+      // Demo quick-fill buttons (only visible in local demo preview mode)
+      document.querySelectorAll('.au-demo-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          emailInput.value = btn.dataset.email || '';
+          passwordInput.value = 'Demo@2026';
+          clearLoginError();
+          loginView.requestSubmit();
+        });
+      });
+
+      loginView.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        clearLoginError();
+        resetNotice.classList.remove('show');
+        const email = emailInput.value.trim();
+        const password = passwordInput.value;
+        if (!email || !password) {
+          showLoginError('Please enter your work email and password.');
+          return;
+        }
+        submitBtn.disabled = true;
+        submitLabel.textContent = 'Signing in…';
+        try {
+          const res = await fetch('/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'same-origin',
+            body: JSON.stringify({ email, password }),
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) {
+            showLoginError(data.error || 'Could not sign in. Please check your credentials.');
+            submitBtn.disabled = false;
+            submitLabel.textContent = 'Sign In';
+            return;
+          }
+          if (data.token) {
+            localStorage.setItem(TOKEN_KEY, data.token);
+          }
+          window.location.assign(data.redirect_url || '/dashboard');
+        } catch {
+          showLoginError('Network error while signing in. Please try again.');
+          submitBtn.disabled = false;
+          submitLabel.textContent = 'Sign In';
+        }
+      });
+
+      forgotView.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        forgotError.classList.remove('show');
+        forgotSuccess.classList.remove('show');
+        const email = forgotEmail.value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+          forgotError.textContent = 'Please enter a valid registered email address.';
+          forgotError.classList.add('show');
+          return;
+        }
+        forgotBtn.disabled = true;
+        forgotLabel.textContent = 'Sending…';
+        try {
+          const res = await fetch('/api/auth/forgot-password', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'same-origin',
+            body: JSON.stringify({ email }),
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) {
+            forgotError.textContent = data.error || 'Could not send reset email. Please try again.';
+            forgotError.classList.add('show');
+          } else {
+            forgotSuccess.textContent = data.message || 'If an account exists for that email, a reset link has been sent.';
+            forgotSuccess.classList.add('show');
+          }
+        } catch {
+          forgotError.textContent = 'Network error while requesting password reset. Please try again.';
+          forgotError.classList.add('show');
+        } finally {
+          forgotBtn.disabled = false;
+          forgotLabel.textContent = 'Send Reset Link';
+        }
+      });
+
+      // Sign In with Email OTP — strictly for existing registered accounts (Supabase Auth)
+      async function requestLoginEmailOtp(email, isResend) {
+        const res = await fetch('/api/auth/login/email-otp/send', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           credentials: 'same-origin',
-          body: JSON.stringify({
-            email: emailInput.value.trim(),
-            password: passwordInput.value,
-          }),
+          body: JSON.stringify({ email }),
         });
         const data = await res.json();
         if (!res.ok || !data.ok) {
-          errorBox.textContent = data.error || 'Unable to sign in. Please check your credentials.';
-          errorBox.classList.add('show');
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Sign in to Dashboard →';
+          return { ok: false, status: res.status, data };
+        }
+        activeLoginOtpEmail = email;
+        loginMaskedEmail.textContent = data.maskedEmail || email;
+        if (!isResend) {
+          switchView('email-otp-verify');
+        }
+        clearLoginOtpBoxes();
+        loginOtpError.classList.remove('show');
+        loginOtpInfo.textContent = isResend
+          ? 'A new login code has been sent to your email.'
+          : (data.message || 'A 6-digit login code has been sent to your email.');
+        loginOtpInfo.classList.add('show');
+        startLoginOtpTimer(data.expiresAt, data.expiresInSeconds || 119, data.resendCooldownSeconds || 10);
+        return { ok: true, data };
+      }
+
+      emailOtpView.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        otpLoginError.classList.remove('show');
+        const email = otpLoginEmailInput.value.trim().toLowerCase();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+          otpLoginError.textContent = 'Please enter a valid registered email address.';
+          otpLoginError.classList.add('show');
           return;
         }
-        if (data.token) {
-          localStorage.setItem(TOKEN_KEY, data.token);
+        otpLoginSendBtn.disabled = true;
+        otpLoginSendLabel.textContent = 'Sending OTP…';
+        try {
+          const result = await requestLoginEmailOtp(email, false);
+          if (!result.ok) {
+            otpLoginError.textContent = result.data?.error || 'Could not send login OTP. Please try again.';
+            otpLoginError.classList.add('show');
+          }
+        } catch {
+          otpLoginError.textContent = 'Network error while sending login OTP. Please try again.';
+          otpLoginError.classList.add('show');
+        } finally {
+          otpLoginSendBtn.disabled = false;
+          otpLoginSendLabel.textContent = 'Send OTP';
         }
-        window.location.assign('/dashboard');
-      } catch {
-        errorBox.textContent = 'Network error while signing in. Please try again.';
-        errorBox.classList.add('show');
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Sign in to Dashboard →';
+      });
+
+      loginResendBtn.addEventListener('click', async () => {
+        if (loginResendBtn.disabled || !activeLoginOtpEmail) return;
+        loginOtpError.classList.remove('show');
+        loginResendBtn.disabled = true;
+        loginResendBtn.textContent = 'Sending…';
+        try {
+          const result = await requestLoginEmailOtp(activeLoginOtpEmail, true);
+          if (!result.ok) {
+            loginOtpError.textContent = result.data?.error || 'Could not resend login OTP.';
+            loginOtpError.classList.add('show');
+            if (result.data?.retryAfterSeconds) {
+              loginResendAvailableAt = Date.now() + result.data.retryAfterSeconds * 1000;
+            }
+            tickLoginOtpTimer();
+          }
+        } catch {
+          loginOtpError.textContent = 'Network error while resending login OTP.';
+          loginOtpError.classList.add('show');
+          tickLoginOtpTimer();
+        }
+      });
+
+      emailOtpVerifyView.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        loginOtpError.classList.remove('show');
+        if (Date.now() > loginOtpExpiresAt) {
+          loginOtpError.textContent = 'This verification code has expired after 01:59. Please click Resend OTP to receive a new code.';
+          loginOtpError.classList.add('show');
+          return;
+        }
+        const otp = getLoginOtpValue();
+        if (otp.length !== 6) {
+          loginOtpError.textContent = 'Please enter all 6 digits of the login code.';
+          loginOtpError.classList.add('show');
+          return;
+        }
+        loginVerifyBtn.disabled = true;
+        loginVerifyLabel.textContent = 'Verifying…';
+        try {
+          const res = await fetch('/api/auth/login/email-otp/verify', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'same-origin',
+            body: JSON.stringify({
+              email: activeLoginOtpEmail,
+              otp,
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) {
+            loginOtpInfo.classList.remove('show');
+            loginOtpError.textContent = data.error || 'Invalid or expired verification code.';
+            loginOtpError.classList.add('show');
+            if (data.code === 'OTP_EXPIRED' || data.code === 'OTP_LOCKED') {
+              loginOtpTimerEl.classList.add('expired');
+            } else {
+              loginVerifyBtn.disabled = false;
+            }
+            loginVerifyLabel.textContent = 'Verify & Sign In';
+            return;
+          }
+          stopLoginOtpTimer();
+          if (data.token) {
+            localStorage.setItem(TOKEN_KEY, data.token);
+          }
+          window.location.assign(data.redirect_url || '/dashboard');
+        } catch {
+          loginOtpError.textContent = 'Network error while verifying code. Please try again.';
+          loginOtpError.classList.add('show');
+          loginVerifyBtn.disabled = false;
+          loginVerifyLabel.textContent = 'Verify & Sign In';
+        }
+      });
+
+      // ---------- Employee Invitation Acceptance Flow (only activates when an invite callback is present) ----------
+      let invActiveCompany = 'your organization';
+      let invActiveEmail = '';
+      let invRequiresExistingAuth = false;
+      let invExistingAuthVerified = false;
+
+      function wireEyeToggle(btn, input) {
+        btn.addEventListener('click', () => {
+          const show = input.type === 'password';
+          input.type = show ? 'text' : 'password';
+          btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+        });
       }
-    });
+      wireEyeToggle(invPwToggle, invPasswordInput);
+      wireEyeToggle(invCpwToggle, invConfirmPasswordInput);
+      wireEyeToggle(popupPwToggle, popupPassword);
+
+      function updateInvRule(el, ok) {
+        el.classList.toggle('ok', ok);
+        const dot = el.querySelector('.inv-rule-dot');
+        if (dot) dot.textContent = ok ? '✓' : '•';
+      }
+      function checkInvPasswordRules(val) {
+        const s = String(val || '');
+        const okLen = s.length >= 8;
+        const okUp = /[A-Z]/.test(s);
+        const okNum = /[0-9]/.test(s);
+        updateInvRule(invRuleLen, okLen);
+        updateInvRule(invRuleUp, okUp);
+        updateInvRule(invRuleNum, okNum);
+        return okLen && okUp && okNum;
+      }
+      function setInvFormError(msg) {
+        invFormError.textContent = msg || '';
+        invFormError.classList.toggle('show', Boolean(msg));
+      }
+      function showInvErrorState(heading, message, allowResend) {
+        invErrHeading.textContent = heading || 'Invitation unavailable';
+        invErrDetail.textContent = message || 'This invitation link is invalid or has expired.';
+        invResendWrap.style.display = allowResend ? '' : 'none';
+        invResendError.classList.remove('show');
+        invResendSuccess.classList.remove('show');
+        if (allowResend && invActiveEmail && !invResendEmail.value) {
+          invResendEmail.value = invActiveEmail;
+        }
+        switchView('invite-error');
+      }
+      function applyInvAuthMode(isExisting, isVerified) {
+        invRequiresExistingAuth = Boolean(isExisting);
+        invExistingAuthVerified = Boolean(isVerified);
+        if (invRequiresExistingAuth && invExistingAuthVerified) {
+          invTitle.textContent = 'Join ' + invActiveCompany;
+          invSubtitle.textContent = 'Your email identity is verified. Click below to join ' + invActiveCompany + '.';
+          invPwLabel.style.display = 'none';
+          invPwFieldWrap.style.display = 'none';
+          invPasswordInput.required = false;
+          invRules.style.display = 'none';
+          invCpwLabel.style.display = 'none';
+          invCpwFieldWrap.style.display = 'none';
+          invConfirmPasswordInput.required = false;
+          invSubmitLabel.textContent = 'Verify & Join Organization';
+        } else if (invRequiresExistingAuth) {
+          invTitle.textContent = 'Verify Your Account';
+          invSubtitle.textContent = 'An account already exists for this email. Enter your existing password to join ' + invActiveCompany + '.';
+          invPwLabel.style.display = '';
+          invPwFieldWrap.style.display = '';
+          invPasswordInput.required = true;
+          invPwLabel.textContent = 'Existing Password';
+          invPasswordInput.placeholder = 'Enter your existing password';
+          invPasswordInput.autocomplete = 'current-password';
+          invRules.style.display = 'none';
+          invCpwLabel.style.display = 'none';
+          invCpwFieldWrap.style.display = 'none';
+          invConfirmPasswordInput.required = false;
+          invSubmitLabel.textContent = 'Verify & Join Organization';
+        } else {
+          invTitle.textContent = 'Set Your Password';
+          invSubtitle.textContent = 'Create your password to activate your employee account at ' + invActiveCompany + '.';
+          invPwLabel.style.display = '';
+          invPwFieldWrap.style.display = '';
+          invPasswordInput.required = true;
+          invPwLabel.textContent = 'New Password';
+          invPasswordInput.placeholder = 'Create a strong password';
+          invPasswordInput.autocomplete = 'new-password';
+          invRules.style.display = '';
+          invCpwLabel.style.display = '';
+          invCpwFieldWrap.style.display = '';
+          invConfirmPasswordInput.required = true;
+          invSubmitLabel.textContent = 'Activate Account';
+        }
+      }
+      function openPostActivationLoginPopup(email, companyName, linkedExisting) {
+        if (email) {
+          emailInput.value = email;
+          popupEmail.value = email;
+        }
+        passwordInput.value = '';
+        popupPassword.value = '';
+        popupError.classList.remove('show');
+        const msg = linkedExisting
+          ? 'Your existing account has been verified and activated for ' + companyName + '. Please sign in to continue.'
+          : 'Your account at ' + companyName + ' is now active. Enter your new password to sign in.';
+        resetNotice.textContent = msg;
+        resetNotice.classList.add('show');
+        popupSub.textContent = msg;
+        switchView('pwd');
+        loginPopup.classList.add('open');
+        setTimeout(() => popupPassword.focus(), 80);
+      }
+
+      invPasswordInput.addEventListener('input', () => {
+        if (!invRequiresExistingAuth) checkInvPasswordRules(invPasswordInput.value);
+        setInvFormError('');
+      });
+      invConfirmPasswordInput.addEventListener('input', () => setInvFormError(''));
+
+      invGoToLoginBtn.addEventListener('click', () => {
+        if (invActiveEmail) emailInput.value = invActiveEmail;
+        switchView('pwd');
+        passwordInput.focus();
+      });
+
+      popupCloseBtn.addEventListener('click', () => {
+        loginPopup.classList.remove('open');
+        passwordInput.focus();
+      });
+      loginPopup.addEventListener('click', (e) => {
+        if (e.target === loginPopup) {
+          loginPopup.classList.remove('open');
+          passwordInput.focus();
+        }
+      });
+
+      popupForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        popupError.classList.remove('show');
+        const email = popupEmail.value.trim();
+        const password = popupPassword.value;
+        if (!email || !password) {
+          popupError.textContent = 'Please enter your password to sign in.';
+          popupError.classList.add('show');
+          return;
+        }
+        popupSubmitBtn.disabled = true;
+        popupSubmitLabel.textContent = 'Signing in…';
+        try {
+          const res = await fetch('/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'same-origin',
+            body: JSON.stringify({ email, password }),
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) {
+            popupError.textContent = data.error || 'Could not sign in. Please check your password.';
+            popupError.classList.add('show');
+            popupSubmitBtn.disabled = false;
+            popupSubmitLabel.textContent = 'Sign In';
+            return;
+          }
+          if (data.token) {
+            localStorage.setItem(TOKEN_KEY, data.token);
+          }
+          window.location.assign(data.redirect_url || '/dashboard');
+        } catch {
+          popupError.textContent = 'Network error while signing in. Please try again.';
+          popupError.classList.add('show');
+          popupSubmitBtn.disabled = false;
+          popupSubmitLabel.textContent = 'Sign In';
+        }
+      });
+
+      invResendBtn.addEventListener('click', async () => {
+        invResendError.classList.remove('show');
+        invResendSuccess.classList.remove('show');
+        const email = invResendEmail.value.trim().toLowerCase();
+        if (!email && !rawInviteToken) {
+          invResendError.textContent = 'Please enter your invited work email address.';
+          invResendError.classList.add('show');
+          return;
+        }
+        invResendBtn.disabled = true;
+        invResendLabel.textContent = 'Sending…';
+        try {
+          const res = await fetch('/api/invitations/request-resend', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ email, token: rawInviteToken }),
+          });
+          const data = await res.json().catch(() => null);
+          if (!res.ok || !data || !data.ok) {
+            invResendError.textContent = (data && (data.message || data.error)) || 'Could not request a new invitation right now.';
+            invResendError.classList.add('show');
+          } else {
+            invResendSuccess.textContent = data.message || 'If a pending invitation exists for this email, a fresh link has been sent.';
+            invResendSuccess.classList.add('show');
+          }
+        } catch {
+          invResendError.textContent = 'Network error while requesting a new invitation. Please try again.';
+          invResendError.classList.add('show');
+        } finally {
+          invResendBtn.disabled = false;
+          invResendLabel.textContent = 'Resend Invitation Email';
+        }
+      });
+
+      inviteSetPwView.addEventListener('submit', async (evt) => {
+        evt.preventDefault();
+        setInvFormError('');
+        const password = invPasswordInput.value || '';
+        const confirmPassword = invConfirmPasswordInput.value || '';
+
+        if (invRequiresExistingAuth) {
+          if (!invExistingAuthVerified && !password) {
+            setInvFormError('Please enter your existing account password to verify your identity.');
+            invPasswordInput.focus();
+            return;
+          }
+        } else {
+          if (!checkInvPasswordRules(password)) {
+            setInvFormError('Password must be at least 8 characters and include at least 1 uppercase letter and 1 number.');
+            invPasswordInput.focus();
+            return;
+          }
+          if (password !== confirmPassword) {
+            setInvFormError('New Password and Confirm Password do not match.');
+            invConfirmPasswordInput.focus();
+            return;
+          }
+        }
+
+        const defaultLbl = invRequiresExistingAuth ? 'Verify & Join Organization' : 'Activate Account';
+        invSubmitBtn.disabled = true;
+        invSubmitLabel.textContent = invRequiresExistingAuth ? 'Verifying…' : 'Activating…';
+
+        try {
+          const payload = invRequiresExistingAuth
+            ? (invExistingAuthVerified ? { token: rawInviteToken } : { token: rawInviteToken, password })
+            : { token: rawInviteToken, password, confirm_password: confirmPassword };
+          const headers = { 'Content-Type': 'application/json', Accept: 'application/json' };
+          if (supabaseInviteAccessToken) {
+            headers.Authorization = 'Bearer ' + supabaseInviteAccessToken;
+          }
+          const resp = await fetch('/api/invitations/accept', {
+            method: 'POST',
+            headers,
+            body: JSON.stringify(payload),
+          });
+          const data = await resp.json().catch(() => null);
+          if (!resp.ok || !data || !data.ok) {
+            const errCode = data && data.code;
+            if (errCode === 'EXISTING_AUTH_PASSWORD_REQUIRED') {
+              applyInvAuthMode(true, false);
+              setInvFormError(data.message || data.error);
+              invSubmitBtn.disabled = false;
+              invPasswordInput.focus();
+              return;
+            }
+            if (
+              errCode === 'INVITATION_EXPIRED' ||
+              errCode === 'INVITATION_REVOKED' ||
+              errCode === 'INVITATION_ALREADY_USED' ||
+              errCode === 'ACCOUNT_ALREADY_ACTIVATED' ||
+              errCode === 'ACCOUNT_BELONGS_TO_ANOTHER_ORG' ||
+              errCode === 'COMPANY_MISMATCH' ||
+              errCode === 'INVITATION_EMAIL_MISMATCH'
+            ) {
+              const allowResend = errCode === 'INVITATION_EXPIRED' || errCode === 'INVITATION_REVOKED';
+              const heading =
+                errCode === 'ACCOUNT_BELONGS_TO_ANOTHER_ORG'
+                  ? 'Account linked to another organization'
+                  : errCode === 'INVITATION_ALREADY_USED' || errCode === 'ACCOUNT_ALREADY_ACTIVATED'
+                    ? 'Account already activated'
+                    : errCode === 'COMPANY_MISMATCH' || errCode === 'INVITATION_EMAIL_MISMATCH'
+                      ? 'Invitation mismatch'
+                      : 'Invitation expired';
+              showInvErrorState(heading, data.message || data.error, allowResend);
+              return;
+            }
+            setInvFormError((data && (data.message || data.error)) || 'Could not activate your account. Please try again.');
+            invSubmitBtn.disabled = false;
+            invSubmitLabel.textContent = defaultLbl;
+            return;
+          }
+
+          // Clear temporary invitation session & any stale app token before showing the Sign In popup.
+          supabaseInviteAccessToken = null;
+          try { localStorage.removeItem(TOKEN_KEY); } catch (_) {}
+
+          const finalEmail = String(data.email || invActiveEmail || '').trim();
+          const finalCompany = String(data.companyName || invActiveCompany);
+          invActiveEmail = finalEmail;
+          openPostActivationLoginPopup(finalEmail, finalCompany, Boolean(data.linkedExistingAuth));
+        } catch {
+          setInvFormError('A network error occurred. Please try again.');
+          invSubmitBtn.disabled = false;
+          invSubmitLabel.textContent = defaultLbl;
+        }
+      });
+
+      async function initInvitationFlow() {
+        switchView('invite-loading');
+
+        // 1. Exchange Supabase token_hash or PKCE code for a verified invitation session access token.
+        if (!supabaseInviteAccessToken && (inviteTokenHash || inviteAuthCode)) {
+          try {
+            const exResp = await fetch('/api/invitations/exchange', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify(
+                inviteTokenHash
+                  ? { token_hash: inviteTokenHash, type: inviteCallbackType || 'invite' }
+                  : { code: inviteAuthCode, type: inviteCallbackType || 'invite' }
+              ),
+            });
+            const exData = await exResp.json().catch(() => null);
+            if (exResp.ok && exData && exData.ok && exData.accessToken) {
+              supabaseInviteAccessToken = exData.accessToken;
+            } else if (!rawInviteToken) {
+              showInvErrorState(
+                'Invitation link expired',
+                (exData && (exData.message || exData.error)) || 'This invitation link is invalid, expired, or was already used.',
+                true
+              );
+              return;
+            }
+          } catch {
+            if (!rawInviteToken) {
+              showInvErrorState(
+                'Unable to verify invitation',
+                'A network error occurred while verifying your invitation link. Please try again.',
+                true
+              );
+              return;
+            }
+          }
+        }
+
+        // 2. Handle Supabase error callback (e.g. otp_expired) cleanly with a resend option.
+        if (inviteCallbackError || inviteCallbackErrorCode) {
+          if (rawInviteToken) {
+            try {
+              const checkResp = await fetch('/api/invitations/validate?token=' + encodeURIComponent(rawInviteToken), {
+                headers: { Accept: 'application/json' },
+              });
+              const checkData = await checkResp.json().catch(() => null);
+              if (checkData && (checkData.code === 'INVITATION_ALREADY_USED' || checkData.code === 'ACCOUNT_ALREADY_ACTIVATED')) {
+                showInvErrorState('Account already activated', checkData.message || 'This account is already active. Please sign in.', false);
+                return;
+              }
+            } catch (_) {}
+          }
+          const isOtpExpired = inviteCallbackErrorCode === 'otp_expired' || /expired|invalid/i.test(inviteCallbackErrorDesc || '');
+          showInvErrorState(
+            isOtpExpired ? 'Invitation link expired or already used' : 'Invitation link invalid',
+            isOtpExpired
+              ? 'This email link is invalid, expired, or was already opened (for example after a newer Reinvite email or by an email security scanner). Request a fresh invitation below or ask your HR administrator to click Reinvite.'
+              : (inviteCallbackErrorDesc || 'Could not verify your invitation link. Request a fresh invitation below.'),
+            true
+          );
+          return;
+        }
+
+        if (!rawInviteToken && !supabaseInviteAccessToken) {
+          showInvErrorState(
+            'Missing invitation token',
+            'Please open the complete activation link from your invitation email or request a new invitation below.',
+            true
+          );
+          return;
+        }
+
+        try {
+          const valHeaders = { Accept: 'application/json' };
+          if (supabaseInviteAccessToken) {
+            valHeaders.Authorization = 'Bearer ' + supabaseInviteAccessToken;
+          }
+          const valUrl = rawInviteToken
+            ? '/api/invitations/validate?token=' + encodeURIComponent(rawInviteToken)
+            : '/api/invitations/validate';
+          const resp = await fetch(valUrl, { headers: valHeaders });
+          const data = await resp.json().catch(() => null);
+          if (!resp.ok || !data || !data.ok || !data.invitation) {
+            const code = data && data.code;
+            const allowResend = code === 'INVITATION_EXPIRED' || code === 'INVITATION_REVOKED' || code === 'INVITATION_SESSION_EXPIRED';
+            const heading =
+              code === 'INVITATION_EXPIRED' || code === 'INVITATION_SESSION_EXPIRED'
+                ? 'Invitation expired'
+                : code === 'INVITATION_ALREADY_USED' || code === 'ACCOUNT_ALREADY_ACTIVATED'
+                  ? 'Account already activated'
+                  : code === 'ACCOUNT_BELONGS_TO_ANOTHER_ORG'
+                    ? 'Account linked to another organization'
+                    : code === 'COMPANY_MISMATCH' || code === 'INVITATION_EMAIL_MISMATCH'
+                      ? 'Invitation mismatch'
+                      : 'Invitation unavailable';
+            showInvErrorState(heading, (data && (data.message || data.error)) || 'This invitation link is invalid or has expired.', allowResend);
+            return;
+          }
+
+          const inv = data.invitation;
+          invActiveCompany = String(inv.companyName || 'Your Organization').trim();
+          invActiveEmail = String(inv.email || '').trim();
+          invOrgLabel.textContent = invActiveCompany;
+          invEmpName.textContent = String(inv.employeeName || 'Team Member');
+          invEmpEmail.textContent = invActiveEmail;
+          document.title = 'Set Your Password — ' + invActiveCompany + ' | KredFlow Technologies';
+          applyInvAuthMode(Boolean(inv.requiresExistingAuthSignIn), Boolean(inv.existingAuthVerified));
+          switchView('invite-setpw');
+          if (!invRequiresExistingAuth || !invExistingAuthVerified) {
+            setTimeout(() => invPasswordInput.focus(), 60);
+          }
+        } catch {
+          showInvErrorState(
+            'Unable to verify invitation',
+            'A network error occurred while checking your invitation link. Please refresh and try again.',
+            false
+          );
+        }
+      }
+
+      if (isInviteMode) {
+        initInvitationFlow();
+      }
+    })();
   </script>
 </body>
+
 </html>

@@ -32,7 +32,7 @@ function d(e) {
         case `course_in_review`:
             return e.ai_assisted ? {
                 icon: `✦`,
-                text: `Kai drafted ${t(e.title)} — awaiting review`
+                text: `Kia drafted ${t(e.title)} — awaiting review`
             } : {
                 icon: `📝`,
                 text: `${t(e.title)} is awaiting review`
@@ -177,7 +177,7 @@ function f() {
                 className: `p2-ai-body`,
                 children: [(0, l.jsx)(`div`, {
                     className: `p2-ai-label`,
-                    children: `Kai · L&D insights`
+                    children: `Kia · L&D insights`
                 }), (0, l.jsxs)(`div`, {
                     className: `p2-ai-text`,
                     children: [D ? (0, l.jsxs)(l.Fragment, {
@@ -379,7 +379,7 @@ function f() {
                                 children: e.title
                             }), (0, l.jsx)(`div`, {
                                 className: `lrn-row-s`,
-                                children: e.ai_assisted ? `✦ Kai-drafted · AI-assisted` : `Awaiting publish`
+                                children: e.ai_assisted ? `✦ Kia-drafted · AI-assisted` : `Awaiting publish`
                             })]
                         }), (0, l.jsx)(`button`, {
                             type: `button`,
@@ -417,7 +417,7 @@ function f() {
                                 color: `var(--ink-muted)`,
                                 fontWeight: 700
                             },
-                            children: `Kai drafts`
+                            children: `Kia drafts`
                         })]
                     }), (0, l.jsx)(`div`, {
                         style: {
@@ -426,7 +426,7 @@ function f() {
                             fontWeight: 500,
                             marginBottom: 8
                         },
-                        children: `Kai-drafted courses that reached publication`
+                        children: `Kia-drafted courses that reached publication`
                     }), T && T.pct != null ? (0, l.jsxs)(l.Fragment, {
                         children: [(0, l.jsxs)(`div`, {
                             style: {
@@ -449,14 +449,14 @@ function f() {
                                 color: `var(--ink-muted)`,
                                 marginTop: 8
                             },
-                            children: [T.published, ` of `, T.drafted, ` Kai draft`, T.drafted === 1 ? `` : `s`, ` published`]
+                            children: [T.published, ` of `, T.drafted, ` Kia draft`, T.drafted === 1 ? `` : `s`, ` published`]
                         })]
                     }) : (0, l.jsx)(`div`, {
                         style: {
                             fontSize: 11,
                             color: `var(--ink-muted)`
                         },
-                        children: T === void 0 ? `Not available on this build.` : `Nothing drafted with Kai yet — no quality signal to report.`
+                        children: T === void 0 ? `Not available on this build.` : `Nothing drafted with Kia yet — no quality signal to report.`
                     })]
                 })]
             })]

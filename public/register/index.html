@@ -1,0 +1,932 @@
+<!doctype html>
+<html lang="en" data-scene="morning" data-weather="clear">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="/assets/kredflow-logo.png" />
+  <link rel="apple-touch-icon" href="/assets/kredflow-logo.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#092354" />
+  <title>Create your account — KredFlow Technologies</title>
+  <meta name="description" content="Create your free KredFlow Technologies HRMS and payroll account with Email OTP verification." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" crossorigin href="/assets/ui-CSx38OoV.css" />
+  <link rel="stylesheet" crossorigin href="/assets/index-DSN2e4W9.css" />
+  <style>
+    body.auth-open {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    #view-login .au-logo-link {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+    #view-login .au-logo-img {
+      height: 36px;
+      width: auto;
+      display: block;
+    }
+    #view-login .au-card {
+      max-width: 516px;
+      padding: 28px 34px;
+    }
+    #view-login .au-title {
+      white-space: nowrap;
+      font-size: 25px;
+    }
+    #view-login .au-switch {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    #view-login .au-sv {
+      display: none;
+    }
+    #view-login .au-sv.on {
+      display: block;
+      animation: .24s fadeUp;
+    }
+    #view-login .au-cc-select {
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+      padding-right: 4px;
+      max-width: 112px;
+    }
+    #view-login .au-field-compact {
+      height: 46px;
+      margin-bottom: 11px;
+    }
+    #view-login .au-grid2 {
+      gap: 11px;
+      margin-bottom: 11px;
+    }
+    #view-login .au-grid2 .au-field {
+      margin-bottom: 0;
+    }
+    #view-login .au-sel-wrap {
+      position: relative;
+      display: flex;
+      width: 100%;
+    }
+    #view-login .au-sel {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      appearance: none;
+      cursor: pointer;
+      padding-right: 22px;
+    }
+    #view-login .au-sel-chevron {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: var(--ink-subtle);
+      width: 16px;
+      height: 16px;
+    }
+    #view-login .au-pwchecks {
+      margin: -4px 2px 11px;
+      gap: 6px 14px;
+      font-size: 11.5px;
+    }
+    #view-login .au-pwchecks span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    #view-login .au-err-msg {
+      color: var(--danger);
+      font-size: 12.5px;
+      margin: 0 0 12px;
+      font-weight: 600;
+      line-height: 1.45;
+      display: none;
+    }
+    #view-login .au-err-msg.show {
+      display: block;
+    }
+    #view-login .au-ok-msg {
+      color: var(--success);
+      font-size: 12.5px;
+      margin: 0 0 12px;
+      font-weight: 600;
+      line-height: 1.45;
+      display: none;
+    }
+    #view-login .au-ok-msg.show {
+      display: block;
+    }
+    #view-login .au-free-note {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(91, 91, 255, 0.06);
+      border: 1px solid rgba(91, 91, 255, 0.16);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+    #view-login .au-free-note strong {
+      color: var(--accent);
+      font-weight: 700;
+    }
+    #view-login .au-sentto {
+      margin-bottom: 16px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--glass);
+      border: 1px solid var(--edge-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    #view-login .au-sentto-lbl {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--ink-subtle);
+      font-weight: 700;
+    }
+    #view-login .au-sentto-val {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 2px;
+      word-break: break-all;
+    }
+    #view-login .au-change {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px 6px;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    #view-login .au-otp-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 12px 2px 16px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+    #view-login .au-timer-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--glass);
+      border: 1px solid var(--edge-soft);
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-size: 12.5px;
+    }
+    #view-login .au-timer-badge.expired {
+      color: var(--danger);
+      border-color: rgba(221, 62, 62, 0.35);
+    }
+    #view-login .au-resend-btn {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+      font-family: inherit;
+      padding: 0;
+    }
+    #view-login .au-resend-btn:disabled {
+      color: var(--ink-subtle);
+      cursor: not-allowed;
+    }
+    #view-login .au-plan-summary {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--glass);
+      border: 1px solid var(--edge-soft);
+      text-align: left;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+    #view-login .au-plan-summary strong {
+      color: var(--ink);
+    }
+    @media (max-width: 900px) {
+      #view-login {
+        grid-template-columns: 1fr;
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+      }
+      #view-login .au-hero {
+        padding: 24px 20px 18px;
+        border-right: none;
+        border-bottom: 1px solid var(--edge-soft);
+      }
+      #view-login .au-hero-mid,
+      #view-login .au-trust {
+        display: none;
+      }
+      #view-login .au-form-wrap {
+        height: auto;
+        padding: 20px 14px 36px;
+      }
+      #view-login .au-card {
+        padding: 24px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body class="auth-open">
+  <div id="view-login">
+    <!-- Left Hero Panel (Restored verbatim from original sign up page design) -->
+    <div class="au-hero">
+      <div class="au-logo">
+        <a href="/" class="au-logo-link" aria-label="KredFlow Technologies Home">
+          <img src="/assets/kredflow-logo.png" alt="KredFlow Technologies" class="au-logo-img" />
+        </a>
+      </div>
+
+      <div class="au-hero-mid">
+        <h1 class="au-h1" id="au-hero-h">Run payroll in minutes, not days</h1>
+        <p class="au-sub" id="au-hero-sub">Automate salaries, manage employees, and stay 100% compliant — all in one premium platform.</p>
+
+        <div class="au-carousel">
+          <div class="au-track" id="au-track">
+            <div class="au-slide on" data-slide="0">
+              <div class="au-slide-ic">👁️</div>
+              <div>
+                <div class="au-slide-kick">Face AI Attendance</div>
+                <div class="au-slide-t">AI Face Recognition Attendance</div>
+                <div class="au-slide-d">Face / Mobile / Geo tracking</div>
+              </div>
+            </div>
+            <div class="au-slide" data-slide="1">
+              <div class="au-slide-ic">💸</div>
+              <div>
+                <div class="au-slide-kick">Payroll Automation</div>
+                <div class="au-slide-t">Run payroll in minutes</div>
+                <div class="au-slide-d">Auto compliance built-in</div>
+              </div>
+            </div>
+            <div class="au-slide" data-slide="2">
+              <div class="au-slide-ic">🎯</div>
+              <div>
+                <div class="au-slide-kick">Performance (PMS)</div>
+                <div class="au-slide-t">Goals, reviews, tracking</div>
+                <div class="au-slide-d">360° employee evaluations</div>
+              </div>
+            </div>
+          </div>
+          <div class="au-dots" id="au-dots">
+            <button type="button" class="au-dot on" data-dot="0" aria-label="Slide 1"></button>
+            <button type="button" class="au-dot" data-dot="1" aria-label="Slide 2"></button>
+            <button type="button" class="au-dot" data-dot="2" aria-label="Slide 3"></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="au-trust">
+        <span>⭐ Trusted by 25,000+ companies</span>
+        <span class="au-dot-sep"></span>
+        <span>👥 10 Lakh+ employees</span>
+        <span class="au-dot-sep"></span>
+        <span>🔒 Encrypted · ⚡ Setup &lt; 30s</span>
+      </div>
+    </div>
+
+    <!-- Right Form Panel -->
+    <div class="au-form-wrap">
+      <div class="au-card">
+        <div class="au-pane on" id="au-signup">
+          <div id="au-su-head">
+            <div class="au-kicker" id="kickerText">🚀 Almost done — takes less than 30 seconds</div>
+            <div class="au-prog">
+              <div class="au-prog-fill" id="au-su-prog" style="width: 62%"></div>
+            </div>
+          </div>
+
+          <!-- STEP 1: Registration Form (preserves every existing field) -->
+          <form class="au-sv on" id="au-sv-1" novalidate>
+            <div class="au-card-head">
+              <div class="au-title">Create your account</div>
+              <div class="au-switch">
+                Already have an account?<br />
+                <a href="/login">Sign In</a>
+              </div>
+            </div>
+            <div class="au-card-sub">Join thousands of companies automating their payroll.</div>
+
+            <div class="au-grid2">
+              <div class="au-field au-field-compact">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <circle cx="10" cy="6.5" r="3"></circle>
+                  <path d="M4 16.5c0-3 2.7-5 6-5s6 2 6 5"></path>
+                </svg>
+                <input id="firstName" name="first_name" type="text" placeholder="First Name" autocomplete="given-name" required />
+              </div>
+              <div class="au-field au-field-compact">
+                <input id="lastName" name="last_name" type="text" placeholder="Last Name" autocomplete="family-name" required />
+              </div>
+            </div>
+
+            <div class="au-field au-field-compact">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <rect x="3" y="5" width="14" height="10" rx="2"></rect>
+                <path d="M3.5 6l6.5 5 6.5-5"></path>
+              </svg>
+              <input id="email" name="email" type="email" placeholder="Work Email Address" autocomplete="email" required />
+            </div>
+
+            <div class="au-field au-field-compact">
+              <span class="au-cc">
+                <select id="countryCode" name="country_code" class="au-cc-select" aria-label="Country code" required>
+                  <option value="+91" selected>🇮🇳 +91</option>
+                  <option value="+1">🇺🇸 +1</option>
+                  <option value="+1">🇨🇦 +1</option>
+                  <option value="+44">🇬🇧 +44</option>
+                  <option value="+971">🇦🇪 +971</option>
+                  <option value="+65">🇸🇬 +65</option>
+                  <option value="+61">🇦🇺 +61</option>
+                  <option value="+49">🇩🇪 +49</option>
+                  <option value="+33">🇫🇷 +33</option>
+                  <option value="+81">🇯🇵 +81</option>
+                  <option value="+60">🇲🇾 +60</option>
+                  <option value="+966">🇸🇦 +966</option>
+                  <option value="+974">🇶🇦 +974</option>
+                  <option value="+27">🇿🇦 +27</option>
+                  <option value="+64">🇳🇿 +64</option>
+                  <option value="+353">🇮🇪 +353</option>
+                  <option value="+31">🇳🇱 +31</option>
+                </select>
+              </span>
+              <input id="phone" name="phone" type="tel" inputmode="numeric" placeholder="Mobile Number" autocomplete="tel-national" required />
+            </div>
+
+            <div class="au-field au-field-compact">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <rect x="4" y="9" width="12" height="8" rx="2"></rect>
+                <path d="M7 9V6.5a3 3 0 016 0V9"></path>
+              </svg>
+              <input id="password" name="password" type="password" placeholder="Password" autocomplete="new-password" required />
+              <button class="au-eye" type="button" data-target="password" aria-label="Show password">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M1.5 10S4.5 4.5 10 4.5 18.5 10 18.5 10 15.5 15.5 10 15.5 1.5 10 1.5 10z"></path>
+                  <circle cx="10" cy="10" r="2.4"></circle>
+                </svg>
+              </button>
+            </div>
+
+            <div class="au-pwchecks" aria-live="polite">
+              <span id="ruleLen">○ At least 8 characters</span>
+              <span id="ruleUpper">○ 1 uppercase letter</span>
+              <span id="ruleNum">○ 1 number</span>
+            </div>
+
+            <div class="au-field au-field-compact">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <rect x="4" y="9" width="12" height="8" rx="2"></rect>
+                <path d="M7 9V6.5a3 3 0 016 0V9"></path>
+              </svg>
+              <input id="confirmPassword" name="confirm_password" type="password" placeholder="Confirm Password" autocomplete="new-password" required />
+              <button class="au-eye" type="button" data-target="confirmPassword" aria-label="Show confirm password">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M1.5 10S4.5 4.5 10 4.5 18.5 10 18.5 10 15.5 15.5 10 15.5 1.5 10 1.5 10z"></path>
+                  <circle cx="10" cy="10" r="2.4"></circle>
+                </svg>
+              </button>
+            </div>
+
+            <div class="au-field au-field-compact">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <circle cx="7" cy="7" r="2.5"></circle>
+                <circle cx="13.5" cy="7.5" r="2"></circle>
+                <path d="M2.5 15.5c0-2.3 2-4 4.5-4s4.5 1.7 4.5 4M12 15.5c0-1.8 1.2-3.2 3-3.5"></path>
+              </svg>
+              <div class="au-sel-wrap">
+                <select id="teamSize" name="team_size" class="au-sel" required>
+                  <option value="">Team Size</option>
+                  <option value="1-10">1–10</option>
+                  <option value="11-20">11–20</option>
+                  <option value="21-50">21–50</option>
+                  <option value="51-100">51–100</option>
+                  <option value="101-200">101–200</option>
+                  <option value="201-500">201–500</option>
+                  <option value="500+">500+</option>
+                </select>
+                <svg class="au-sel-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M5 7.5l5 5 5-5"></path>
+                </svg>
+              </div>
+            </div>
+
+            <div class="au-free-note">
+              <span><strong>Free Forever — ₹0/month</strong> activated after verification</span>
+              <span>No card needed</span>
+            </div>
+
+            <label class="au-consent" for="consent">
+              <input id="consent" name="consent" type="checkbox" required />
+              <span>
+                I agree to KredFlow Technologies'
+                <a href="https://kredily.com/terms-and-conditions/" target="_blank" rel="noopener noreferrer">Terms &amp; Conditions</a>
+                and
+                <a href="https://kredily.com/privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+                and consent to be contacted via call, SMS, email, or WhatsApp for updates and offers, overriding DND/NDNC.
+              </span>
+            </label>
+
+            <div id="step1Error" class="au-err-msg" role="alert"></div>
+
+            <button type="submit" class="btn bp au-cta" id="sendOtpBtn">
+              <span id="sendOtpLabel">Continue &amp; Verify Email</span>
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M4 10h11M11 6l4 4-4 4"></path>
+              </svg>
+            </button>
+          </form>
+
+          <!-- STEP 2: Email OTP Verification (6 boxes + masked email + 01:59 countdown + Resend OTP) -->
+          <form class="au-sv" id="au-sv-2" novalidate>
+            <div class="au-step2-head">
+              <button type="button" class="au-back-ic" id="backToStep1" aria-label="Back to registration form">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M11 5l-5 5 5 5"></path>
+                </svg>
+              </button>
+              <div class="au-title">Verify your email</div>
+            </div>
+            <div class="au-card-sub">Enter the 6-digit verification code sent via Gmail to complete your Free Forever account setup.</div>
+
+            <div class="au-sentto">
+              <div>
+                <div class="au-sentto-lbl">Verification code sent to</div>
+                <div class="au-sentto-val" id="maskedEmailDisplay">—</div>
+              </div>
+              <button type="button" class="au-change" id="changeEmailBtn">Change</button>
+            </div>
+
+            <div class="au-otp-boxes" id="otpBoxes" role="group" aria-label="6-digit email verification code">
+              <input type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1" />
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2" />
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3" />
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4" />
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5" />
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6" />
+            </div>
+
+            <div class="au-otp-meta">
+              <div>
+                <span id="timerPrefix">Expires in</span>
+                <span class="au-timer-badge" id="otpTimer">01:59</span>
+              </div>
+              <button type="button" class="au-resend-btn" id="resendOtpBtn">Resend OTP</button>
+            </div>
+
+            <div id="otpInfo" class="au-ok-msg" role="status"></div>
+            <div id="otpError" class="au-err-msg" role="alert"></div>
+
+            <button type="submit" class="btn bp au-cta" id="verifyOtpBtn">
+              <span id="verifyOtpLabel">Verify &amp; Create Account</span>
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M4 10h11M11 6l4 4-4 4"></path>
+              </svg>
+            </button>
+
+            <div class="au-foot">
+              <span>🔒 Verified via Gmail</span>
+              <span>·</span>
+              <span>Code expires in 01:59</span>
+            </div>
+          </form>
+
+          <!-- STEP 3: Success State (Restored verbatim from original AuthShell) -->
+          <div class="au-sv" id="au-sv-3" style="text-align: center;">
+            <div class="au-done-ic">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M7.5 12.5l3 3 6-6.5"></path>
+              </svg>
+            </div>
+            <div class="au-title" style="text-align: center;">You're all set! 🎉</div>
+            <div class="au-card-sub" id="successSub" style="text-align: center; margin-bottom: 18px;">
+              Your KredFlow workspace is ready. Redirecting you to your dashboard…
+            </div>
+            <div class="au-prog">
+              <div class="au-prog-fill" style="width: 100%;"></div>
+            </div>
+            <div class="au-plan-summary" id="planSummary">
+              <strong>Plan activated: Free Forever — ₹0/month</strong><br />
+              Payroll, HR, attendance &amp; leave · PF / ESI / PT / TDS statutory calculation · Employee self-service &amp; mobile app · Web &amp; mobile clock-in
+            </div>
+            <a id="successLoginLink" href="/login" class="btn bs au-alt" style="display: none; margin-top: 16px; text-decoration: none; align-items: center; justify-content: center;">Go to Sign In</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const TOKEN_KEY = 'kredily_demo_token';
+      const savedScene = localStorage.getItem('kredily-scene');
+      if (savedScene) document.documentElement.setAttribute('data-scene', savedScene);
+
+      // Carousel matching original AuthShell timing (3500ms)
+      let slideIdx = 0;
+      const slides = Array.from(document.querySelectorAll('.au-slide'));
+      const dots = Array.from(document.querySelectorAll('.au-dot'));
+      function showSlide(i) {
+        slideIdx = i % slides.length;
+        slides.forEach((el, idx) => el.classList.toggle('on', idx === slideIdx));
+        dots.forEach((el, idx) => el.classList.toggle('on', idx === slideIdx));
+      }
+      dots.forEach((dot) => {
+        dot.addEventListener('click', () => showSlide(Number(dot.dataset.dot || 0)));
+      });
+      if (slides.length > 1) {
+        setInterval(() => showSlide(slideIdx + 1), 3500);
+      }
+
+      const step1 = document.getElementById('au-sv-1');
+      const step2 = document.getElementById('au-sv-2');
+      const step3 = document.getElementById('au-sv-3');
+      const progBar = document.getElementById('au-su-prog');
+      const kickerText = document.getElementById('kickerText');
+      const step1Error = document.getElementById('step1Error');
+      const sendOtpBtn = document.getElementById('sendOtpBtn');
+      const sendOtpLabel = document.getElementById('sendOtpLabel');
+      const passwordInput = document.getElementById('password');
+      const confirmInput = document.getElementById('confirmPassword');
+      const ruleLen = document.getElementById('ruleLen');
+      const ruleUpper = document.getElementById('ruleUpper');
+      const ruleNum = document.getElementById('ruleNum');
+
+      const maskedEmailDisplay = document.getElementById('maskedEmailDisplay');
+      const otpInputs = Array.from(document.querySelectorAll('#otpBoxes input'));
+      const otpTimerEl = document.getElementById('otpTimer');
+      const timerPrefix = document.getElementById('timerPrefix');
+      const resendBtn = document.getElementById('resendOtpBtn');
+      const otpInfo = document.getElementById('otpInfo');
+      const otpError = document.getElementById('otpError');
+      const verifyBtn = document.getElementById('verifyOtpBtn');
+      const verifyLabel = document.getElementById('verifyOtpLabel');
+      const successSub = document.getElementById('successSub');
+      const successLoginLink = document.getElementById('successLoginLink');
+
+      let activeChallengeId = '';
+      let activeEmail = '';
+      let otpExpiresAt = 0;
+      let resendAvailableAt = 0;
+      let timerHandle = null;
+
+      function formatCountdown(totalSec) {
+        const clamped = Math.max(0, Math.floor(totalSec));
+        const mm = String(Math.floor(clamped / 60)).padStart(2, '0');
+        const ss = String(clamped % 60).padStart(2, '0');
+        return mm + ':' + ss;
+      }
+
+      function setStep(num) {
+        step1.classList.toggle('on', num === 1);
+        step2.classList.toggle('on', num === 2);
+        step3.classList.toggle('on', num === 3);
+        if (num === 1) {
+          progBar.style.width = '62%';
+          kickerText.textContent = '🚀 Almost done — takes less than 30 seconds';
+        } else if (num === 2) {
+          progBar.style.width = '88%';
+          kickerText.textContent = '✉️ One last step — verify your email';
+        } else {
+          progBar.style.width = '100%';
+          kickerText.textContent = '✅ Account verified';
+        }
+      }
+
+      function stopCountdown() {
+        if (timerHandle) {
+          clearInterval(timerHandle);
+          timerHandle = null;
+        }
+      }
+
+      function tickCountdown() {
+        const now = Date.now();
+        const remainSec = Math.max(0, Math.ceil((otpExpiresAt - now) / 1000));
+        otpTimerEl.textContent = formatCountdown(remainSec);
+        if (remainSec <= 0) {
+          timerPrefix.textContent = 'Code';
+          otpTimerEl.textContent = '00:00 · Expired';
+          otpTimerEl.classList.add('expired');
+          verifyBtn.disabled = true;
+        } else {
+          timerPrefix.textContent = 'Expires in';
+          otpTimerEl.classList.remove('expired');
+          verifyBtn.disabled = false;
+        }
+
+        const cooldownSec = Math.max(0, Math.ceil((resendAvailableAt - now) / 1000));
+        if (cooldownSec > 0 && remainSec > 0) {
+          resendBtn.disabled = true;
+          resendBtn.textContent = 'Resend OTP (' + cooldownSec + 's)';
+        } else {
+          resendBtn.disabled = false;
+          resendBtn.textContent = 'Resend OTP';
+        }
+      }
+
+      function startCountdown(expiresAtMs, expiresInSec, cooldownSec) {
+        stopCountdown();
+        // Anchor countdown to server-provided TTL (exact 119s -> 01:59)
+        const now = Date.now();
+        const ttlSec = Number.isFinite(expiresInSec) && expiresInSec > 0 ? expiresInSec : 119;
+        otpExpiresAt = Number.isFinite(expiresAtMs) && expiresAtMs > now ? expiresAtMs : (now + ttlSec * 1000);
+        resendAvailableAt = now + ((Number.isFinite(cooldownSec) && cooldownSec > 0 ? cooldownSec : 10) * 1000);
+        // Display 01:59 immediately on fresh send
+        otpTimerEl.textContent = formatCountdown(Math.min(119, ttlSec));
+        timerPrefix.textContent = 'Expires in';
+        otpTimerEl.classList.remove('expired');
+        verifyBtn.disabled = false;
+        tickCountdown();
+        timerHandle = setInterval(tickCountdown, 250);
+      }
+
+      function clearOtpBoxes() {
+        otpInputs.forEach((inp) => { inp.value = ''; });
+        if (otpInputs[0]) otpInputs[0].focus();
+      }
+
+      function getOtpValue() {
+        return otpInputs.map((inp) => inp.value.replace(/\D/g, '')).join('');
+      }
+
+      otpInputs.forEach((inp, idx) => {
+        inp.addEventListener('input', (e) => {
+          const digits = String(e.target.value || '').replace(/\D/g, '');
+          if (digits.length > 1) {
+            for (let i = 0; i < digits.length && idx + i < otpInputs.length; i++) {
+              otpInputs[idx + i].value = digits[i];
+            }
+            const next = Math.min(otpInputs.length - 1, idx + digits.length);
+            otpInputs[next].focus();
+            return;
+          }
+          inp.value = digits;
+          if (digits && idx < otpInputs.length - 1) {
+            otpInputs[idx + 1].focus();
+          }
+        });
+        inp.addEventListener('keydown', (e) => {
+          if (e.key === 'Backspace' && !inp.value && idx > 0) {
+            otpInputs[idx - 1].focus();
+          }
+        });
+        inp.addEventListener('paste', (e) => {
+          const pasted = (e.clipboardData || window.clipboardData).getData('text') || '';
+          const digits = pasted.replace(/\D/g, '').slice(0, 6);
+          if (!digits) return;
+          e.preventDefault();
+          otpInputs.forEach((box, i) => {
+            box.value = digits[i] || '';
+          });
+          otpInputs[Math.min(5, digits.length - 1)].focus();
+        });
+      });
+
+      function updatePwRules() {
+        const pw = passwordInput.value || '';
+        const okLen = pw.length >= 8;
+        const okUpper = /[A-Z]/.test(pw);
+        const okNum = /[0-9]/.test(pw);
+        ruleLen.classList.toggle('met', okLen);
+        ruleUpper.classList.toggle('met', okUpper);
+        ruleNum.classList.toggle('met', okNum);
+        ruleLen.textContent = (okLen ? '✓' : '○') + ' At least 8 characters';
+        ruleUpper.textContent = (okUpper ? '✓' : '○') + ' 1 uppercase letter';
+        ruleNum.textContent = (okNum ? '✓' : '○') + ' 1 number';
+        return okLen && okUpper && okNum;
+      }
+
+      passwordInput.addEventListener('input', updatePwRules);
+
+      document.querySelectorAll('.au-eye').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = document.getElementById(btn.dataset.target);
+          if (!target) return;
+          const show = target.type === 'password';
+          target.type = show ? 'text' : 'password';
+        });
+      });
+
+      function showStep1Err(msg) {
+        step1Error.textContent = msg;
+        step1Error.classList.add('show');
+      }
+
+      function showOtpErr(msg) {
+        otpInfo.classList.remove('show');
+        otpError.textContent = msg;
+        otpError.classList.add('show');
+      }
+
+      function showOtpInfo(msg) {
+        otpError.classList.remove('show');
+        otpInfo.textContent = msg;
+        otpInfo.classList.add('show');
+      }
+
+      document.getElementById('backToStep1').addEventListener('click', () => {
+        stopCountdown();
+        setStep(1);
+      });
+      document.getElementById('changeEmailBtn').addEventListener('click', () => {
+        stopCountdown();
+        setStep(1);
+        document.getElementById('email').focus();
+      });
+
+      step1.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        step1Error.classList.remove('show');
+
+        const firstName = document.getElementById('firstName').value.trim();
+        const lastName = document.getElementById('lastName').value.trim();
+        const email = document.getElementById('email').value.trim().toLowerCase();
+        const countryCode = document.getElementById('countryCode').value;
+        const phone = document.getElementById('phone').value.replace(/\D/g, '');
+        const password = passwordInput.value;
+        const confirmPassword = confirmInput.value;
+        const teamSize = document.getElementById('teamSize').value;
+        const consent = document.getElementById('consent').checked;
+
+        if (!firstName || !lastName) return showStep1Err('Please enter your first name and last name.');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return showStep1Err('Please enter a valid work email address.');
+        if (phone.length < 7 || phone.length > 15) return showStep1Err('Please enter a valid mobile number (7–15 digits).');
+        if (!updatePwRules()) return showStep1Err('Password must be at least 8 characters with 1 uppercase letter and 1 number.');
+        if (password !== confirmPassword) return showStep1Err('Password and Confirm Password do not match.');
+        if (!teamSize) return showStep1Err('Please select your team size.');
+        if (!consent) return showStep1Err("Please agree to KredFlow Technologies' Terms & Conditions and Privacy Policy.");
+
+        sendOtpBtn.disabled = true;
+        sendOtpLabel.textContent = 'Sending verification code…';
+
+        try {
+          const res = await fetch('/api/auth/register/send-otp', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'same-origin',
+            body: JSON.stringify({
+              first_name: firstName,
+              last_name: lastName,
+              email,
+              country_code: countryCode,
+              phone,
+              password,
+              confirm_password: confirmPassword,
+              team_size: teamSize,
+              consent,
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) {
+            showStep1Err(data.error || data.message || 'Could not send verification email. Please try again.');
+            return;
+          }
+          activeChallengeId = data.challengeId || '';
+          activeEmail = email;
+          maskedEmailDisplay.textContent = data.maskedEmail || email;
+          otpError.classList.remove('show');
+          showOtpInfo(data.message || 'A 6-digit verification code has been sent to your email.');
+          setStep(2);
+          clearOtpBoxes();
+          startCountdown(data.expiresAt, data.expiresInSeconds || 119, data.resendCooldownSeconds || 10);
+        } catch {
+          showStep1Err('Network error while sending verification email. Please try again.');
+        } finally {
+          sendOtpBtn.disabled = false;
+          sendOtpLabel.textContent = 'Continue & Verify Email';
+        }
+      });
+
+      resendBtn.addEventListener('click', async () => {
+        if (resendBtn.disabled) return;
+        otpError.classList.remove('show');
+        resendBtn.disabled = true;
+        resendBtn.textContent = 'Sending…';
+        try {
+          const res = await fetch('/api/auth/register/resend-otp', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'same-origin',
+            body: JSON.stringify({
+              challengeId: activeChallengeId,
+              email: activeEmail,
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) {
+            showOtpErr(data.error || data.message || 'Could not resend OTP. Please try again.');
+            if (data.retryAfterSeconds) {
+              resendAvailableAt = Date.now() + data.retryAfterSeconds * 1000;
+            }
+            tickCountdown();
+            return;
+          }
+          activeChallengeId = data.challengeId || activeChallengeId;
+          maskedEmailDisplay.textContent = data.maskedEmail || maskedEmailDisplay.textContent;
+          clearOtpBoxes();
+          showOtpInfo('A new code has been sent. Your previous code is now invalid.');
+          startCountdown(data.expiresAt, data.expiresInSeconds || 119, data.resendCooldownSeconds || 10);
+        } catch {
+          showOtpErr('Network error while resending code. Please try again.');
+          tickCountdown();
+        }
+      });
+
+      step2.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        otpError.classList.remove('show');
+        if (Date.now() > otpExpiresAt) {
+          showOtpErr('This code has expired after 01:59. Please click Resend OTP to get a new code.');
+          return;
+        }
+        const otp = getOtpValue();
+        if (otp.length !== 6) {
+          showOtpErr('Please enter all 6 digits of the verification code.');
+          return;
+        }
+        verifyBtn.disabled = true;
+        verifyLabel.textContent = 'Verifying…';
+        try {
+          const res = await fetch('/api/auth/register/verify-otp', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'same-origin',
+            body: JSON.stringify({
+              challengeId: activeChallengeId,
+              email: activeEmail,
+              otp,
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) {
+            showOtpErr(data.error || data.message || 'Invalid verification code. Please try again.');
+            if (data.code === 'OTP_EXPIRED' || data.code === 'OTP_LOCKED') {
+              otpTimerEl.classList.add('expired');
+            } else {
+              verifyBtn.disabled = false;
+            }
+            verifyLabel.textContent = 'Verify & Create Account';
+            return;
+          }
+
+          stopCountdown();
+          setStep(3);
+          if (data.requiresEmailConfirmation) {
+            successSub.textContent = data.message || 'Your email OTP was verified. Please confirm the Supabase email link before signing in.';
+            successLoginLink.style.display = 'inline-flex';
+            return;
+          }
+          if (data.token) {
+            localStorage.setItem(TOKEN_KEY, data.token);
+          }
+          successSub.textContent = 'Your KredFlow workspace is ready. Redirecting you to your dashboard…';
+          setTimeout(() => {
+            window.location.assign(data.redirect_url || '/dashboard');
+          }, 900);
+        } catch {
+          showOtpErr('Network error while verifying code. Please try again.');
+          verifyBtn.disabled = false;
+          verifyLabel.textContent = 'Verify & Create Account';
+        }
+      });
+    })();
+  </script>
+</body>
+
+</html>

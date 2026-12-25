@@ -1910,7 +1910,7 @@ function rt() {
                     className: `kob-hd-t`,
                     children: [(0, G.jsx)(`span`, {
                         id: `kob-hd-t`,
-                        children: `Finish setting up Kredily`
+                        children: `Finish setting up KredFlow`
                     }), (0, G.jsx)(`span`, {
                         className: `kob-hd-badge`,
                         id: `kob-hd-badge`,
@@ -2336,7 +2336,7 @@ function yt() {
                         },
                         children: [(0, G.jsx)(`div`, {
                             className: `ai-label`,
-                            children: `KAI · HR Insight`
+                            children: `KIA · HR Insight`
                         }), (0, G.jsx)(`div`, {
                             className: `ai-text`,
                             children: t.aiInsight.text
@@ -2811,7 +2811,7 @@ function wt() {
                         },
                         children: [(0, G.jsx)(`div`, {
                             className: `ai-label`,
-                            children: `KAI · CEO Insight`
+                            children: `KIA · CEO Insight`
                         }), (0, G.jsx)(`div`, {
                             className: `ai-text`,
                             children: `Headcount grew 1.6% this month. Payroll up 2.3% — within budget. Attrition risk: 2 senior engineers flagged. 3 compliance items need attention before Jun 15.`

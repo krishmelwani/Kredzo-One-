@@ -189,7 +189,7 @@ function b() {
                         color: `var(--ink)`,
                         marginTop: 6
                     },
-                    children: `Accepted offers convert to a Kredily Payroll employee in one click — the only ATS with native payroll handoff.`
+                    children: `Accepted offers convert to a KredFlow Payroll employee in one click — the only ATS with native payroll handoff.`
                 })]
             })]
         }), T ? (0, v.jsx)(g, {

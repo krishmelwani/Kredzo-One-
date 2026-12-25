@@ -490,7 +490,7 @@ function Le({
                         style: {
                             marginBottom: 8
                         },
-                        children: `✦ Kai Letter Draft`
+                        children: `✦ Kia Letter Draft`
                     }), (0, Z.jsx)(`div`, {
                         style: {
                             fontSize: 12.5,
@@ -498,7 +498,7 @@ function Le({
                             lineHeight: 1.55,
                             marginBottom: 12
                         },
-                        children: `Describe the letter in plain English — Kai drafts it on your letterhead with merge fields resolved, ready to review and release.`
+                        children: `Describe the letter in plain English — Kia drafts it on your letterhead with merge fields resolved, ready to review and release.`
                     }), (0, Z.jsx)(`button`, {
                         type: `button`,
                         className: `btn bp bsm`,
@@ -508,7 +508,7 @@ function Le({
                                 mode: `choose`
                             }), e(`gen`)
                         },
-                        children: `Draft with Kai →`
+                        children: `Draft with Kia →`
                     })]
                 }), (0, Z.jsxs)(`div`, {
                     className: `ltr-card`,
@@ -959,7 +959,7 @@ var at = [{
     }, {
         ic: `✂`,
         t: `Refine an existing letter`,
-        d: `Rewrite formal, fix grammar, shorten, expand — this lives INSIDE the Manual editor as ✦ Ask Kai.`,
+        d: `Rewrite formal, fix grammar, shorten, expand — this lives INSIDE the Manual editor as ✦ Ask Kia.`,
         p: `__manual`
     }];
 
@@ -978,7 +978,7 @@ function ct(e, {
 }
 
 function lt(e) {
-    return e instanceof Oe && e.code === `BAD_RESPONSE` ? `Kai sent an unexpected reply — try again.` : e ?.message || `Kai is unreachable right now.`
+    return e instanceof Oe && e.code === `BAD_RESPONSE` ? `Kia sent an unexpected reply — try again.` : e ?.message || `Kia is unreachable right now.`
 }
 
 function ut(e) {
@@ -1119,7 +1119,7 @@ function ft() {
                 children: [(0, Z.jsx)(`span`, {
                     className: `ltr-askai-spark`,
                     children: `✦`
-                }), ` Ask Kai`, (0, Z.jsx)(`button`, {
+                }), ` Ask Kia`, (0, Z.jsx)(`button`, {
                     type: `button`,
                     className: `btn bs bxs`,
                     style: {
@@ -1175,7 +1175,7 @@ function ft() {
                     children: [(0, Z.jsx)(`input`, {
                         id: `ltr-ai-in`,
                         ref: o,
-                        placeholder: `Ask Kai to draft or edit this letter…`,
+                        placeholder: `Ask Kia to draft or edit this letter…`,
                         disabled: i,
                         onKeyDown: e => {
                             e.key === `Enter` && l()
@@ -1219,7 +1219,7 @@ function pt({
                     }
                 }), (0, Z.jsxs)(`div`, {
                     className: `meta`,
-                    children: [e.ai ? `KAI ✨` : `You`, ` · just now`]
+                    children: [e.ai ? `KIA ✨` : `You`, ` · just now`]
                 })]
             })]
         }, t)), i.msgs.length > 0 && n && a != null ? (0, Z.jsx)(`div`, {
@@ -1246,7 +1246,7 @@ function pt({
             }), (0, Z.jsx)(`div`, {
                 children: (0, Z.jsx)(`div`, {
                     className: `bub`,
-                    children: `✦ Kai is drafting…`
+                    children: `✦ Kia is drafting…`
                 })
             })]
         }) : null, i.error ? (0, Z.jsxs)(`div`, {
@@ -2260,7 +2260,7 @@ function mn({
                             className: `b1`,
                             children: i ? (0, Z.jsx)(`span`, {
                                 className: `ltr-lh-powered`,
-                                children: `Powered by Kredily`
+                                children: `Powered by KredFlow`
                             }) : null
                         }), (0, Z.jsx)(`div`, {
                             className: `c1`
@@ -2737,7 +2737,7 @@ function yn({
                 className: `ltr-aibanner-spark`,
                 children: `✦`
             }), ` `, (0, Z.jsx)(`b`, {
-                children: `Ask Kai`
+                children: `Ask Kia`
             }), ` to draft, rewrite or enhance this letter`, ` `, (0, Z.jsx)(`span`, {
                 className: `ltr-aibanner-cta`,
                 children: `Open assistant →`
@@ -3236,7 +3236,7 @@ function xn({
                     html: `✅ <b>Done</b> — ${J(e.tool.replace(/_/g,` `))} executed and logged to the letter timeline.`
                 }), r({
                     variant: `success`,
-                    title: `Kai action executed`
+                    title: `Kia action executed`
                 }), n()
             },
             onError: e => {
@@ -3245,7 +3245,7 @@ function xn({
                     html: `⚠ ${J(String(e.message))}`
                 }), r({
                     variant: `error`,
-                    title: `Kai action failed`,
+                    title: `Kia action failed`,
                     description: String(e.message)
                 })
             }
@@ -3256,7 +3256,7 @@ function xn({
         "data-testid": `kai-action-panel`,
         children: [(0, Z.jsxs)(`div`, {
             className: `ltr-card-title`,
-            children: [`Kai proposes: `, e.tool.replace(/_/g, ` `), ` `, (0, Z.jsx)(`span`, {
+            children: [`Kia proposes: `, e.tool.replace(/_/g, ` `), ` `, (0, Z.jsx)(`span`, {
                 className: `chip ca`,
                 style: {
                     marginLeft: `auto`
@@ -3450,7 +3450,7 @@ function Sn({
                 dirty: !0
             }), r({
                 variant: `success`,
-                title: `✦ Kai draft opened in the editor`
+                title: `✦ Kia draft opened in the editor`
             }))
         },
         D = () => {
@@ -3462,7 +3462,7 @@ function Sn({
             if (!i || !a || Number.isNaN(a)) {
                 r({
                     variant: `success`,
-                    title: `Kai needs an employee + template before generating`
+                    title: `Kia needs an employee + template before generating`
                 });
                 return
             }
@@ -3491,7 +3491,7 @@ function Sn({
                     }
                     r({
                         variant: `success`,
-                        title: `Kai letter generated — pending release`
+                        title: `Kia letter generated — pending release`
                     }), t(`req`)
                 },
                 onError: q(r, `Generate failed`)
@@ -3520,7 +3520,7 @@ function Sn({
                     className: `ltr-card`,
                     children: [(0, Z.jsxs)(`div`, {
                         className: `ltr-card-title`,
-                        children: [`✦ What Kai can do`, ` `, (0, Z.jsx)(`span`, {
+                        children: [`✦ What Kia can do`, ` `, (0, Z.jsx)(`span`, {
                             style: {
                                 marginLeft: `auto`,
                                 fontWeight: 600,
@@ -3542,7 +3542,7 @@ function Sn({
                                         mode: `choose`
                                     }), r({
                                         variant: `success`,
-                                        title: `✦ Ask Kai opens from the banner above the Manual editor`
+                                        title: `✦ Ask Kia opens from the banner above the Manual editor`
                                     });
                                     return
                                 }
@@ -3564,7 +3564,7 @@ function Sn({
                     className: `ltr-card`,
                     children: [(0, Z.jsxs)(`div`, {
                         className: `ltr-card-title`,
-                        children: [`Kai chat`, ` `, (0, Z.jsx)(`span`, {
+                        children: [`Kia chat`, ` `, (0, Z.jsx)(`span`, {
                             style: {
                                 marginLeft: `auto`
                             },
@@ -3648,14 +3648,14 @@ function Sn({
                         style: {
                             marginLeft: `auto`
                         },
-                        children: `✦ Kai is editing live…`
+                        children: `✦ Kia is editing live…`
                     }) : (0, Z.jsx)(`span`, {
                         className: `chip ci`,
                         id: `ltr-aim-status`,
                         style: {
                             marginLeft: `auto`
                         },
-                        children: `A4 · updates as Kai drafts`
+                        children: `A4 · updates as Kia drafts`
                     })]
                 }), (0, Z.jsx)(`div`, {
                     className: `ltr-pagewrap`,
@@ -3681,7 +3681,7 @@ function Sn({
                         children: [(0, Z.jsx)(`span`, {
                             className: `sp`,
                             children: `✦`
-                        }), `Your draft renders here on letterhead the moment you send the first message —`, (0, Z.jsx)(`br`, {}), `then Kai edits it live as you chat.`]
+                        }), `Your draft renders here on letterhead the moment you send the first message —`, (0, Z.jsx)(`br`, {}), `then Kia edits it live as you chat.`]
                     })
                 })]
             })]
@@ -3693,7 +3693,7 @@ function Sn({
                 title: `Letter Preview`,
                 chip: (0, Z.jsx)(`span`, {
                     className: `chip ci`,
-                    children: `Kai draft`
+                    children: `Kia draft`
                 }),
                 onClose: () => l(!1)
             }), (0, Z.jsx)(`div`, {
@@ -4076,7 +4076,7 @@ function Tn({
                 genmode: `ai`,
                 mode: `choose`
             }),
-            children: `✦ Kai`
+            children: `✦ Kia`
         })]
     });
     if (t.mode === `edit`) return (0, Z.jsx)(yn, {
@@ -6131,7 +6131,7 @@ function $n() {
                 })]
             }), (0, Z.jsx)(`p`, {
                 className: `ltr-tag`,
-                children: `Generate, personalize and release every employee letter — manually, in bulk, or with Kai. Live preview as you type; zero blind generation.`
+                children: `Generate, personalize and release every employee letter — manually, in bulk, or with Kia. Live preview as you type; zero blind generation.`
             }), (0, Z.jsx)(`div`, {
                 className: `ltr-subtabs`,
                 children: Qn.map(({

@@ -321,7 +321,7 @@ var Wt = {
     Gt = {
         act: `Active`,
         onb: `Onboarding`,
-        pre: `Prejoiner`,
+        pre: `Pending`,
         not: `Notice`,
         ext: `Exited`
     },
@@ -823,8 +823,12 @@ function rn() {
 }
 
 function an() {
+    let e = l();
     return d({
-        mutationFn: e => nn(`/kapi/v1/company/directory/bulk-mail/`, e)
+        mutationFn: e => nn(`/kapi/v1/company/directory/bulk-mail/`, e),
+        onSuccess: () => e.invalidateQueries({
+            queryKey: [`directory`, `employees`]
+        })
     })
 }
 
@@ -1385,7 +1389,7 @@ function Sn({
             children: [(0, J.jsxs)(`div`, {
                 className: `d2-modal-head`,
                 children: [(0, J.jsx)(`span`, {
-                    children: `✉ Send Kredily invitation link`
+                    children: `✉ Send KredFlow invitation link`
                 }), (0, J.jsx)(`button`, {
                     className: `d2-modal-x`,
                     onClick: t,
@@ -1400,7 +1404,7 @@ function Sn({
                         color: `var(--ink-muted)`,
                         marginBottom: 10
                     },
-                    children: r ? `Invite a new employee to set up their Kredily account.` : (0, J.jsxs)(J.Fragment, {
+                    children: r ? `Invite a new employee to set up their KredFlow account.` : (0, J.jsxs)(J.Fragment, {
                         children: [`Re-invite `, (0, J.jsx)(`b`, {
                             children: e
                         }), ` to finish signing in.`]
@@ -3403,10 +3407,11 @@ function lr({
             include_payroll: g
         }, {
             onSuccess: e => {
+                let s = (e.storage_errors?.length || 0) + (e.auth_errors?.length || 0);
                 i({
-                    title: `Delete employees`,
-                    message: [e.auto_deleted > 0 && `${e.auto_deleted} deleted (restorable for 30 days)`, e.pending > 0 && `${e.pending} sent for approval`, e.errors.length > 0 && `${e.errors.length} skipped — ${e.errors[0].error}`].filter(Boolean).join(` · `) || `No request created`,
-                    variant: e.created > 0 ? `success` : `error`
+                    title: `Permanently Delete Employees`,
+                    message: [e.auto_deleted > 0 && `${e.auto_deleted} permanently deleted`, s > 0 && `${s} cleanup issue${s === 1 ? '' : 's'} — see details`, e.pending > 0 && `${e.pending} sent for approval`, e.errors.length > 0 && `${e.errors.length} skipped — ${e.errors[0].error}`].filter(Boolean).join(` · `) || `No request created`,
+                    variant: e.created > 0 ? (s > 0 ? `info` : `success`) : `error`
                 }), e.created > 0 && r(e.created), n()
             },
             onError: e => i({
@@ -3423,7 +3428,7 @@ function lr({
         },
         size: `narrow`,
         title: `Delete employees`,
-        subtitle: `Choose a reason to continue.`,
+        subtitle: `This action is permanent and cannot be undone. All employee-owned data and uploaded files will be permanently removed.`,
         footer: (0, J.jsxs)(`div`, {
             style: {
                 display: `flex`,
@@ -3463,7 +3468,7 @@ function lr({
                     style: {
                         fontWeight: 600
                     },
-                    children: [`Deleted immediately (no approval) — restorable for 30 days (`, h.auto.length, `)`]
+                    children: [`Permanently deleted — this action cannot be undone (`, h.auto.length, `)`]
                 }), (0, J.jsx)(sr, {
                     list: h.auto
                 })]
@@ -3473,7 +3478,7 @@ function lr({
                     style: {
                         fontWeight: 600
                     },
-                    children: [a ? `Needs Kredily approval` : `Needs CEO + Kredily approval`, ` (`, h.approval.length, `)`]
+                    children: [a ? `Needs KredFlow approval` : `Needs CEO + KredFlow approval`, ` (`, h.approval.length, `)`]
                 }), (0, J.jsx)(sr, {
                     list: h.approval
                 })]
@@ -3509,7 +3514,7 @@ function lr({
                         className: `btn bsm ${f===`proceed`?`bp`:`bs`}`,
                         "aria-pressed": f === `proceed`,
                         onClick: () => p(`proceed`),
-                        children: `Proceed — send to Kredily`
+                        children: `Include & Permanently Delete`
                     })]
                 })]
             }), h.blocked.length > 0 && (0, J.jsxs)(`div`, {
@@ -3583,7 +3588,7 @@ function ur({
                 let r = t.updated;
                 n({
                     title: `Deletion requests`,
-                    message: e === `reject` ? `Rejected ${r} request${r===1?``:`s`}.` : [`Approved ${r}.`, t.pending_kredily > 0 && `${t.pending_kredily} sent to Kredily for approval.`, t.kredily_review > 0 && `${t.kredily_review} with payroll history sent to Kredily for review.`].filter(Boolean).join(` `),
+                    message: e === `reject` ? `Rejected ${r} request${r===1?``:`s`}.` : [`Approved ${r}.`, t.pending_kredily > 0 && `${t.pending_kredily} sent to KredFlow for approval.`, t.kredily_review > 0 && `${t.kredily_review} with payroll history sent to KredFlow for review.`].filter(Boolean).join(` `),
                     variant: `success`
                 }), m([])
             },
@@ -3650,7 +3655,7 @@ function ur({
                     fontSize: 13,
                     color: h === `approve` ? `var(--danger)` : `var(--ink)`
                 },
-                children: h === `approve` ? `Approve deletion of ${T} employee${T===1?``:`s`}? Kredily reviews it next; nothing is removed until then.` : `Reject ${T} request${T===1?``:`s`}? The employees stay as they are.`
+                children: h === `approve` ? `Approve deletion of ${T} employee${T===1?``:`s`}? KredFlow reviews it next; nothing is removed until then.` : `Reject ${T} request${T===1?``:`s`}? The employees stay as they are.`
             }), (0, J.jsx)(`button`, {
                 className: `btn bs bsm`,
                 disabled: o.isPending,
@@ -3692,7 +3697,7 @@ function ur({
         },
         size: `wide`,
         title: `Deletion requests`,
-        subtitle: v ? `Approve to send a deletion to Kredily. Deleted employees can be restored for 30 days.` : `Only the CEO can approve a deletion.`,
+        subtitle: v ? `Approve to send a deletion to KredFlow. Deleted employees can be restored for 30 days.` : `Only the CEO can approve a deletion.`,
         footer: E,
         children: [i && (0, J.jsx)(`p`, {
             style: {
@@ -3827,7 +3832,7 @@ function dr({
     row: e,
     error: t
 }) {
-    let n = [e.status === `failed` ? `Nothing was deleted. Kredily support sees this and can retry it.` : ``, e.status === `rejected` && (e.kredily_comments || e.job ?.error) || ``, e.status === `suspended` && e.days_left != null ? `Purges in ${e.days_left} day${e.days_left===1?``:`s`}` : ``, e.reason ? `Reason: ${e.reason}` : ``, e.payroll_history ? `Has payroll history` : ``].filter(Boolean);
+    let n = [e.status === `failed` ? `Nothing was deleted. KredFlow support sees this and can retry it.` : ``, e.status === `rejected` && (e.kredily_comments || e.job ?.error) || ``, e.status === `suspended` && e.days_left != null ? `Purges in ${e.days_left} day${e.days_left===1?``:`s`}` : ``, e.reason ? `Reason: ${e.reason}` : ``, e.payroll_history ? `Has payroll history` : ``].filter(Boolean);
     return (0, J.jsxs)(`div`, {
         children: [(0, J.jsx)(O, {
             variant: Ct[e.status],
@@ -3869,10 +3874,25 @@ var mr = e => e ? (0, J.jsx)(`span`, {
     children: `—`
 });
 
+function _useDirLive() {
+    let e = l();
+    (0, q.useEffect)(() => {
+        let t = () => {
+            e.invalidateQueries({
+                queryKey: [`directory`, `employees`]
+            }), e.invalidateQueries({
+                queryKey: [`directory`, `lifecycle`]
+            })
+        };
+        return window.addEventListener(`kredily:directory-updated`, t), () => window.removeEventListener(`kredily:directory-updated`, t)
+    }, [e])
+}
+
 function hr({
     initialSearch: e,
     onAddPerson: t
 }) {
+    _useDirLive();
     let {
         toast: n
     } = w(), {
@@ -3881,7 +3901,7 @@ function hr({
         open: a
     } = Jn(), [o, s] = (0, q.useState)(`grid`), [c, l] = (0, q.useState)(() => ({ ...ae(25),
         search: e ?? ``
-    })), [u, d] = (0, q.useState)(`active`), [f, p] = (0, q.useState)(He()), [m, h] = (0, q.useState)(null), [g, _] = (0, q.useState)(!1), [y, b] = (0, q.useState)(!1), [S, C] = (0, q.useState)(!1), [T, E] = (0, q.useState)(!1), D = r ?.roleKey === `ceo` || r ?.roleKey === `hr_admin` || !!r ?.isMultiCompany, [O, k] = (0, q.useState)(!1), [A, j] = (0, q.useState)(null), [P, F] = (0, q.useState)([]), I = (0, q.useMemo)(() => ot(c, {
+    })), [u, d] = (0, q.useState)(`active`), [f, p] = (0, q.useState)(He()), [m, h] = (0, q.useState)(null), [g, _] = (0, q.useState)(!1), [y, b] = (0, q.useState)(!1), [S, C] = (0, q.useState)(!1), [T, E] = (0, q.useState)(!1), D = r ?.roleKey === `ceo` || r ?.roleKey === `hr_admin`, [O, k] = (0, q.useState)(!1), [A, j] = (0, q.useState)(null), [P, F] = (0, q.useState)([]), I = (0, q.useMemo)(() => ot(c, {
         show_inactive: u === `inactive`
     }), [c, u]), {
         data: L,
@@ -3894,19 +3914,30 @@ function hr({
             uuids: [e.uu]
         }, {
             onSuccess: t => {
-                n((t.data.sent ?? 0) > 0 ? {
-                    title: `Invitation sent`,
-                    message: `Activation link re-sent to ${e.name}.`,
-                    variant: `success`
-                } : {
+                let r = t.data ?.results ?.[0],
+                    i = t.data ?.sent ?? 0,
+                    a = t.data ?.failed ?? 0;
+                n(i > 0 ? {
+                    title: r ?.auth_flow === `existing_user_verification` ? `Verification link sent` : r ?.auth_flow === `recovery_resend` ? `Activation link sent` : `Invitation sent`,
+                    message: r ?.auth_flow === `existing_user_verification` ? `${e.name} already has a confirmed auth account. Verification sign-in link sent (not an Invite User email).` : r ?.auth_flow === `recovery_resend` ? `Password-setup link sent to ${e.name}.` : `Invite User email sent to ${e.name}.`,
+                    variant: r ?.auth_flow === `existing_user_verification` ? `info` : `success`
+                } : r ?.code === `ALREADY_ACTIVATED` ? {
                     title: `Already active`,
                     message: `${e.name} has already activated their account.`,
                     variant: `info`
+                } : a > 0 ? {
+                    title: `Reinvite failed`,
+                    message: r ?.detail || t.message || `Could not send the activation link to ${e.name}.`,
+                    variant: `error`
+                } : {
+                    title: `Invitation not sent`,
+                    message: r ?.detail || t.message || `No invitation was sent to ${e.name}.`,
+                    variant: `info`
                 })
             },
-            onError: () => n({
+            onError: t => n({
                 title: `Reinvite failed`,
-                message: `Could not send the activation link to ${e.name}. Please try again.`,
+                message: t ?.message || t ?.detail || `Could not send the activation link to ${e.name}. Please try again.`,
                 variant: `error`
             })
         })
@@ -4259,25 +4290,32 @@ function hr({
             onSuccess: e => {
                 let t = e.data.sent ?? 0,
                     r = e.data.failed ?? 0,
+                    a = e.data.results ?? [],
+                    o = a.length > 0 && a.every(e => e.code === `ALREADY_ACTIVATED`),
+                    s = a.find(e => e.status === `failed`) || a.find(e => e.status === `skipped`),
                     i = e => `${e} employee${e===1?``:`s`}`;
                 n(r > 0 ? {
                     title: `Resend Activation`,
-                    message: `Sent to ${i(t)} · ${r} failed (no valid email or mobile).`,
+                    message: t > 0 ? `Sent to ${i(t)} · ${r} failed (${s ?.detail || `email delivery failed`}).` : s ?.detail || e.message || `Failed to send invitation email to ${i(r)}.`,
                     variant: t > 0 ? `info` : `error`
                 } : t > 0 ? {
                     title: `Resend Activation`,
-                    message: `Activation link re-sent to ${i(t)}.`,
-                    variant: `success`
-                } : {
+                    message: e.message || `Invite User email sent to ${i(t)}.`,
+                    variant: a.filter(e => e.status === `sent`).some(e => e.auth_flow === `existing_user_verification`) ? `info` : `success`
+                } : o ? {
                     title: `Resend Activation`,
                     message: `Everyone selected has already activated their account.`,
+                    variant: `info`
+                } : {
+                    title: `Resend Activation`,
+                    message: s ?.detail || e.message || `No pending employees required an invitation.`,
                     variant: `info`
                 })
             },
             onSettled: () => b(!1),
-            onError: () => n({
+            onError: e => n({
                 title: `Resend Activation`,
-                message: `Failed to send. Please try again.`,
+                message: e ?.message || e ?.detail || `Failed to send. Please try again.`,
                 variant: `error`
             })
         })
@@ -4319,16 +4357,16 @@ function hr({
             onClick: () => {
                 h(null), _(!0)
             }
-        }, ...D ? [{
+        }, ...D && u === `inactive` ? [{
             key: `delete`,
-            label: `🗑 Delete employees`,
+            label: `🗑 Permanently Delete`,
             danger: !0,
             disabled: f.count === 0,
             hint: Ce,
             onClick: () => {
                 h(null), C(!0)
             }
-        }, {
+        }] : [], ...D ? [{
             key: `deletion-requests`,
             label: `Deletion requests`,
             onClick: () => {
@@ -20994,11 +21032,23 @@ function Mx({
         Object.keys(s).length && (o.custom_fields = s), I(``);
         try {
             let t = await r.mutateAsync(o);
-            t.status ? (g && y(u, d), n({
-                title: `Employee onboarded`,
-                message: `${k.first_name} ${k.last_name} added.`,
-                variant: `success`
-            }), e()) : (I(Cx(t.message) || `Could not add employee.`), E(1))
+            if (t.status) {
+                g && y(u, d);
+                let r = t.invitation;
+                n(r && !r.sent ? {
+                    title: r.code === `ALREADY_ACTIVATED` ? `Employee added` : `Employee added · Invite not sent`,
+                    message: t.message || `${k.first_name} ${k.last_name} added, but invitation email was not sent.`,
+                    variant: r.code === `ALREADY_ACTIVATED` || r.skipped ? `info` : `error`
+                } : r ?.authFlow === `existing_user_verification` ? {
+                    title: `Verification link sent`,
+                    message: t.message || `${k.first_name} ${k.last_name} added as Pending. Verification sign-in link sent to existing account.`,
+                    variant: `info`
+                } : {
+                    title: r ?.authFlow === `recovery_resend` ? `Activation link sent` : `Employee invited`,
+                    message: t.message || `${k.first_name} ${k.last_name} added.`,
+                    variant: `success`
+                }), e()
+            } else I(Cx(t.message) || `Could not add employee.`), E(1)
         } catch (e) {
             I(e instanceof p ? e.message : `Failed to add employee.`), E(1)
         }
@@ -21199,7 +21249,7 @@ function Mx({
                             children: `Onboard Employee`
                         }), (0, J.jsx)(`div`, {
                             className: `ex2cl-head-s`,
-                            children: `Add a new employee to Kredily`
+                            children: `Add a new employee to KredFlow`
                         })]
                     }), (0, J.jsx)(`button`, {
                         className: `ex2cl-x`,
@@ -21483,7 +21533,7 @@ function Px({
                     amount: i.amount,
                     currency: i.currency || `INR`,
                     order_id: i.order_id,
-                    name: `Kredily`,
+                    name: `KredFlow`,
                     description: `${o} licence${o===1?``:`s`} · ${r.plan??``}`,
                     prefill: {
                         name: i.employee_name
@@ -21781,14 +21831,14 @@ function Ix({
 }) {
     let {
         formatNumber: o
-    } = C(), [s, c] = (0, q.useState)([`email`]), l = e ? n : t, u = e ? `Resend activation to pending employees` : `Roll out Kredily to all employees`, d = e ? (0, J.jsxs)(J.Fragment, {
+    } = C(), [s, c] = (0, q.useState)([`email`]), l = e ? n : t, u = e ? `Resend activation to pending employees` : `Roll out KredFlow to all employees`, d = e ? (0, J.jsxs)(J.Fragment, {
         children: [`Resend the activation link to the `, (0, J.jsx)(`b`, {
             children: o(n, 0)
         }), ` employee`, n === 1 ? `` : `s`, ` who haven’t signed in yet.`]
     }) : (0, J.jsxs)(J.Fragment, {
         children: [`Send an activation link to all `, (0, J.jsx)(`b`, {
             children: o(t, 0)
-        }), ` employees so they can set up their Kredily accounts.`]
+        }), ` employees so they can set up their KredFlow accounts.`]
     }), f = e ? `Resend to ${l}` : `Roll out to ${l}`;
 
     function p(e) {
@@ -22169,7 +22219,7 @@ function Yx({
                         fontWeight: 700,
                         color: `var(--ink)`
                     },
-                    children: [s === 1 ? `1 employee is` : `${s} employees are`, ` not getting Kredily emails`]
+                    children: [s === 1 ? `1 employee is` : `${s} employees are`, ` not getting KredFlow emails`]
                 }), (0, J.jsx)(`div`, {
                     style: {
                         fontSize: 12,
@@ -22209,7 +22259,7 @@ function Yx({
                 e || i(!1)
             },
             size: `wide`,
-            title: `Employees not getting Kredily emails`,
+            title: `Employees not getting KredFlow emails`,
             subtitle: `Check that the address is correct, then unblock it. A wrong address must be corrected on the employee's profile.`,
             children: [c.length === 0 && (0, J.jsx)(`p`, {
                 style: {
@@ -22965,7 +23015,7 @@ function MS() {
                 style: {
                     fontSize: 12.5
                 },
-                children: `Ask your Kredily admin to turn on profile verification to verify employee details here.`
+                children: `Ask your KredFlow admin to turn on profile verification to verify employee details here.`
             })]
         })
     })
@@ -23749,7 +23799,7 @@ var OC = [`selfie`, `pan`, `bank`],
     },
     NC = {
         aadhaar: `Twelve digits typed, masked copy uploaded, only the last four stored`,
-        consent: `What Kredily stores and why, with a tick to agree`,
+        consent: `What KredFlow stores and why, with a tick to agree`,
         personal: `Gender, marital status, blood group, personal email`,
         address: `Current and permanent address`,
         family: `Family members and a PF or gratuity nominee`,
@@ -24588,7 +24638,7 @@ function Cw({
         open: e,
         onOpenChange: t,
         title: `Confirming with ${r} is on Elite`,
-        subtitle: `Kredily checks the number with the source and marks it confirmed.`,
+        subtitle: `KredFlow checks the number with the source and marks it confirmed.`,
         className: `jn`,
         footer: (0, J.jsxs)(J.Fragment, {
             children: [(0, J.jsx)(`button`, {
@@ -25868,7 +25918,7 @@ function qw({
         children: [(0, J.jsx)(Vw, {
             onSearch: () => e(`people`)
         }), (0, J.jsx)(Hw, {
-            label: `KAI · People Insight`,
+            label: `KIA · People Insight`,
             text: `${s.profile_gaps} ${s.profile_gaps===1?`profile needs`:`profiles need`} attention (PAN not verified) · ${h.length} ${h.length===1?`celebration`:`celebrations`} this week · ${s.new_joiners_30d} joined in the last 30 days.`,
             chips: [...r ? [{
                 label: `Retention plan`,
@@ -26386,7 +26436,7 @@ function Jw({
                         marginTop: 1
                     },
                     children: [`Use `, (0, J.jsx)(`b`, {
-                        children: `Roll Out Kredily`
+                        children: `Roll Out KredFlow`
                     }), ` to send activation links to everyone at once. To invite people individually first, use the `, (0, J.jsx)(`b`, {
                         children: `Reinvite`
                     }), ` button in the list.`]
@@ -26928,26 +26978,38 @@ function iT({
             show_inactive: !1
         }, {
             onSuccess: e => {
-                let t = e.data.sent ?? 0;
-                S(!1), D(t > 0 ? {
+                let t = e.data ?.sent ?? 0,
+                    r = e.data ?.failed ?? 0,
+                    a = e.data ?.results ?? [],
+                    o = a.length > 0 && a.every(e => e.code === `ALREADY_ACTIVATED`),
+                    s = a.find(e => e.status === `failed`) || a.find(e => e.status === `skipped`);
+                S(!1), D(r > 0 ? {
+                    title: t > 0 ? `Resend Activation` : `Resend failed`,
+                    message: e.message || s ?.detail || `Could not resend activation links.`,
+                    variant: t > 0 ? `info` : `error`
+                } : t > 0 ? {
                     title: `Activation resent`,
-                    message: `Activation link resent to ${t} employee${t===1?``:`s`}.`,
-                    variant: `success`
-                } : {
+                    message: e.message || `Invite User email sent to ${t} employee${t===1?``:`s`}.`,
+                    variant: a.filter(e => e.status === `sent`).some(e => e.auth_flow === `existing_user_verification`) ? `info` : `success`
+                } : o ? {
                     title: `Nothing to resend`,
                     message: `Everyone has already signed in.`,
                     variant: `info`
+                } : {
+                    title: `Invitation not sent`,
+                    message: s ?.detail || e.message || `No pending employees required an invitation.`,
+                    variant: `info`
                 })
             },
-            onError: () => D({
+            onError: e => D({
                 title: `Resend failed`,
-                message: `Could not resend activation links. Please try again.`,
+                message: e ?.message || e ?.detail || `Could not resend activation links. Please try again.`,
                 variant: `error`
             })
         }) : L.mutate(void 0, {
             onSuccess: () => {
                 S(!1), D({
-                    title: `Kredily rolled out`,
+                    title: `KredFlow rolled out`,
                     message: `Activation links are being sent to your team.`,
                     variant: `success`
                 })
@@ -27024,6 +27086,8 @@ function iT({
                             },
                             children: A.plan.name
                         }), ` · `, (0, J.jsx)(`b`, {
+                            children: `${A.plan.used_seats}/${A.plan.total_seats}`
+                        }), ` used · `, (0, J.jsx)(`b`, {
                             children: A.plan.available_seats
                         }), ` seats available`]
                     }), (0, J.jsx)(`button`, {
@@ -27050,7 +27114,7 @@ function iT({
                         className: `btn bp bsm`,
                         title: N ? `Resend activation to employees who haven’t signed in` : `Send activation links to your whole team`,
                         onClick: () => S(!0),
-                        children: N ? `↻ Resend Activation` : `🚀 Roll Out Kredily`
+                        children: N ? `↻ Resend Activation` : `🚀 Roll Out KredFlow`
                     }), k && (0, J.jsx)(`button`, {
                         className: `btn bp bsm`,
                         onClick: () => g(!0),

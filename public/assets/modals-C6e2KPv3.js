@@ -447,7 +447,7 @@ function W({
                 gap: 8
             },
             children: [(0, R.jsx)(d, {
-                children: `✦ Kai`
+                children: `✦ Kia`
             }), (0, R.jsx)(`button`, {
                 type: `button`,
                 className: `btn bs bxs`,
@@ -468,16 +468,16 @@ function W({
                             let t = e;
                             t.content && D(t.content), o({
                                 variant: `success`,
-                                title: `Kai drafted the job description`
+                                title: `Kia drafted the job description`
                             })
                         },
                         onError: e => o({
                             variant: `error`,
-                            title: e instanceof Error ? e.message : `Kai could not draft the JD right now`
+                            title: e instanceof Error ? e.message : `Kia could not draft the JD right now`
                         })
                     })
                 },
-                children: A.isPending ? `Kai is drafting…` : `Draft JD with Kai`
+                children: A.isPending ? `Kia is drafting…` : `Draft JD with Kia`
             })]
         }), (0, R.jsxs)(`div`, {
             className: `form-group`,
@@ -494,7 +494,7 @@ function W({
                 style: {
                     minHeight: 120
                 },
-                placeholder: `Write the job description, or let Kai draft it above.`,
+                placeholder: `Write the job description, or let Kia draft it above.`,
                 value: E,
                 onChange: e => D(e.target.value)
             })]
@@ -1219,7 +1219,7 @@ function ae({
                     color: `var(--ink)`,
                     marginTop: 6
                 },
-                children: H ? `Accepted — convert to a Kredily Payroll employee in one click.` : `On acceptance, this offer converts to a Payroll employee automatically.`
+                children: H ? `Accepted — convert to a KredFlow Payroll employee in one click.` : `On acceptance, this offer converts to a Payroll employee automatically.`
             })]
         })]
     })
@@ -1314,7 +1314,7 @@ function oe({
         onClose: t,
         icon: `👤`,
         title: o ? `New candidate from CV` : `Add candidate`,
-        sub: o ? `Kai parsed the resume — review the extracted fields, pick the job, and create.` : `Add a candidate manually to a job pipeline.`,
+        sub: o ? `Kia parsed the resume — review the extracted fields, pick the job, and create.` : `Add a candidate manually to a job pipeline.`,
         foot: (0, R.jsxs)(R.Fragment, {
             children: [(0, R.jsx)(`button`, {
                 type: `button`,
@@ -1352,7 +1352,7 @@ function oe({
                 marginBottom: 10
             },
             children: [(0, R.jsx)(d, {
-                children: `✦ Kai`
+                children: `✦ Kia`
             }), (0, R.jsx)(`span`, {
                 style: {
                     fontSize: 11.5,
@@ -1682,7 +1682,7 @@ function ce({
         onClose: t,
         icon: `✦`,
         title: `Top ${l.length||5} matches · ${n}`,
-        sub: `Kai Auto-Pilot — ranked by skills, experience and stage signals.`,
+        sub: `Kia Auto-Pilot — ranked by skills, experience and stage signals.`,
         foot: (0, R.jsxs)(R.Fragment, {
             children: [(0, R.jsx)(`button`, {
                 type: `button`,
@@ -1715,7 +1715,7 @@ function ce({
                 fontSize: 13,
                 color: `var(--ink-muted)`
             },
-            children: `✦ Kai is analysing the candidate pool…`
+            children: `✦ Kia is analysing the candidate pool…`
         }) : l.length === 0 ? (0, R.jsx)(`div`, {
             style: {
                 padding: `18px 0`,

@@ -1,4 +1,4 @@
-var e = `/assets/kredily-logo-CiMtoGQw.svg`;
+var e = `/assets/kredflow-logo.png`;
 export {
     e as t
 };

@@ -1576,7 +1576,7 @@ function Ge() {
             size: `md`,
             icon: `✨`,
             title: `Import policy from document`,
-            subtitle: `Kai extracts fields across all three tabs — review before applying.`,
+            subtitle: `Kia extracts fields across all three tabs — review before applying.`,
             children: [(0, Y.jsxs)(`div`, {
                 className: `ex2cl-body`,
                 children: [(0, Y.jsx)(`p`, {
@@ -2623,7 +2623,7 @@ function lt({
                         color: `var(--ink-muted)`,
                         marginBottom: 12
                     },
-                    children: `Upload the insurer's latest CD / member statement (.xlsx). Kredily diffs it against current HRMS membership and flags additions to send, stale members to remove, and mismatched details.`
+                    children: `Upload the insurer's latest CD / member statement (.xlsx). KredFlow diffs it against current HRMS membership and flags additions to send, stale members to remove, and mismatched details.`
                 }), (0, Y.jsx)(X, {
                     icon: `📊`,
                     label: `Drag & drop your file here`,
@@ -3059,7 +3059,7 @@ function Ct() {
                             color: `var(--ink)`
                         },
                         children: `current active member list`
-                    }), ` the insurer shares (the live CD roster). Kredily syncs every insured member, dependent & sum insured from it — this becomes the baseline the endorsement & reconciliation work from.`]
+                    }), ` the insurer shares (the live CD roster). KredFlow syncs every insured member, dependent & sum insured from it — this becomes the baseline the endorsement & reconciliation work from.`]
                 }), (0, Y.jsx)(X, {
                     icon: `📋`,
                     label: `Drag & drop your file here`,

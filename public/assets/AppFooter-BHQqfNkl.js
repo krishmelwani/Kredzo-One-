@@ -14,7 +14,7 @@ function i({
             marginTop: `auto`
         } : void 0,
         children: [(0, t.jsxs)(`span`, {
-            children: [`© PeopleProsper Technologies Pvt. Ltd. `, new Date().getFullYear()]
+            children: [`© KredFlow Technologies `, new Date().getFullYear()]
         }), (0, t.jsx)(`a`, {
             className: `app-foot-link`,
             href: n,

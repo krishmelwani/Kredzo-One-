@@ -135,11 +135,11 @@
     }
 
     var trigger = el("button", "kai-trigger", sparkles(22));
-    trigger.setAttribute("aria-label", "Chat with Kai");
+    trigger.setAttribute("aria-label", "Chat with Kia");
     var panel = el("div", "kai-panel");
     var head = el("div", "kai-head");
     head.appendChild(el("div", "kai-head-dot", sparkles(18)));
-    head.appendChild(el("div", "kai-head-t", "<b>Kai</b><span>Features, pricing &amp; getting started</span>"));
+    head.appendChild(el("div", "kai-head-t", "<b>Kia</b><span>Features, pricing &amp; getting started</span>"));
     var closeBtn = el("button", "kai-close", "&#10005;");
     head.appendChild(closeBtn);
     var log = el("div", "kai-log");
@@ -475,11 +475,11 @@
 
     /* ---------------------------------------------------------------- wiring */
     var GREET_CHIPS = [{
-            q: "What does Kredily cost?",
+            q: "What does KredFlow cost?",
             label: "What does it cost?"
         },
         {
-            q: "What can Kredily do for my company?",
+            q: "What can KredFlow do for my company?",
             label: "What can it do?"
         },
         {
@@ -491,7 +491,7 @@
 
     function greet() {
         if (log.children.length) return;
-        addMsg("bot", "Hi! I'm Kai 👋 Ask me about Kredily's features or pricing — or start free in minutes.");
+        addMsg("bot", "Hi! I'm Kia 👋 Ask me about KredFlow's features or pricing — or start free in minutes.");
         addChips(GREET_CHIPS);
     }
     trigger.addEventListener("click", function() {

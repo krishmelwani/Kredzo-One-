@@ -1,4 +1,8 @@
 {
-  "name": "Kredily",
-  "description": "HR and payroll website pages for Kredily including homepage, payroll software, attendance management, and performance management."
+  "name": "KredFlow Technologies",
+  "description": "HR and payroll website pages and HRMS platform for KredFlow Technologies including homepage, payroll software, attendance management, and performance management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

@@ -975,7 +975,7 @@ function Te({
             })]
         }), (0, U.jsx)(`div`, {
             className: `wi-hub-note`,
-            children: `Workforce Intelligence unifies the analytics living across every Kredily module — jump into a module, or open the deep-dive here.`
+            children: `Workforce Intelligence unifies the analytics living across every KredFlow module — jump into a module, or open the deep-dive here.`
         }), (0, U.jsx)(`div`, {
             className: `wi-modgrid`,
             id: `wiHub`,

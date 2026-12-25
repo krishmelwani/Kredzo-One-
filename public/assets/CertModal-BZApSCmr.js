@@ -74,7 +74,7 @@ function o({
                     color: m,
                     textTransform: `uppercase`
                 },
-                children: `Kredily · Learn`
+                children: `KredFlow · Learn`
             }), (0, a.jsx)(`div`, {
                 style: {
                     fontSize: 12,

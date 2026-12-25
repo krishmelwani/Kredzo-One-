@@ -20,7 +20,7 @@ function n(e, t) {
     let n = t.map((e, t) => [`BEGIN:VEVENT`, `UID:ca-${t}-${e.date}@kredily`, `DTSTAMP:20260801T000000Z`, `DTSTART;VALUE=DATE:${e.date.replace(/-/g,``)}`, `SUMMARY:${e.cat?`[${e.cat}] `:``}${e.title}`, `END:VEVENT`].join(`\r
 `)).join(`\r
 `);
-    return [`BEGIN:VCALENDAR`, `VERSION:2.0`, `PRODID:-//Kredily//CA Portal//EN`, `X-WR-CALNAME:${e}`, n, `END:VCALENDAR`].join(`\r
+    return [`BEGIN:VCALENDAR`, `VERSION:2.0`, `PRODID:-//KredFlow//CA Portal//EN`, `X-WR-CALNAME:${e}`, n, `END:VCALENDAR`].join(`\r
 `)
 }
 export {

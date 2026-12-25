@@ -53,7 +53,7 @@ function T() {
         }), (0, w.jsx)(`h3`, {
             children: `Referrals isn't switched on for your company yet`
         }), (0, w.jsx)(`p`, {
-            children: `Kredily Circle is rolling out gradually. Nothing is wrong with your account — this module simply isn't enabled here yet.`
+            children: `KredFlow Circle is rolling out gradually. Nothing is wrong with your account — this module simply isn't enabled here yet.`
         })]
     })
 }
@@ -406,7 +406,7 @@ function re() {
                 className: `ref-est-tile hi`,
                 children: [(0, w.jsx)(`div`, {
                     className: `p2-kpi-lbl`,
-                    children: `or Kredily credit`
+                    children: `or KredFlow credit`
                 }), (0, w.jsx)(`div`, {
                     className: `p2-kpi-val v-green`,
                     style: {
@@ -506,7 +506,7 @@ function ae({
             className: `ref-hero`,
             children: [(0, w.jsx)(`div`, {
                 className: `ref-hero-kick`,
-                children: `Kredily Circle · your next unlock`
+                children: `KredFlow Circle · your next unlock`
             }), m ? (0, w.jsxs)(w.Fragment, {
                 children: [(0, w.jsxs)(`div`, {
                     className: `ref-hero-h`,
@@ -631,7 +631,7 @@ function ae({
                                 }), (0, w.jsxs)(`div`, {
                                     className: `ref-rew-s`,
                                     children: [`Share your link. They get `, (0, w.jsx)(`b`, {
-                                        children: `60 days of Kredily Elite free`
+                                        children: `60 days of KredFlow Elite free`
                                     }), ` — a gift from you, not a sales pitch.`]
                                 })]
                             })]
@@ -648,7 +648,7 @@ function ae({
                                     className: `ref-rew-s`,
                                     children: [(0, w.jsx)(`b`, {
                                         children: `20–25% of everything they pay in year 1`
-                                    }), ` — as cash, or 1.5× as Kredily credit. Uncapped.`]
+                                    }), ` — as cash, or 1.5× as KredFlow credit. Uncapped.`]
                                 })]
                             })]
                         }), (0, w.jsxs)(`div`, {
@@ -662,7 +662,7 @@ function ae({
                                     children: `Unlock`
                                 }), (0, w.jsxs)(`div`, {
                                     className: `ref-rew-s`,
-                                    children: [`Each successful referral unlocks Kredily features for your own team — up to `, (0, w.jsx)(`b`, {
+                                    children: [`Each successful referral unlocks KredFlow features for your own team — up to `, (0, w.jsx)(`b`, {
                                         children: `Elite, free`
                                     }), `.`]
                                 })]
@@ -1390,7 +1390,7 @@ function de({
                     children: `🎁`
                 }), (0, w.jsxs)(`div`, {
                     className: `refm-land-h`,
-                    children: [t.admin_name, ` at `, t.company_name, ` gifted you`, (0, w.jsx)(`br`, {}), `2 months of Kredily Elite`]
+                    children: [t.admin_name, ` at `, t.company_name, ` gifted you`, (0, w.jsx)(`br`, {}), `2 months of KredFlow Elite`]
                 }), (0, w.jsx)(`div`, {
                     className: `refm-land-s`,
                     children: `Full payroll, attendance & compliance — free for 60 days, no card needed`

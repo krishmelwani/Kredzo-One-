@@ -413,7 +413,7 @@ function U() {
         className: `flex flex-col gap-4`,
         role: `status`,
         "aria-busy": `true`,
-        "aria-label": `Loading Kai Hub`,
+        "aria-label": `Loading Kia Hub`,
         children: [(0, H.jsx)(m, {
             h: 120,
             r: 20
@@ -446,7 +446,7 @@ function Ce() {
             children: `⚠️`
         }), (0, H.jsx)(`div`, {
             className: `text-[15px] font-bold`,
-            children: `Kai Hub is unavailable`
+            children: `Kia Hub is unavailable`
         }), (0, H.jsx)(`div`, {
             className: `kai-set-hint max-w-[420px]`,
             children: (t.error ?? n.error) ?.message ?? `Could not load the wallet.`
@@ -1090,7 +1090,7 @@ function je() {
                     children: `No metered AI usage yet`
                 }), (0, H.jsx)(`div`, {
                     className: `kai-set-hint max-w-[420px]`,
-                    children: `Once Kai features start running, every call lands here with its credit cost.`
+                    children: `Once Kia features start running, every call lands here with its credit cost.`
                 })]
             }) : (0, H.jsx)(`div`, {
                 className: `overflow-x-auto`,
@@ -1512,7 +1512,7 @@ function Le({
                     style: {
                         padding: `12px 0`
                     },
-                    children: `No credit activity yet — the first monthly grant appears here once Kai usage starts.`
+                    children: `No credit activity yet — the first monthly grant appears here once Kia usage starts.`
                 }) : (0, H.jsx)(`div`, {
                     className: `overflow-x-auto`,
                     children: (0, H.jsxs)(`table`, {
@@ -2680,7 +2680,7 @@ function $e({
             style: {
                 marginBottom: 10
             },
-            children: `These switches are saved, but Kai Hub is not enforcing them yet — no feature is currently being blocked and no cap is stopping a request. Rows marked “Not enforced” will stay unenforced even once enforcement is active.`
+            children: `These switches are saved, but Kia Hub is not enforcing them yet — no feature is currently being blocked and no cap is stopping a request. Rows marked “Not enforced” will stay unenforced even once enforcement is active.`
         }), (0, H.jsx)(`div`, {
             className: `kai-feat-grid`,
             children: [...o.entries()].map(([e, t]) => (0, H.jsxs)(`div`, {
@@ -2739,7 +2739,7 @@ function et({
     }, {
         onSuccess: () => t({
             variant: `success`,
-            title: `Kai Copilot Genius responses ${r?`disabled`:`enabled`}`
+            title: `Kia Copilot Genius responses ${r?`disabled`:`enabled`}`
         }),
         onError: e => t({
             variant: `error`,
@@ -2759,13 +2759,13 @@ function et({
             style: {
                 marginBottom: 8
             },
-            children: `Kai Swift = fast, low-cost models for everyday actions. Kai Genius = frontier models with extended tool use, reserved for the three features where depth pays for itself.`
+            children: `Kia Swift = fast, low-cost models for everyday actions. Kia Genius = frontier models with extended tool use, reserved for the three features where depth pays for itself.`
         }), (0, H.jsxs)(`div`, {
             className: `kai-set-row`,
             children: [(0, H.jsxs)(`div`, {
                 children: [(0, H.jsxs)(`div`, {
                     className: `kai-set-lbl`,
-                    children: [`Kai Copilot · Genius responses `, (0, H.jsx)(`span`, {
+                    children: [`Kia Copilot · Genius responses `, (0, H.jsx)(`span`, {
                         className: `kai-mode genius`,
                         children: `◆ Genius`
                     })]
@@ -2778,7 +2778,7 @@ function et({
                 className: `kai-sw ${r?`on`:``}`,
                 role: `switch`,
                 "aria-checked": r,
-                "aria-label": `Toggle Kai Copilot Genius responses`,
+                "aria-label": `Toggle Kia Copilot Genius responses`,
                 onClick: i
             })]
         }), (0, H.jsxs)(`div`, {
@@ -2797,8 +2797,8 @@ function et({
             }), (0, H.jsx)(`button`, {
                 type: `button`,
                 className: `kai-sw on lock`,
-                "aria-label": `Workforce Intelligence always runs on Kai Genius`,
-                onClick: () => a(`WI always runs on Kai Genius`)
+                "aria-label": `Workforce Intelligence always runs on Kia Genius`,
+                onClick: () => a(`WI always runs on Kia Genius`)
             })]
         }), (0, H.jsxs)(`div`, {
             className: `kai-set-row`,
@@ -2816,8 +2816,8 @@ function et({
             }), (0, H.jsx)(`button`, {
                 type: `button`,
                 className: `kai-sw on lock`,
-                "aria-label": `Payroll Auto-Pilot always runs on Kai Genius`,
-                onClick: () => a(`Payroll Auto-Pilot always runs on Kai Genius`)
+                "aria-label": `Payroll Auto-Pilot always runs on Kia Genius`,
+                onClick: () => a(`Payroll Auto-Pilot always runs on Kia Genius`)
             })]
         }), (0, H.jsxs)(`div`, {
             className: `kai-set-row`,
@@ -2869,7 +2869,7 @@ function nt({
     let s = e,
         c = tt(i, s),
         l = r != null && Number(i) === r,
-        u = s.source === `unreadable` ? `Kai could not read the band — runs stop for review until it can` : s.source === `admin` ? `Kai currently stops at ±${s.company_band_pct}% · set by an admin` : `Kai currently stops at ±${s.company_band_pct}% · Kredily default`,
+        u = s.source === `unreadable` ? `Kia could not read the band — runs stop for review until it can` : s.source === `admin` ? `Kia currently stops at ±${s.company_band_pct}% · set by an admin` : `Kia currently stops at ±${s.company_band_pct}% · KredFlow default`,
         d = e => {
             o.current || (o.current = !0, n.mutate({
                 payroll_guardrails: e == null ? null : {
@@ -2899,7 +2899,7 @@ function nt({
             style: {
                 marginBottom: 10
             },
-            children: [`When a payroll run's company net pay moves more than this vs last month, Kai stops and asks a person — even in Auto. Employee-level swings stop at `, s.per_employee_band_pct, `% (fixed).`]
+            children: [`When a payroll run's company net pay moves more than this vs last month, Kia stops and asks a person — even in Auto. Employee-level swings stop at `, s.per_employee_band_pct, `% (fixed).`]
         }), (0, H.jsxs)(`div`, {
             className: `kai-set-row`,
             children: [(0, H.jsxs)(`div`, {
@@ -3299,7 +3299,7 @@ function pt() {
                 })]
             }), (0, H.jsx)(`div`, {
                 className: `kai-set-hint`,
-                children: `Let external AI clients (claude.ai, Claude Desktop, ChatGPT, Cursor) use Kredily's tools as the signed-in user, over OAuth. Every connection acts with that user's own permissions and is listed below.`
+                children: `Let external AI clients (claude.ai, Claude Desktop, ChatGPT, Cursor) use KredFlow's tools as the signed-in user, over OAuth. Every connection acts with that user's own permissions and is listed below.`
             }), (0, H.jsxs)(`div`, {
                 className: `kai-set-hint`,
                 style: {
@@ -3327,7 +3327,7 @@ function pt() {
                         children: `Add custom connector`
                     }), ` → paste`, ` `, (0, H.jsx)(`code`, {
                         children: c
-                    }), `. Sign-in and consent happen on this Kredily domain; no client ID or secret is needed (dynamic registration).`]
+                    }), `. Sign-in and consent happen on this KredFlow domain; no client ID or secret is needed (dynamic registration).`]
                 })]
             }), (0, H.jsxs)(`details`, {
                 style: {
@@ -3494,10 +3494,10 @@ function ht() {
             className: `kai-hdr`,
             children: [(0, H.jsxs)(`div`, {
                 children: [(0, H.jsx)(`h2`, {
-                    children: `Kai Hub`
+                    children: `Kia Hub`
                 }), (0, H.jsx)(`div`, {
                     className: `kai-sub`,
-                    children: `AI credits, metering & controls · one wallet for every Kai feature`
+                    children: `AI credits, metering & controls · one wallet for every Kia feature`
                 })]
             }), (0, H.jsxs)(`span`, {
                 className: `flex gap-2 items-center`,
@@ -3568,10 +3568,10 @@ function gt() {
                 children: `✨`
             }), (0, H.jsx)(`div`, {
                 className: `text-[15px] font-bold`,
-                children: `Kai works quietly for your team`
+                children: `Kia works quietly for your team`
             }), (0, H.jsx)(`div`, {
                 className: `kai-set-hint max-w-[420px]`,
-                children: `AI credits and metering are managed by your company admin. Every Kai feature in your modules just works — no balances to think about.`
+                children: `AI credits and metering are managed by your company admin. Every Kia feature in your modules just works — no balances to think about.`
             })]
         })
     })
@@ -3587,10 +3587,10 @@ function _t() {
                 children: `✨`
             }), (0, H.jsx)(`div`, {
                 className: `text-[15px] font-bold`,
-                children: `Kai is included in your workspace`
+                children: `Kia is included in your workspace`
             }), (0, H.jsx)(`div`, {
                 className: `kai-set-hint max-w-[420px]`,
-                children: `Ask Kai about leave, attendance or policies anytime. Usage is covered by your company — nothing for you to manage.`
+                children: `Ask Kia about leave, attendance or policies anytime. Usage is covered by your company — nothing for you to manage.`
             })]
         })
     })

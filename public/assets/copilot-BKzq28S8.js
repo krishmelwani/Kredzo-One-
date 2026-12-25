@@ -335,8 +335,8 @@ function Xt(e, t, n, i = ``) {
 var Zt = {
         partner: {
             label: `CA & Partner Portal`,
-            headline: `Ask about Kredily`,
-            tagline: `Answers come from the Kredily help centre.`,
+            headline: `Ask about KredFlow`,
+            tagline: `Answers come from the KredFlow help centre.`,
             intro: `You're in the CA & Partner Portal. I can help chartered accountants and partners get started, switch between client companies, and handle client work.`,
             chips: [`Log in to the partner portal`, `Switch between client companies`, `Add a client company`, `Manage client payroll and compliance`],
             articles: [{
@@ -387,20 +387,20 @@ var Zt = {
             }]
         },
         "ai-copilot": {
-            label: `Kai`,
-            intro: `You're with Kai, Kredily's AI assistant. Ask Kai about payroll, attendance, leave or compliance, or have Kai run payroll or set up your company. Kai does it only after you confirm.`,
-            chips: [`What can Kai do?`, `Run payroll with Kai`, `Set up my company with Kai`, `Is my data private?`],
+            label: `Kia`,
+            intro: `You're with Kia, KredFlow's AI assistant. Ask Kia about payroll, attendance, leave or compliance, or have Kia run payroll or set up your company. Kia does it only after you confirm.`,
+            chips: [`What can Kia do?`, `Run payroll with Kia`, `Set up my company with Kia`, `Is my data private?`],
             articles: [{
-                title: `Ask Kai, confirm actions and how privacy works`,
+                title: `Ask Kia, confirm actions and how privacy works`,
                 url: `/ai-copilot/asking-the-copilot-and-privacy.html`
             }, {
-                title: `Run payroll with Kai`,
+                title: `Run payroll with Kia`,
                 url: `/ai-copilot/run-payroll-with-kai.html`
             }, {
-                title: `Set up your company with Kai`,
+                title: `Set up your company with Kia`,
                 url: `/ai-copilot/set-up-your-company-with-kai.html`
             }, {
-                title: `What Kai can do`,
+                title: `What Kia can do`,
                 url: `/ai-copilot/what-it-can-do.html`
             }]
         },
@@ -511,7 +511,7 @@ var Zt = {
                 title: `Edit company details, logo & social profile`,
                 url: `/company/company-details-and-social.html`
             }, {
-                title: `How Kredily protects your data (and IP restriction)`,
+                title: `How KredFlow protects your data (and IP restriction)`,
                 url: `/company/data-security-and-ip-restriction.html`
             }, {
                 title: `Manage departments, designations & grades`,
@@ -538,7 +538,7 @@ var Zt = {
             intro: `You're in People & Onboarding. I can help you add or invite people, start a joiner's onboarding, make a leaver inactive, or fix a profile.`,
             chips: [`How do I add an employee?`, `Make someone inactive`, `Update bank / IFSC`, `Change reporting manager`],
             articles: [{
-                title: `Add employees and invite them to Kredily`,
+                title: `Add employees and invite them to KredFlow`,
                 url: `/employee/add-and-invite-employees.html`
             }, {
                 title: `Complete your joining journey (new hire)`,
@@ -696,8 +696,8 @@ var Zt = {
             }]
         },
         "kai-hub": {
-            label: `Kai Hub (AI Credits)`,
-            intro: `You're in Kai Hub. I can help with AI credits, usage, top-ups, auto-recharge, feature toggles, and caps.`,
+            label: `Kia Hub (AI Credits)`,
+            intro: `You're in Kia Hub. I can help with AI credits, usage, top-ups, auto-recharge, feature toggles, and caps.`,
             chips: [`Top up AI credits`, `What's using my credits?`, `Set up auto-recharge`, `Add a usage cap`],
             articles: [{
                 title: `Caps, employee reserve & low-balance alerts`,
@@ -706,7 +706,7 @@ var Zt = {
                 title: `Control AI features & execution modes`,
                 url: `/kai-hub/ai-features-and-modes.html`
             }, {
-                title: `Kai Hub: your AI credit wallet`,
+                title: `Kia Hub: your AI credit wallet`,
                 url: `/kai-hub/overview.html`
             }, {
                 title: `Top up credits & set auto-recharge`,
@@ -719,7 +719,7 @@ var Zt = {
         learn: {
             label: `Learn`,
             intro: `You're in Learn. I can help you create courses, import the starter library, and build learning journeys for your team.`,
-            chips: [`Create a course with Kai`, `Import the starter library`, `Build a learning journey`, `What is Learn?`],
+            chips: [`Create a course with Kia`, `Import the starter library`, `Build a learning journey`, `What is Learn?`],
             articles: [{
                 title: `Assign learning: rules, manual assign, reminders (admin)`,
                 url: `/learn/assign-learning-rules-and-reminders.html`
@@ -727,7 +727,7 @@ var Zt = {
                 title: `Build learning journeys (admin)`,
                 url: `/learn/build-learning-journeys.html`
             }, {
-                title: `Create courses with Kai or the course builder, and import the starter library (admin)`,
+                title: `Create courses with Kia or the course builder, and import the starter library (admin)`,
                 url: `/learn/create-courses-and-starter-library.html`
             }, {
                 title: `Learn analytics and settings (admin)`,
@@ -805,19 +805,19 @@ var Zt = {
         },
         "mobile-app": {
             label: `Mobile App`,
-            intro: `You're in the Kredily mobile app. I can help you sign in, clock in, apply leave, approve requests, or find your payslip.`,
+            intro: `You're in the KredFlow mobile app. I can help you sign in, clock in, apply leave, approve requests, or find your payslip.`,
             chips: [`Install and sign in`, `Clock in on mobile`, `Where's my payslip?`, `Approve requests on mobile`],
             articles: [{
                 title: `Add employees from the app`,
                 url: `/mobile-app/add-employees-from-the-app.html`
             }, {
-                title: `Apply for leave on the Kredily app`,
+                title: `Apply for leave on the KredFlow app`,
                 url: `/mobile-app/leave-and-payslip-on-mobile.html`
             }, {
                 title: `Approve requests on the mobile app`,
                 url: `/mobile-app/approve-requests-on-mobile.html`
             }, {
-                title: `Clock in and clock out on the Kredily app`,
+                title: `Clock in and clock out on the KredFlow app`,
                 url: `/mobile-app/clock-in-on-mobile.html`
             }, {
                 title: `Create your company and activate an invite on the mobile app`,
@@ -829,7 +829,7 @@ var Zt = {
                 title: `Find a colleague and check your profile on the app`,
                 url: `/mobile-app/find-a-colleague-and-check-your-profile.html`
             }, {
-                title: `I can't clock in on the Kredily app`,
+                title: `I can't clock in on the KredFlow app`,
                 url: `/mobile-app/cant-clock-in-on-the-app.html`
             }, {
                 title: `Live tracking on the mobile app: consent, your field day and the team view`,
@@ -850,7 +850,7 @@ var Zt = {
                 title: `Set up face attendance on the mobile app`,
                 url: `/mobile-app/set-up-face-attendance-on-mobile.html`
             }, {
-                title: `Sign in to the Kredily app`,
+                title: `Sign in to the KredFlow app`,
                 url: `/mobile-app/install-and-login.html`
             }, {
                 title: `Submit and track expense claims on the mobile app`,
@@ -1069,7 +1069,7 @@ var Zt = {
         },
         _default: {
             label: `Help Center`,
-            intro: `I'm Kai, your Kredily assistant. Ask me anything about payroll, attendance, leave, onboarding or compliance — I answer from the help center.`,
+            intro: `I'm Kia, your KredFlow assistant. Ask me anything about payroll, attendance, leave, onboarding or compliance — I answer from the help center.`,
             chips: [`How do I run payroll?`, `Apply for leave`, `Make an employee inactive`, `Can't clock in`],
             articles: [{
                 title: `Download a payslip`,
@@ -1081,7 +1081,7 @@ var Zt = {
                 title: `Apply for leave`,
                 url: `/leave/apply-for-leave.html`
             }, {
-                title: `Add employees and invite them to Kredily`,
+                title: `Add employees and invite them to KredFlow`,
                 url: `/employee/add-and-invite-employees.html`
             }]
         }
@@ -1341,8 +1341,8 @@ function yn() {
     return (0, J.jsxs)(`button`, {
         type: `button`,
         className: `cp-set-row${n&&r?` is-active`:``}`,
-        title: n ? `Kai can navigate for me — ${r?`on`:`off`}` : `Kai can navigate for me`,
-        "aria-label": `Kai can navigate for me`,
+        title: n ? `Kia can navigate for me — ${r?`on`:`off`}` : `Kia can navigate for me`,
+        "aria-label": `Kia can navigate for me`,
         "aria-pressed": n ? r : void 0,
         disabled: !n || t.isPending,
         onClick: () => t.mutate({
@@ -1352,7 +1352,7 @@ function yn() {
             className: `cp-set-text`,
             children: [(0, J.jsx)(`span`, {
                 className: `cp-set-name`,
-                children: `Kai can navigate for me`
+                children: `Kia can navigate for me`
             }), (0, J.jsx)(`span`, {
                 className: `cp-set-sub`,
                 children: `Open the screen an answer refers to, automatically`
@@ -1415,7 +1415,7 @@ var Dn = (0, G.forwardRef)(function({
         x = () => {
             let n = s.trim();
             if (!n && d.length === 0 || t) {
-                t && console.info(`[kai composer] Enter ignored — Kai is still answering`);
+                t && console.info(`[kai composer] Enter ignored — Kia is still answering`);
                 return
             }
             let r = d.filter(e => e.uploaded),
@@ -1624,8 +1624,8 @@ function On({
     return (0, J.jsxs)(`button`, {
         type: `button`,
         className: `cp-set-row${i?` is-active`:``}`,
-        title: t ? `Dock Kai to the side — needs a wider window` : `Dock Kai to the side — ${i?`on`:`off`}`,
-        "aria-label": `Dock Kai to the side`,
+        title: t ? `Dock Kia to the side — needs a wider window` : `Dock Kia to the side — ${i?`on`:`off`}`,
+        "aria-label": `Dock Kia to the side`,
         "aria-pressed": t ? void 0 : i,
         disabled: t,
         onClick: () => r(i ? `overlay` : `dock`),
@@ -1633,7 +1633,7 @@ function On({
             className: `cp-set-text`,
             children: [(0, J.jsx)(`span`, {
                 className: `cp-set-name`,
-                children: `Dock Kai to the side`
+                children: `Dock Kia to the side`
             }), (0, J.jsx)(`span`, {
                 className: `cp-set-sub`,
                 children: `Keep the screen visible beside the chat`
@@ -3904,7 +3904,7 @@ function Ti(e) {
     if (t.status === `requires_confirmation` || t.status === `requires_approval`) return `This still needs confirmation — nothing has run yet.`;
     if (t.executed === !1) {
         let e = typeof t.message == `string` ? t.message : ``;
-        return `Validated only — nothing was changed. Complete this in the Kredily app.${e?` ${e}`:``}`
+        return `Validated only — nothing was changed. Complete this in the KredFlow app.${e?` ${e}`:``}`
     }
     return typeof t.message == `string` ? t.message : typeof t.text == `string` ? t.text : `Done.`
 }
@@ -4247,7 +4247,7 @@ function Ii({
     } else if (ji.has(r.state ?? ``) && r.state !== `failed`) return null;
     else if (r.state === `failed`) O = (0, J.jsx)(`div`, {
         className: `cp-pending-msg`,
-        children: r.user_message ?? `This run stopped. Kai has the detail above — fix the cause, then start a fresh run.`
+        children: r.user_message ?? `This run stopped. Kia has the detail above — fix the cause, then start a fresh run.`
     }), ne = null;
     else if (r.awaiting_step_confirm) {
         let e = r.step ?? {},
@@ -4651,7 +4651,7 @@ function Xi({
             style: {
                 fontSize: 11
             },
-            children: `Sending when Kai is ready…`
+            children: `Sending when Kia is ready…`
         }), e.attachments && e.attachments.length > 0 && (0, J.jsx)(`div`, {
             className: `cp-msg-images`,
             children: e.attachments.map(e => Yi(e) ? (0, J.jsx)(`a`, {
@@ -4730,7 +4730,7 @@ function Xi({
                 color: `var(--wmut)`,
                 marginTop: 4
             },
-            children: `You're back with Kai. Ask for a human again any time.`
+            children: `You're back with Kia. Ask for a human again any time.`
         }), e.content && !e.system && !e.agent && !e.handover && !r && d ?.workflow !== `onboarding_e2e` && (0, J.jsx)(Vi, {
             seq: e.seq,
             conversationId: t
@@ -5063,7 +5063,7 @@ function ga(e) {
 var _a = `Only an Admin or HR Admin can set up payroll from a file.`,
     va = `Setting up payroll from this file did not finish. Some salary structures may already be saved — open salary structures to check before you try again.`,
     ya = `A save from a salary file was started here. Open salary structures to check what was saved before you try again.`,
-    ba = `Kai could not read this salary file. Check that it opens in Excel and has an employee ID column, then try again.`,
+    ba = `Kia could not read this salary file. Check that it opens in Excel and has an employee ID column, then try again.`,
     xa = e => `kai.e2e.payroll-file.${e}`;
 
 function Sa(e) {
@@ -5105,7 +5105,7 @@ function Oa(e) {
     })
 }
 var ka = {
-    bad_attachment: `Kai could not open that file. Upload the salary sheet again as an Excel file (.xlsx or .xls).`,
+    bad_attachment: `Kia could not open that file. Upload the salary sheet again as an Excel file (.xlsx or .xls).`,
     no_salaries_in_file: `That file has no salary figures. Add an employee ID and an annual CTC for each employee, then upload it again.`,
     not_waiting_for_salaries: `Payroll is no longer waiting for salaries — the setup has moved on.`
 };
@@ -5178,7 +5178,7 @@ function ja({
         }), o && !i && (0, J.jsx)(`div`, {
             className: `ko-note`,
             role: `status`,
-            children: `Got the salary file — Kai is building the salary structures for you to approve.`
+            children: `Got the salary file — Kia is building the salary structures for you to approve.`
         }), c && (0, J.jsx)(`div`, {
             className: `ko-err`,
             role: `alert`,
@@ -5346,7 +5346,7 @@ function Ma({
             children: v
         })]
     }) : (0, J.jsxs)(J.Fragment, {
-        children: [_, m(``, `Payroll from a file`, `Add salaries from a file`, `Upload an Excel sheet with an employee ID and an annual CTC per employee. Kai shows what it will save before anything changes.`, (0, J.jsx)(`button`, {
+        children: [_, m(``, `Payroll from a file`, `Add salaries from a file`, `Upload an Excel sheet with an employee ID and an annual CTC per employee. Kia shows what it will save before anything changes.`, (0, J.jsx)(`button`, {
             type: `button`,
             className: `cp-btn cp-btn-primary`,
             disabled: f,
@@ -5488,11 +5488,11 @@ function Xa({
         }, [m, h, g, p]), !e.enabled) return null;
     if (!e.observed && !l) return e.failing ? (0, J.jsx)(`section`, {
         className: `ko-stage`,
-        "aria-label": `Company setup with Kai`,
+        "aria-label": `Company setup with Kia`,
         children: (0, J.jsx)(`div`, {
             className: `ko-err`,
             role: `status`,
-            children: `Kai can't reach your company setup right now — retrying…`
+            children: `Kia can't reach your company setup right now — retrying…`
         })
     }) : null;
     if (l && u && !c) {
@@ -5604,7 +5604,7 @@ function Qa(e, t) {
                 })
             });
             if (f ?.ok === !1) {
-                _(f.workflow ?.error === `run_in_progress` ? `A setup is already running — it shows here in a moment.` : f.workflow ?.error === `cap_hit` ? `You've used all the sheet uploads for this free setup. Kredily support can raise the limit.` : f.workflow ?.error === `no_employees` && typeof f.workflow.message == `string` ? String(f.workflow.message) : `Could not start the setup — try again.`);
+                _(f.workflow ?.error === `run_in_progress` ? `A setup is already running — it shows here in a moment.` : f.workflow ?.error === `cap_hit` ? `You've used all the sheet uploads for this free setup. KredFlow support can raise the limit.` : f.workflow ?.error === `no_employees` && typeof f.workflow.message == `string` ? String(f.workflow.message) : `Could not start the setup — try again.`);
                 return
             }
             f ?.conversation_id && a(f.conversation_id), f ?.turn && s(f.turn, d), c(), ke.getState().clear(), I(R), i.invalidateQueries({
@@ -5712,10 +5712,10 @@ function no({
         l = W(e.template_url ?? void 0);
     return (0, J.jsxs)(`section`, {
         className: `ko-stage`,
-        "aria-label": `Set up your company with Kai`,
+        "aria-label": `Set up your company with Kia`,
         children: [(0, J.jsx)(Ga, {
-            title: `Set up your company with Kai`,
-            sub: `Three ways in. Kai reads what you have, adds your people and suggests salary structures — you check each part before it's saved.`,
+            title: `Set up your company with Kia`,
+            sub: `Three ways in. Kia reads what you have, adds your people and suggests salary structures — you check each part before it's saved.`,
             icon: `✦`
         }), (0, J.jsxs)(`div`, {
             className: `ko-doors`,
@@ -5783,7 +5783,7 @@ function no({
                         children: `Tell me about your team`
                     }), (0, J.jsx)(`span`, {
                         className: `ko-door-s`,
-                        children: `Describe your people in the chat; Kai builds the sheet`
+                        children: `Describe your people in the chat; Kia builds the sheet`
                     })]
                 })]
             })]
@@ -5899,7 +5899,7 @@ function ro({
             "aria-label": `Set up my whole company`,
             children: [w, (0, J.jsx)(Ga, {
                 title: `Set up my whole company`,
-                sub: `One sheet with your people and their salaries. Kai sets up the company, adds your employees and proposes payroll — you confirm each part.`,
+                sub: `One sheet with your people and their salaries. Kia sets up the company, adds your employees and proposes payroll — you confirm each part.`,
                 icon: `✦`
             }), (0, J.jsxs)(`div`, {
                 className: `ko-doors`,
@@ -5935,7 +5935,7 @@ function ro({
             "aria-label": `Quick Setup`,
             children: [w, (0, J.jsx)(Ga, {
                 title: `Quick Setup`,
-                sub: `Add your people fast.${t?` The first time, Kai also sets up payroll.`:``}`,
+                sub: `Add your people fast.${t?` The first time, Kia also sets up payroll.`:``}`,
                 icon: `✦`
             }), (0, J.jsxs)(`div`, {
                 className: `ko-doors`,
@@ -6011,7 +6011,7 @@ function ro({
             "aria-label": `Set up payroll`,
             children: [w, (0, J.jsx)(Ga, {
                 title: `Set up payroll`,
-                sub: `Salary structures for your existing team. Kai proposes them, you check the settings and approve.`,
+                sub: `Salary structures for your existing team. Kia proposes them, you check the settings and approve.`,
                 icon: `✦`
             }), p.has_people === !1 ? (0, J.jsxs)(J.Fragment, {
                 children: [(0, J.jsxs)(H, {
@@ -6022,7 +6022,7 @@ function ro({
                         children: `Add your people first`
                     }), (0, J.jsx)(`span`, {
                         className: `ko-msg-s`,
-                        children: `Payroll is set up for employees already in Kredily. Add them with Quick Setup, then come back to set up payroll.`
+                        children: `Payroll is set up for employees already in KredFlow. Add them with Quick Setup, then come back to set up payroll.`
                     })]
                 }), m && (0, J.jsx)(`div`, {
                     className: `ko-doors`,
@@ -6071,10 +6071,10 @@ function ro({
     }
     return !f && !m && !p ? null : (0, J.jsxs)(`section`, {
         className: `ko-stage`,
-        "aria-label": `Set up with Kai`,
+        "aria-label": `Set up with Kia`,
         children: [(0, J.jsx)(Ga, {
-            title: `Set up with Kai`,
-            sub: `Pick how much Kai sets up. Nothing is saved until you say so.`,
+            title: `Set up with Kia`,
+            sub: `Pick how much Kia sets up. Nothing is saved until you say so.`,
             icon: `✦`
         }), (0, J.jsxs)(`div`, {
             className: `ko-doors`,
@@ -6189,8 +6189,8 @@ function oo({
 function so(e) {
     if (e instanceof vt) return e.message;
     if (e instanceof u) {
-        if (e.status === 403) return `Company setup with Kai is not switched on for this company yet.`;
-        if (e.status === 429) return `Kai is busy — try again in a minute.`;
+        if (e.status === 403) return `Company setup with Kia is not switched on for this company yet.`;
+        if (e.status === 429) return `Kia is busy — try again in a minute.`;
         if (e.status === 404) return `That file is no longer attached — upload it again.`;
         if (e.status === 409) return `This setup moved on while you were choosing — refresh and try again.`;
         let t = e.details ?.message;
@@ -6768,7 +6768,7 @@ function po({
         return window.addEventListener(`kai:payroll-go`, e), () => window.removeEventListener(`kai:payroll-go`, e)
     }, []);
     let cn = (0, G.useRef)(() => !1);
-    cn.current = e => Ut ? (Rt || Ce === `payroll` ? e(`Already approving payroll. This panel shows how it goes.`) : P.payroll ?.reproposing ? e(`The salaries are still being recalculated. Approve once they update.`) : K ? e(`Kai is still working on the last step. Press Approve in this panel in a moment.`) : (ht(), e(`Approving payroll. This panel shows how it goes.`)), !0) : !1, (0, G.useEffect)(() => {
+    cn.current = e => Ut ? (Rt || Ce === `payroll` ? e(`Already approving payroll. This panel shows how it goes.`) : P.payroll ?.reproposing ? e(`The salaries are still being recalculated. Approve once they update.`) : K ? e(`Kia is still working on the last step. Press Approve in this panel in a moment.`) : (ht(), e(`Approving payroll. This panel shows how it goes.`)), !0) : !1, (0, G.useEffect)(() => {
         let e = e => {
             let t = e.detail ?.reply ?? (() => {});
             cn.current(t) && e.preventDefault()
@@ -6926,7 +6926,7 @@ function po({
             }), (0, J.jsxs)(`section`, {
                 className: `ko-stage ko-thread`,
                 "data-stage": N,
-                "aria-label": `Setup with Kai`,
+                "aria-label": `Setup with Kia`,
                 "aria-busy": K || void 0,
                 children: [ko(L).map((e, t) => {
                     if (Y && e.failedRows || e.undo || M.flow === `payroll` && (e.step === `employees` || /^Employees added\b/.test(e.text))) return null;
@@ -6977,7 +6977,7 @@ function po({
                         },
                         children: (0, J.jsx)(H, {
                             tone: e.tone === `warn` ? `warn` : void 0,
-                            label: `Kai`,
+                            label: `Kia`,
                             children: e.text.replace(/\s*✓\s*$/, ``)
                         })
                     }, e.id)
@@ -6996,14 +6996,14 @@ function po({
                     }, `result-${e.key}`) : null
                 }), M.flagged && (0, J.jsx)(`div`, {
                     className: `ko-note`,
-                    children: `Kredily support will take a look at this setup — you can keep going.`
+                    children: `KredFlow support will take a look at this setup — you can keep going.`
                 }), N === `paused` && (0, J.jsxs)(H, {
                     tone: `warn`,
                     label: `Paused`,
                     order: U(mn),
                     children: [(0, J.jsx)(`b`, {
                         className: `ko-msg-t`,
-                        children: `Kredily support paused this setup`
+                        children: `KredFlow support paused this setup`
                     }), (0, J.jsx)(`span`, {
                         className: `ko-msg-s`,
                         children: M.parked_message ?? `Nothing changes until they resume it. Your data is untouched.`
@@ -7336,7 +7336,7 @@ function po({
                             className: `cp-btn`,
                             disabled: K,
                             onClick: Nt,
-                            children: `Tell Kai the salaries`
+                            children: `Tell Kia the salaries`
                         }), (ln || gn(`payroll`)) && (0, J.jsx)(Le, {
                             label: `Do payroll later`,
                             question: `Leave payroll for later? You can add salaries from Payroll anytime.`,
@@ -7717,7 +7717,7 @@ function xo({
             })]
         }),
         children: [(0, J.jsx)(`span`, {
-            children: `Send a login email so they can sign in to Kredily.`
+            children: `Send a login email so they can sign in to KredFlow.`
         }), (0, J.jsx)(`dl`, {
             className: `kar-facts`,
             children: (0, J.jsxs)(`div`, {
@@ -8387,7 +8387,7 @@ function Io(e, t) {
         case `payload_changed`:
             return `Your sheet changed since I asked — I checked it again. Have another look and confirm.`;
         case `paused`:
-            return `Kredily support paused this setup; nothing changes until they resume it.`;
+            return `KredFlow support paused this setup; nothing changes until they resume it.`;
         case `checkpoint_required`:
             return `This step needs your answer — the question will show here in a moment.`;
         default:
@@ -8427,7 +8427,7 @@ function zo() {
                 children: `Run payroll automatically`
             }), (0, J.jsx)(`span`, {
                 className: `cp-set-sub`,
-                children: r ? `Kai accepts every step and returns to you at Mark as Paid` : `Kai pauses at every step for your Accept`
+                children: r ? `Kia accepts every step and returns to you at Mark as Paid` : `Kia pauses at every step for your Accept`
             })]
         }), (0, J.jsx)(`span`, {
             className: `cp-set-switch`,
@@ -8745,7 +8745,7 @@ function es() {
                 className: `cp-drop-in`,
                 children: [(0, J.jsx)(`div`, {
                     className: `cp-drop-t`,
-                    children: `Drop a file for Kai`
+                    children: `Drop a file for Kia`
                 }), (0, J.jsx)(`div`, {
                     className: `cp-drop-s`,
                     children: `Spreadsheets, PDFs and images`
@@ -8770,14 +8770,14 @@ function es() {
                 children: [(0, J.jsx)(`span`, {
                     className: `cp-orb-sm`,
                     children: `✦`
-                }), ` KAI`, (0, J.jsx)(vn, {})]
+                }), ` KIA`, (0, J.jsx)(vn, {})]
             }), (0, J.jsxs)(`div`, {
                 className: `cp-head-tools`,
                 children: [(0, J.jsx)(`button`, {
                     type: `button`,
                     className: `cp-icon${ue?` is-active`:``}`,
-                    title: `Kai settings`,
-                    "aria-label": `Kai settings`,
+                    title: `Kia settings`,
+                    "aria-label": `Kia settings`,
                     "aria-expanded": ue,
                     onClick: () => F(e => !e),
                     children: (0, J.jsx)(Yo, {})
@@ -8833,7 +8833,7 @@ function es() {
         }), ue && (0, J.jsxs)(`div`, {
             className: `cp-settings`,
             role: `group`,
-            "aria-label": `Kai settings`,
+            "aria-label": `Kia settings`,
             children: [(0, J.jsx)(`div`, {
                 className: `cp-settings-hd`,
                 children: `Panel settings`

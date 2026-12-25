@@ -177,7 +177,7 @@ function B(e, t, n, r) {
         o = t === `founder` ? `Your payroll for` : `Payroll run report,`,
         s = n || r;
     return `<div class="prr-cover"><div>
-      <div class="prr-brand">Kredily Payroll<span>Monthly payroll report</span></div>
+      <div class="prr-brand">KredFlow Payroll<span>Monthly payroll report</span></div>
       <div class="prr-co">${E(i.company)}</div>
       <div class="prr-title">${o} <em>${E(i.month_full)} ${E(i.year)}</em></div>
       <div class="prr-meta">Pay cycle ${E(i.cycle)} · ${E(i.working_days)} calendar days · compared with ${E(i.prev_period)}</div>
@@ -205,7 +205,7 @@ function V(e, t) {
 }
 
 function H(e, t) {
-    return `<div class="prr-kai"><div class="t">Kai summary<span>${t}</span></div><ul>${e.narrative.map(e=>`<li>${E(e)}</li>`).join(``)}</ul></div>`
+    return `<div class="prr-kai"><div class="t">Kia summary<span>${t}</span></div><ul>${e.narrative.map(e=>`<li>${E(e)}</li>`).join(``)}</ul></div>`
 }
 
 function U(e) {
@@ -225,7 +225,7 @@ function W(e) {
        <td class="n">${e.employer?`₹${D(e.employer)}`:`—`}</td><td class="n b">₹${D(e.total)}</td><td class="n">${E(e.due_label)}</td><td>${r(e)}</td></tr>`).join(``)}
      <tr class="tot"><td colspan="5">Total to deposit</td><td class="n">₹${D(t.statutory_deposit)}</td><td colspan="2"></td></tr></table>
      <p class="prr-note">${e.lwf_total?`Includes LWF ₹${D(e.lwf_total)}.`:`Labour Welfare Fund isn't part of the payroll run, so it isn't included here.`}
-     <b>Due / Paid / Overdue</b> apply where Kredily records the deposit (TDS, via Form 24Q challans). PF, ESI and PT deposits aren't recorded in Kredily yet, so they show <b>Not recorded</b>, which doesn't mean unpaid.</p>`)
+     <b>Due / Paid / Overdue</b> apply where KredFlow records the deposit (TDS, via Form 24Q challans). PF, ESI and PT deposits aren't recorded in KredFlow yet, so they show <b>Not recorded</b>, which doesn't mean unpaid.</p>`)
 }
 
 function G(e, t) {
@@ -313,7 +313,7 @@ function ie(e, t, n) {
         <p><b>Net pay</b> = gross − TDS − employee PF/VPF − employee ESI − PT − employee LWF − recoveries. Checked: the gap this month is ₹${D(r.recon_diff,2)}.</p>
         <p><b>People in payroll</b> = employees in this run. Each is in exactly one payout bucket: <b>paid</b>, <b>failed</b>, <b>on hold</b> or <b>nothing to pay</b> (net ≤ 0). <b>Payout exceptions</b> = failed + on hold.</p>
         <p><b>Fixed pay (role table)</b> = base components + special allowance, scaled to a full month.</p>
-        <p><b>Changes to review</b> come from Kai's month-on-month variance check. Swings with a known cause are grouped.</p>
+        <p><b>Changes to review</b> come from Kia's month-on-month variance check. Swings with a known cause are grouped.</p>
         <p><b>Snapshot</b>: taken when the ${E(a.period)} run closed (${E(a.closed_on)}, ${E(a.payroll_run_id)}, v${E(a.report_version)}). Later edits to employee records never change it.</p>
         ${t?`<p><b>Download record</b>: this copy was downloaded by ${E(t.name)}, ${E(t.designation)} (${E(t.email)}) on ${E(t.at)} as ${E(t.id)}. Every download is logged in the Payroll audit log.</p>`:``}</div>`)]
 }
